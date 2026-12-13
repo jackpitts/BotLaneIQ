@@ -1,0 +1,1089 @@
+{
+  "schema_version": 1,
+  "version": "roles-editorial-0.4.0",
+  "kind": "editorial_compatibility",
+  "calibrated": false,
+  "reviewed_at": "2026-12-13",
+  "catalogue_patch": "16.24.1",
+  "validated_patch": null,
+  "champion_count": 173,
+  "weight_scale": {
+    "5": "Ipotesi di ruolo principale o flex forte",
+    "4": "Alternativa di ruolo esplicita",
+    "3": "Alternativa plausibile meno caratterizzante",
+    "2": "Opzione di nicchia da trattare con cautela",
+    "1": "Caso limite: non assegnare automaticamente alla bot lane",
+    "0": "Ruolo non revisionato per quel campione; nessuna assegnazione bot automatica"
+  },
+  "methodology": "Pesi editoriali ordinali. Non sono frequenze di gioco, win rate o stime delle scelte reali degli avversari. I documenti Riot verificano identità, kit e alcuni ruoli dichiarati; non convalidano questi numeri. Il catalogo è ampio ma non esaustivo dei fuori ruolo e richiede manutenzione.",
+  "sources": [
+    {
+      "id": "catalogue",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/it_IT/champion.json",
+      "purpose": "Identità e copertura dei 173 campioni; non frequenze per ruolo."
+    },
+    {
+      "id": "champion_kits",
+      "url": "https://www.leagueoflegends.com/it-it/champions/",
+      "purpose": "Riferimento ufficiale a identità e kit. I ruoli ordinali sono valutazioni editoriali, non statistiche estratte dalle pagine."
+    },
+    {
+      "id": "locke_mid",
+      "url": "https://www.leagueoflegends.com/en-gb/news/art-spotlight-for-locke/",
+      "purpose": "Riot presenta Locke anche come scelta per la corsia centrale; non valida gli altri pesi."
+    },
+    {
+      "id": "zaahen_roles",
+      "url": "https://www.leagueoflegends.com/en-sg/news/game-updates/patch-26-3-notes/",
+      "purpose": "Riot descrive top e giungla come ruoli di Zaahen; i pesi restano editoriali."
+    },
+    {
+      "id": "yunara_kit",
+      "url": "https://www.leagueoflegends.com/en-us/champions/yunara/",
+      "purpose": "Kit ufficiale della tiratrice; il peso di corsia è editoriale."
+    },
+    {
+      "id": "senna_kit",
+      "url": "https://www.leagueoflegends.com/en-gb/champions/senna/",
+      "purpose": "Riot classifica Senna support/tiratore; non rivela chi farmerà in una selezione."
+    }
+  ],
+  "champions": {
+    "Aatrox": {
+      "weights": {
+        "top": 5,
+        "mid": 1
+      }
+    },
+    "Ahri": {
+      "weights": {
+        "mid": 5
+      }
+    },
+    "Akali": {
+      "weights": {
+        "mid": 5,
+        "top": 4
+      }
+    },
+    "Akshan": {
+      "weights": {
+        "mid": 5,
+        "top": 3
+      }
+    },
+    "Alistar": {
+      "weights": {
+        "support": 5,
+        "top": 1
+      }
+    },
+    "Ambessa": {
+      "weights": {
+        "top": 5,
+        "jungle": 2,
+        "mid": 1
+      }
+    },
+    "Amumu": {
+      "weights": {
+        "jungle": 5,
+        "support": 3
+      }
+    },
+    "Anivia": {
+      "weights": {
+        "mid": 5,
+        "support": 1
+      }
+    },
+    "Annie": {
+      "weights": {
+        "mid": 5,
+        "support": 3
+      }
+    },
+    "Aphelios": {
+      "weights": {
+        "adc": 5
+      }
+    },
+    "Ashe": {
+      "weights": {
+        "adc": 5,
+        "support": 3
+      }
+    },
+    "AurelionSol": {
+      "weights": {
+        "mid": 5
+      }
+    },
+    "Aurora": {
+      "weights": {
+        "mid": 5,
+        "top": 4
+      }
+    },
+    "Azir": {
+      "weights": {
+        "mid": 5
+      }
+    },
+    "Bard": {
+      "weights": {
+        "support": 5
+      }
+    },
+    "Belveth": {
+      "weights": {
+        "jungle": 5
+      }
+    },
+    "Blitzcrank": {
+      "weights": {
+        "support": 5
+      }
+    },
+    "Brand": {
+      "weights": {
+        "support": 5,
+        "jungle": 4,
+        "mid": 3,
+        "adc": 2
+      }
+    },
+    "Braum": {
+      "weights": {
+        "support": 5
+      }
+    },
+    "Briar": {
+      "weights": {
+        "jungle": 5,
+        "top": 2
+      }
+    },
+    "Caitlyn": {
+      "weights": {
+        "adc": 5
+      }
+    },
+    "Camille": {
+      "weights": {
+        "top": 5,
+        "support": 2
+      }
+    },
+    "Cassiopeia": {
+      "weights": {
+        "mid": 5,
+        "top": 3,
+        "adc": 3
+      }
+    },
+    "Chogath": {
+      "weights": {
+        "top": 5,
+        "mid": 3,
+        "adc": 2,
+        "support": 1
+      }
+    },
+    "Corki": {
+      "weights": {
+        "adc": 5,
+        "mid": 4
+      }
+    },
+    "Darius": {
+      "weights": {
+        "top": 5
+      }
+    },
+    "Diana": {
+      "weights": {
+        "jungle": 5,
+        "mid": 4
+      }
+    },
+    "DrMundo": {
+      "weights": {
+        "top": 5,
+        "jungle": 2
+      }
+    },
+    "Draven": {
+      "weights": {
+        "adc": 5
+      }
+    },
+    "Ekko": {
+      "weights": {
+        "mid": 5,
+        "jungle": 5
+      }
+    },
+    "Elise": {
+      "weights": {
+        "jungle": 5,
+        "support": 2
+      }
+    },
+    "Evelynn": {
+      "weights": {
+        "jungle": 5
+      }
+    },
+    "Ezreal": {
+      "weights": {
+        "adc": 5,
+        "mid": 1
+      }
+    },
+    "Fiddlesticks": {
+      "weights": {
+        "jungle": 5,
+        "support": 2
+      }
+    },
+    "Fiora": {
+      "weights": {
+        "top": 5
+      }
+    },
+    "Fizz": {
+      "weights": {
+        "mid": 5
+      }
+    },
+    "Galio": {
+      "weights": {
+        "mid": 5,
+        "support": 3,
+        "top": 2
+      }
+    },
+    "Gangplank": {
+      "weights": {
+        "top": 5
+      }
+    },
+    "Garen": {
+      "weights": {
+        "top": 5,
+        "mid": 2
+      }
+    },
+    "Gnar": {
+      "weights": {
+        "top": 5
+      }
+    },
+    "Gragas": {
+      "weights": {
+        "jungle": 5,
+        "top": 5,
+        "mid": 3,
+        "support": 2
+      }
+    },
+    "Graves": {
+      "weights": {
+        "jungle": 5,
+        "top": 2,
+        "mid": 2
+      }
+    },
+    "Gwen": {
+      "weights": {
+        "top": 5,
+        "jungle": 3
+      }
+    },
+    "Hecarim": {
+      "weights": {
+        "jungle": 5
+      }
+    },
+    "Heimerdinger": {
+      "weights": {
+        "mid": 5,
+        "top": 4,
+        "support": 3,
+        "adc": 3
+      }
+    },
+    "Hwei": {
+      "weights": {
+        "mid": 5,
+        "adc": 3,
+        "support": 2
+      }
+    },
+    "Illaoi": {
+      "weights": {
+        "top": 5
+      }
+    },
+    "Irelia": {
+      "weights": {
+        "mid": 5,
+        "top": 5
+      }
+    },
+    "Ivern": {
+      "weights": {
+        "jungle": 5,
+        "support": 2
+      }
+    },
+    "Janna": {
+      "weights": {
+        "support": 5
+      }
+    },
+    "JarvanIV": {
+      "weights": {
+        "jungle": 5,
+        "top": 2,
+        "support": 1
+      }
+    },
+    "Jax": {
+      "weights": {
+        "top": 5,
+        "jungle": 3
+      }
+    },
+    "Jayce": {
+      "weights": {
+        "top": 5,
+        "mid": 4
+      }
+    },
+    "Jhin": {
+      "weights": {
+        "adc": 5
+      }
+    },
+    "Jinx": {
+      "weights": {
+        "adc": 5
+      }
+    },
+    "KSante": {
+      "weights": {
+        "top": 5
+      }
+    },
+    "Kaisa": {
+      "weights": {
+        "adc": 5,
+        "mid": 2
+      }
+    },
+    "Kalista": {
+      "weights": {
+        "adc": 5,
+        "top": 1
+      }
+    },
+    "Karma": {
+      "weights": {
+        "support": 5,
+        "mid": 4,
+        "top": 3
+      }
+    },
+    "Karthus": {
+      "weights": {
+        "jungle": 5,
+        "adc": 4,
+        "mid": 3
+      }
+    },
+    "Kassadin": {
+      "weights": {
+        "mid": 5
+      }
+    },
+    "Katarina": {
+      "weights": {
+        "mid": 5
+      }
+    },
+    "Kayle": {
+      "weights": {
+        "top": 5,
+        "mid": 3
+      }
+    },
+    "Kayn": {
+      "weights": {
+        "jungle": 5
+      }
+    },
+    "Kennen": {
+      "weights": {
+        "top": 5,
+        "mid": 3
+      }
+    },
+    "Khazix": {
+      "weights": {
+        "jungle": 5
+      }
+    },
+    "Kindred": {
+      "weights": {
+        "jungle": 5,
+        "adc": 2
+      }
+    },
+    "Kled": {
+      "weights": {
+        "top": 5
+      }
+    },
+    "KogMaw": {
+      "weights": {
+        "adc": 5,
+        "mid": 2
+      }
+    },
+    "Leblanc": {
+      "weights": {
+        "mid": 5,
+        "support": 1
+      }
+    },
+    "LeeSin": {
+      "weights": {
+        "jungle": 5,
+        "top": 1
+      }
+    },
+    "Leona": {
+      "weights": {
+        "support": 5
+      }
+    },
+    "Lillia": {
+      "weights": {
+        "jungle": 5,
+        "top": 2
+      }
+    },
+    "Lissandra": {
+      "weights": {
+        "mid": 5,
+        "support": 2
+      }
+    },
+    "Locke": {
+      "weights": {
+        "mid": 5,
+        "jungle": 2,
+        "top": 1
+      },
+      "evidence": "locke_mid"
+    },
+    "Lucian": {
+      "weights": {
+        "adc": 5,
+        "mid": 3
+      }
+    },
+    "Lulu": {
+      "weights": {
+        "support": 5,
+        "top": 2,
+        "mid": 2
+      }
+    },
+    "Lux": {
+      "weights": {
+        "mid": 5,
+        "support": 5
+      }
+    },
+    "Malphite": {
+      "weights": {
+        "top": 5,
+        "mid": 3,
+        "support": 2
+      }
+    },
+    "Malzahar": {
+      "weights": {
+        "mid": 5,
+        "adc": 1
+      }
+    },
+    "Maokai": {
+      "weights": {
+        "support": 5,
+        "jungle": 5,
+        "top": 4
+      }
+    },
+    "MasterYi": {
+      "weights": {
+        "jungle": 5
+      }
+    },
+    "Mel": {
+      "weights": {
+        "mid": 5,
+        "support": 2
+      }
+    },
+    "Milio": {
+      "weights": {
+        "support": 5
+      }
+    },
+    "MissFortune": {
+      "weights": {
+        "adc": 5,
+        "support": 1
+      }
+    },
+    "MonkeyKing": {
+      "weights": {
+        "jungle": 5,
+        "top": 4
+      }
+    },
+    "Mordekaiser": {
+      "weights": {
+        "top": 5,
+        "jungle": 2
+      }
+    },
+    "Morgana": {
+      "weights": {
+        "support": 5,
+        "jungle": 3,
+        "mid": 3
+      }
+    },
+    "Naafiri": {
+      "weights": {
+        "mid": 5,
+        "jungle": 4,
+        "top": 2
+      }
+    },
+    "Nami": {
+      "weights": {
+        "support": 5
+      }
+    },
+    "Nasus": {
+      "weights": {
+        "top": 5,
+        "mid": 2,
+        "support": 1
+      }
+    },
+    "Nautilus": {
+      "weights": {
+        "support": 5,
+        "mid": 2,
+        "jungle": 1,
+        "top": 1
+      }
+    },
+    "Neeko": {
+      "weights": {
+        "mid": 5,
+        "support": 4,
+        "top": 1
+      }
+    },
+    "Nidalee": {
+      "weights": {
+        "jungle": 5,
+        "top": 1
+      }
+    },
+    "Nilah": {
+      "weights": {
+        "adc": 5
+      }
+    },
+    "Nocturne": {
+      "weights": {
+        "jungle": 5,
+        "mid": 1
+      }
+    },
+    "Nunu": {
+      "weights": {
+        "jungle": 5
+      }
+    },
+    "Olaf": {
+      "weights": {
+        "top": 5,
+        "jungle": 4
+      }
+    },
+    "Orianna": {
+      "weights": {
+        "mid": 5,
+        "support": 1
+      }
+    },
+    "Ornn": {
+      "weights": {
+        "top": 5
+      }
+    },
+    "Pantheon": {
+      "weights": {
+        "mid": 5,
+        "top": 5,
+        "jungle": 3,
+        "support": 4
+      }
+    },
+    "Poppy": {
+      "weights": {
+        "support": 5,
+        "top": 5,
+        "jungle": 5
+      }
+    },
+    "Pyke": {
+      "weights": {
+        "support": 5,
+        "mid": 2
+      }
+    },
+    "Qiyana": {
+      "weights": {
+        "mid": 5,
+        "jungle": 3
+      }
+    },
+    "Quinn": {
+      "weights": {
+        "top": 5,
+        "mid": 2
+      }
+    },
+    "Rakan": {
+      "weights": {
+        "support": 5
+      }
+    },
+    "Rammus": {
+      "weights": {
+        "jungle": 5,
+        "top": 1
+      }
+    },
+    "RekSai": {
+      "weights": {
+        "jungle": 5,
+        "top": 2
+      }
+    },
+    "Rell": {
+      "weights": {
+        "support": 5
+      }
+    },
+    "Renata": {
+      "weights": {
+        "support": 5
+      }
+    },
+    "Renekton": {
+      "weights": {
+        "top": 5
+      }
+    },
+    "Rengar": {
+      "weights": {
+        "jungle": 5,
+        "top": 4
+      }
+    },
+    "Riven": {
+      "weights": {
+        "top": 5
+      }
+    },
+    "Rumble": {
+      "weights": {
+        "top": 5,
+        "mid": 3,
+        "jungle": 2
+      }
+    },
+    "Ryze": {
+      "weights": {
+        "mid": 5,
+        "top": 3
+      }
+    },
+    "Samira": {
+      "weights": {
+        "adc": 5
+      }
+    },
+    "Sejuani": {
+      "weights": {
+        "jungle": 5,
+        "top": 2
+      }
+    },
+    "Senna": {
+      "weights": {
+        "support": 5,
+        "adc": 3
+      },
+      "note": "La selezione dei campioni non rivela il farming; con Tahm Kench o altri tank può servire una correzione."
+    },
+    "Seraphine": {
+      "weights": {
+        "support": 5,
+        "adc": 5,
+        "mid": 3
+      }
+    },
+    "Sett": {
+      "weights": {
+        "top": 5,
+        "mid": 2,
+        "support": 2
+      }
+    },
+    "Shaco": {
+      "weights": {
+        "jungle": 5,
+        "support": 3
+      }
+    },
+    "Shen": {
+      "weights": {
+        "top": 5,
+        "support": 3
+      }
+    },
+    "Shyvana": {
+      "weights": {
+        "jungle": 5,
+        "top": 3
+      }
+    },
+    "Singed": {
+      "weights": {
+        "top": 5,
+        "mid": 2
+      }
+    },
+    "Sion": {
+      "weights": {
+        "top": 5,
+        "mid": 2,
+        "support": 1
+      }
+    },
+    "Sivir": {
+      "weights": {
+        "adc": 5
+      }
+    },
+    "Skarner": {
+      "weights": {
+        "jungle": 5,
+        "top": 3
+      }
+    },
+    "Smolder": {
+      "weights": {
+        "adc": 5,
+        "mid": 4,
+        "top": 3
+      }
+    },
+    "Sona": {
+      "weights": {
+        "support": 5
+      }
+    },
+    "Soraka": {
+      "weights": {
+        "support": 5,
+        "top": 1
+      }
+    },
+    "Swain": {
+      "weights": {
+        "mid": 5,
+        "adc": 4,
+        "support": 4,
+        "top": 2
+      }
+    },
+    "Sylas": {
+      "weights": {
+        "mid": 5,
+        "top": 3,
+        "jungle": 2
+      }
+    },
+    "Syndra": {
+      "weights": {
+        "mid": 5,
+        "adc": 2
+      }
+    },
+    "TahmKench": {
+      "weights": {
+        "top": 5,
+        "support": 4,
+        "adc": 1
+      }
+    },
+    "Taliyah": {
+      "weights": {
+        "mid": 5,
+        "jungle": 5,
+        "support": 2
+      }
+    },
+    "Talon": {
+      "weights": {
+        "mid": 5,
+        "jungle": 4
+      }
+    },
+    "Taric": {
+      "weights": {
+        "support": 5,
+        "top": 1
+      }
+    },
+    "Teemo": {
+      "weights": {
+        "top": 5,
+        "jungle": 2,
+        "support": 2,
+        "mid": 1
+      }
+    },
+    "Thresh": {
+      "weights": {
+        "support": 5
+      }
+    },
+    "Tristana": {
+      "weights": {
+        "adc": 5,
+        "mid": 4
+      }
+    },
+    "Trundle": {
+      "weights": {
+        "top": 5,
+        "jungle": 4
+      }
+    },
+    "Tryndamere": {
+      "weights": {
+        "top": 5,
+        "mid": 3
+      }
+    },
+    "TwistedFate": {
+      "weights": {
+        "mid": 5,
+        "adc": 2,
+        "top": 2
+      }
+    },
+    "Twitch": {
+      "weights": {
+        "adc": 5,
+        "jungle": 1,
+        "support": 1
+      }
+    },
+    "Udyr": {
+      "weights": {
+        "jungle": 5,
+        "top": 3
+      }
+    },
+    "Urgot": {
+      "weights": {
+        "top": 5
+      }
+    },
+    "Varus": {
+      "weights": {
+        "adc": 5,
+        "top": 3,
+        "mid": 2
+      }
+    },
+    "Vayne": {
+      "weights": {
+        "adc": 5,
+        "top": 4
+      }
+    },
+    "Veigar": {
+      "weights": {
+        "mid": 5,
+        "adc": 4,
+        "support": 1
+      }
+    },
+    "Velkoz": {
+      "weights": {
+        "mid": 5,
+        "support": 5,
+        "adc": 2
+      }
+    },
+    "Vex": {
+      "weights": {
+        "mid": 5
+      }
+    },
+    "Vi": {
+      "weights": {
+        "jungle": 5
+      }
+    },
+    "Viego": {
+      "weights": {
+        "jungle": 5
+      }
+    },
+    "Viktor": {
+      "weights": {
+        "mid": 5
+      }
+    },
+    "Vladimir": {
+      "weights": {
+        "mid": 5,
+        "top": 4
+      }
+    },
+    "Volibear": {
+      "weights": {
+        "top": 5,
+        "jungle": 4
+      }
+    },
+    "Warwick": {
+      "weights": {
+        "jungle": 5,
+        "top": 4
+      }
+    },
+    "Xayah": {
+      "weights": {
+        "adc": 5
+      }
+    },
+    "Xerath": {
+      "weights": {
+        "mid": 5,
+        "support": 5
+      }
+    },
+    "XinZhao": {
+      "weights": {
+        "jungle": 5
+      }
+    },
+    "Yasuo": {
+      "weights": {
+        "mid": 5,
+        "top": 4,
+        "adc": 4
+      }
+    },
+    "Yone": {
+      "weights": {
+        "mid": 5,
+        "top": 4
+      }
+    },
+    "Yorick": {
+      "weights": {
+        "top": 5
+      }
+    },
+    "Yunara": {
+      "weights": {
+        "adc": 5
+      },
+      "evidence": "yunara_kit"
+    },
+    "Yuumi": {
+      "weights": {
+        "support": 5
+      }
+    },
+    "Zaahen": {
+      "weights": {
+        "top": 5
+      },
+      "evidence": "zaahen_roles"
+    },
+    "Zac": {
+      "weights": {
+        "jungle": 5,
+        "top": 3,
+        "support": 2,
+        "mid": 1
+      }
+    },
+    "Zed": {
+      "weights": {
+        "mid": 5,
+        "jungle": 3
+      }
+    },
+    "Zeri": {
+      "weights": {
+        "adc": 5
+      }
+    },
+    "Ziggs": {
+      "weights": {
+        "adc": 5,
+        "mid": 4
+      }
+    },
+    "Zilean": {
+      "weights": {
+        "support": 5,
+        "mid": 4
+      }
+    },
+    "Zoe": {
+      "weights": {
+        "mid": 5,
+        "support": 1
+      }
+    },
+    "Zyra": {
+      "weights": {
+        "support": 5,
+        "jungle": 3
+      }
+    }
+  }
+}

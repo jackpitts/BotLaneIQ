@@ -1,0 +1,2108 @@
+{
+  "source": "Riot Games Data Dragon",
+  "documentation": "https://developer.riotgames.com/docs/lol#data-dragon",
+  "captured_at": "2026-12-13T12:59:21.285792+00:00",
+  "portrait_patch": "16.24.1",
+  "splash_notice": "Official base-skin splash URLs are not versioned; hashes pin the included bytes.",
+  "attribution": "Champion names and artwork © Riot Games. BotLane IQ is not endorsed by Riot Games.",
+  "assets": [
+    {
+      "champion": "Aatrox",
+      "kind": "portrait",
+      "path": "data/portraits/Aatrox.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Aatrox.png",
+      "patch": "16.24.1",
+      "bytes": 25644,
+      "sha256": "852d739fb696684549064266851df91ecd03729e06b1a192dc14af01549b7f3f"
+    },
+    {
+      "champion": "Ahri",
+      "kind": "portrait",
+      "path": "data/portraits/Ahri.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ahri.png",
+      "patch": "16.24.1",
+      "bytes": 28511,
+      "sha256": "8e93368d97e3d302463c4e83ac5980d1f0a3a0aaf92ac44435730fecbd55b565"
+    },
+    {
+      "champion": "Akali",
+      "kind": "portrait",
+      "path": "data/portraits/Akali.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Akali.png",
+      "patch": "16.24.1",
+      "bytes": 27191,
+      "sha256": "a62acc32c454b5cc39cebd0769f940b34f3d39ddaf157b95acb176027f81e17a"
+    },
+    {
+      "champion": "Akshan",
+      "kind": "portrait",
+      "path": "data/portraits/Akshan.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Akshan.png",
+      "patch": "16.24.1",
+      "bytes": 25518,
+      "sha256": "da9a6cec8d8085b85e35b7ef0f4fb0ef368992b86760ea72a6539095482e5043"
+    },
+    {
+      "champion": "Alistar",
+      "kind": "portrait",
+      "path": "data/portraits/Alistar.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Alistar.png",
+      "patch": "16.24.1",
+      "bytes": 28116,
+      "sha256": "a1b9e0dc85d186fea8b7eccb91b7dc770ea6d3c5d5b53d9698cdf33524879259"
+    },
+    {
+      "champion": "Ambessa",
+      "kind": "portrait",
+      "path": "data/portraits/Ambessa.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ambessa.png",
+      "patch": "16.24.1",
+      "bytes": 20689,
+      "sha256": "ce2bf0adfc1cb9e46430f318e73ec1c0bf257e5afe84b584acb88f15bfdb3646"
+    },
+    {
+      "champion": "Amumu",
+      "kind": "portrait",
+      "path": "data/portraits/Amumu.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Amumu.png",
+      "patch": "16.24.1",
+      "bytes": 24683,
+      "sha256": "bb20e52d6f4808d3c3cb5038397fdbff174544ee7c9cf9271deee9240a4b1204"
+    },
+    {
+      "champion": "Anivia",
+      "kind": "portrait",
+      "path": "data/portraits/Anivia.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Anivia.png",
+      "patch": "16.24.1",
+      "bytes": 27008,
+      "sha256": "f10e316692a616d9f27ff5548a52aa128e794ce736b8daa3e1a2b86217a406d5"
+    },
+    {
+      "champion": "Annie",
+      "kind": "portrait",
+      "path": "data/portraits/Annie.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Annie.png",
+      "patch": "16.24.1",
+      "bytes": 30267,
+      "sha256": "97720fcc698033b18382e7475800d4aac6c436712d997d99df4a0ae99f6829e2"
+    },
+    {
+      "champion": "Aphelios",
+      "kind": "portrait",
+      "path": "data/portraits/Aphelios.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Aphelios.png",
+      "patch": "16.24.1",
+      "bytes": 25225,
+      "sha256": "1db20831bdc7a01918adac84c3afffe3ce4ea8e2f2bee54d70dec220bd1ea6fc"
+    },
+    {
+      "champion": "Ashe",
+      "kind": "portrait",
+      "path": "data/portraits/Ashe.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ashe.png",
+      "patch": "16.24.1",
+      "bytes": 32121,
+      "sha256": "423666bdb0685355be4576f78eb6406fd49469b4f6e9f780f1c5eb4349fed91f"
+    },
+    {
+      "champion": "AurelionSol",
+      "kind": "portrait",
+      "path": "data/portraits/AurelionSol.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/AurelionSol.png",
+      "patch": "16.24.1",
+      "bytes": 26953,
+      "sha256": "a8888510b555c75b35f291a1474e28f46875a543eafcbf4d3595a71654856d7c"
+    },
+    {
+      "champion": "Aurora",
+      "kind": "portrait",
+      "path": "data/portraits/Aurora.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Aurora.png",
+      "patch": "16.24.1",
+      "bytes": 31037,
+      "sha256": "cb291047d565205ffe91bbbd3fc34592452b2f55b7706430a31c8ac188d99a33"
+    },
+    {
+      "champion": "Azir",
+      "kind": "portrait",
+      "path": "data/portraits/Azir.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Azir.png",
+      "patch": "16.24.1",
+      "bytes": 25934,
+      "sha256": "fa90e249ef38adeabd757f24fc4069db8caccdf64353868d9683a5a9c4c81a35"
+    },
+    {
+      "champion": "Bard",
+      "kind": "portrait",
+      "path": "data/portraits/Bard.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Bard.png",
+      "patch": "16.24.1",
+      "bytes": 31628,
+      "sha256": "18ee517f6453831c0730d73cbf1628001e53a5acced928d4d78e34a28051094d"
+    },
+    {
+      "champion": "Belveth",
+      "kind": "portrait",
+      "path": "data/portraits/Belveth.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Belveth.png",
+      "patch": "16.24.1",
+      "bytes": 25348,
+      "sha256": "9959345f8316af4ff29d9bf68ab6c8450c85a3742ba4f3e6952ab19d4d0057f1"
+    },
+    {
+      "champion": "Blitzcrank",
+      "kind": "portrait",
+      "path": "data/portraits/Blitzcrank.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Blitzcrank.png",
+      "patch": "16.24.1",
+      "bytes": 29858,
+      "sha256": "753db19576c52ab7af43bd5ec2631023654567ecb2e0d83389d016927610d74c"
+    },
+    {
+      "champion": "Brand",
+      "kind": "portrait",
+      "path": "data/portraits/Brand.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Brand.png",
+      "patch": "16.24.1",
+      "bytes": 30626,
+      "sha256": "c50bbafb3ed2beea470479b28cd9b2e233a9f88760e61a76cd413d68bafbac52"
+    },
+    {
+      "champion": "Braum",
+      "kind": "portrait",
+      "path": "data/portraits/Braum.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Braum.png",
+      "patch": "16.24.1",
+      "bytes": 23674,
+      "sha256": "1ada9222fe928d32cca4b91fc374fb41cacb6157f0122a390ca611c3e2c29daa"
+    },
+    {
+      "champion": "Briar",
+      "kind": "portrait",
+      "path": "data/portraits/Briar.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Briar.png",
+      "patch": "16.24.1",
+      "bytes": 31369,
+      "sha256": "dbecebf6559e79383b208ea340c1cffeea0867b757dff0b8525dd0e0a751ff1c"
+    },
+    {
+      "champion": "Caitlyn",
+      "kind": "portrait",
+      "path": "data/portraits/Caitlyn.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Caitlyn.png",
+      "patch": "16.24.1",
+      "bytes": 25976,
+      "sha256": "f7a515360f30f33dfe5ab4e8886ce59a70c2d333f924252f48f5f9a2fbc6edf4"
+    },
+    {
+      "champion": "Camille",
+      "kind": "portrait",
+      "path": "data/portraits/Camille.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Camille.png",
+      "patch": "16.24.1",
+      "bytes": 26879,
+      "sha256": "54bfa2dc66fc3885279d4546a4d9651f3a16bd4e4474ceaf2e319bf7f673138a"
+    },
+    {
+      "champion": "Cassiopeia",
+      "kind": "portrait",
+      "path": "data/portraits/Cassiopeia.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Cassiopeia.png",
+      "patch": "16.24.1",
+      "bytes": 26205,
+      "sha256": "da2ad096fc5237e31a1e9d9ebb9b6db6de65e2cab126c9a607c3fa7a36bc8e54"
+    },
+    {
+      "champion": "Chogath",
+      "kind": "portrait",
+      "path": "data/portraits/Chogath.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Chogath.png",
+      "patch": "16.24.1",
+      "bytes": 32006,
+      "sha256": "f5381fea0255a8a903381728fec79862dc5c426e25774c5e18def583fb3b1dfb"
+    },
+    {
+      "champion": "Corki",
+      "kind": "portrait",
+      "path": "data/portraits/Corki.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Corki.png",
+      "patch": "16.24.1",
+      "bytes": 28457,
+      "sha256": "db997e48b9a4cda57b6e934c131d4718aca559f2b5bdaacc8e81a19d3c2953bb"
+    },
+    {
+      "champion": "Darius",
+      "kind": "portrait",
+      "path": "data/portraits/Darius.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Darius.png",
+      "patch": "16.24.1",
+      "bytes": 27666,
+      "sha256": "4c73167413335e00b3ece58fadaa495a0c3fe05184b246b0f8b9af923a0d3d81"
+    },
+    {
+      "champion": "Diana",
+      "kind": "portrait",
+      "path": "data/portraits/Diana.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Diana.png",
+      "patch": "16.24.1",
+      "bytes": 24762,
+      "sha256": "d967ef71d043a49c60dce6f19725fd17d8e8362ea3c059f9ba38906688905d93"
+    },
+    {
+      "champion": "DrMundo",
+      "kind": "portrait",
+      "path": "data/portraits/DrMundo.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/DrMundo.png",
+      "patch": "16.24.1",
+      "bytes": 30630,
+      "sha256": "496b97ef027d5f90b583329269714623701ad12d013c610ee4c7465916ecb8e0"
+    },
+    {
+      "champion": "Draven",
+      "kind": "portrait",
+      "path": "data/portraits/Draven.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Draven.png",
+      "patch": "16.24.1",
+      "bytes": 26400,
+      "sha256": "9b62ecd81173ff55d83a7a9e42d7f9553288856e8365cc3bcbbf4ce3bf4091a6"
+    },
+    {
+      "champion": "Ekko",
+      "kind": "portrait",
+      "path": "data/portraits/Ekko.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ekko.png",
+      "patch": "16.24.1",
+      "bytes": 26511,
+      "sha256": "6b2219dd6a3888d5572a2b2f2f522c3eeac490578f82f58171adfdf8e647b093"
+    },
+    {
+      "champion": "Elise",
+      "kind": "portrait",
+      "path": "data/portraits/Elise.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Elise.png",
+      "patch": "16.24.1",
+      "bytes": 27566,
+      "sha256": "cb7e3ec0658c4e8cf86f2829b12203af68cfc9ab95b98579957427134d00c6e0"
+    },
+    {
+      "champion": "Evelynn",
+      "kind": "portrait",
+      "path": "data/portraits/Evelynn.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Evelynn.png",
+      "patch": "16.24.1",
+      "bytes": 27174,
+      "sha256": "7b09f45c7350fe57217f6833fb97427ea6cc8312b902f7fb8bbbf2a6d5c2f506"
+    },
+    {
+      "champion": "Ezreal",
+      "kind": "portrait",
+      "path": "data/portraits/Ezreal.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ezreal.png",
+      "patch": "16.24.1",
+      "bytes": 31064,
+      "sha256": "676467c4362b8745a27db93a44619179820add83be95583d7b2adcfcb4eb7e35"
+    },
+    {
+      "champion": "Fiddlesticks",
+      "kind": "portrait",
+      "path": "data/portraits/Fiddlesticks.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Fiddlesticks.png",
+      "patch": "16.24.1",
+      "bytes": 27884,
+      "sha256": "681544df2412f89a96052e835abe3327cfdd73801868aad20d07576a8157cc32"
+    },
+    {
+      "champion": "Fiora",
+      "kind": "portrait",
+      "path": "data/portraits/Fiora.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Fiora.png",
+      "patch": "16.24.1",
+      "bytes": 28094,
+      "sha256": "b76387ea62f007ece3e06e589ac15bc9bf5452472b70a0d847d096b06f6785b7"
+    },
+    {
+      "champion": "Fizz",
+      "kind": "portrait",
+      "path": "data/portraits/Fizz.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Fizz.png",
+      "patch": "16.24.1",
+      "bytes": 27947,
+      "sha256": "447fa01c18cc5bdcd0e014825f7825a93f05d32bde8226bb69fdf58fd6412999"
+    },
+    {
+      "champion": "Galio",
+      "kind": "portrait",
+      "path": "data/portraits/Galio.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Galio.png",
+      "patch": "16.24.1",
+      "bytes": 24739,
+      "sha256": "25b4acea5a0d8d2b4de819e62fbf7e7bb4afdb94e0d18e8896cb28112a13dc3f"
+    },
+    {
+      "champion": "Gangplank",
+      "kind": "portrait",
+      "path": "data/portraits/Gangplank.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Gangplank.png",
+      "patch": "16.24.1",
+      "bytes": 28742,
+      "sha256": "f2bed51abb3d68897a161e152f03e9c9e0bc13039e6b709f551397a52e5aeb39"
+    },
+    {
+      "champion": "Garen",
+      "kind": "portrait",
+      "path": "data/portraits/Garen.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Garen.png",
+      "patch": "16.24.1",
+      "bytes": 30705,
+      "sha256": "53018603962e1867b391071f159bb4c60d57919422585c33bfd36551e97f3752"
+    },
+    {
+      "champion": "Gnar",
+      "kind": "portrait",
+      "path": "data/portraits/Gnar.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Gnar.png",
+      "patch": "16.24.1",
+      "bytes": 25845,
+      "sha256": "d566858ab7ae4a6887f3490cedcd9a7097f5b5214d78c0b7f1b631567f8d739e"
+    },
+    {
+      "champion": "Gragas",
+      "kind": "portrait",
+      "path": "data/portraits/Gragas.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Gragas.png",
+      "patch": "16.24.1",
+      "bytes": 28755,
+      "sha256": "06599cb8a6b083a3250c3bcd701b1bab1c8f9dab6ea52c7709ac2c895431f4f6"
+    },
+    {
+      "champion": "Graves",
+      "kind": "portrait",
+      "path": "data/portraits/Graves.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Graves.png",
+      "patch": "16.24.1",
+      "bytes": 28267,
+      "sha256": "6f171c830d729e9b8b23c6a4d772f2bd44f90304101f1e6a299920b4ecda67d9"
+    },
+    {
+      "champion": "Gwen",
+      "kind": "portrait",
+      "path": "data/portraits/Gwen.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Gwen.png",
+      "patch": "16.24.1",
+      "bytes": 31229,
+      "sha256": "a7bba2bc0970bc5098396a4578a2cb72908630125011502bd2c0ee183ceb29d9"
+    },
+    {
+      "champion": "Hecarim",
+      "kind": "portrait",
+      "path": "data/portraits/Hecarim.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Hecarim.png",
+      "patch": "16.24.1",
+      "bytes": 28985,
+      "sha256": "ba5b2d3fd406fdd81e52e359231024ef4877009bdcf61c9d7ca389916fe61509"
+    },
+    {
+      "champion": "Heimerdinger",
+      "kind": "portrait",
+      "path": "data/portraits/Heimerdinger.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Heimerdinger.png",
+      "patch": "16.24.1",
+      "bytes": 32532,
+      "sha256": "3e54bea65546474fa1154f9ac25c73bd51aff36db5c808377553b1e9f252c56d"
+    },
+    {
+      "champion": "Hwei",
+      "kind": "portrait",
+      "path": "data/portraits/Hwei.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Hwei.png",
+      "patch": "16.24.1",
+      "bytes": 24613,
+      "sha256": "c8aeb272d4f4990ee87b7b7f857840d214e99f1707c9aebb6529ac6e0bc5f5ff"
+    },
+    {
+      "champion": "Illaoi",
+      "kind": "portrait",
+      "path": "data/portraits/Illaoi.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Illaoi.png",
+      "patch": "16.24.1",
+      "bytes": 25338,
+      "sha256": "1334b302ec0fb4895e15033351122427786cfc25c6c30b4f9b43e2a8212314c1"
+    },
+    {
+      "champion": "Irelia",
+      "kind": "portrait",
+      "path": "data/portraits/Irelia.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Irelia.png",
+      "patch": "16.24.1",
+      "bytes": 29037,
+      "sha256": "a8cd7e83c7b327516869d67eb9cd96499bcf720d799b814830373cb200a98c9c"
+    },
+    {
+      "champion": "Ivern",
+      "kind": "portrait",
+      "path": "data/portraits/Ivern.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ivern.png",
+      "patch": "16.24.1",
+      "bytes": 25942,
+      "sha256": "a79756ca23f8f93a882f47e4ce5d4228b70bf002a1ea320d5a69fa16491c5df4"
+    },
+    {
+      "champion": "Janna",
+      "kind": "portrait",
+      "path": "data/portraits/Janna.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Janna.png",
+      "patch": "16.24.1",
+      "bytes": 28129,
+      "sha256": "d0a7b79a9d7673b429fc94bb2718a27bff8cdbbbafe9fac294f1cf0cc1982d83"
+    },
+    {
+      "champion": "JarvanIV",
+      "kind": "portrait",
+      "path": "data/portraits/JarvanIV.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/JarvanIV.png",
+      "patch": "16.24.1",
+      "bytes": 28504,
+      "sha256": "9da74ae808585eff7f130f47ce4c6c3ddab0b302b1d39902e273ae0253592764"
+    },
+    {
+      "champion": "Jax",
+      "kind": "portrait",
+      "path": "data/portraits/Jax.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jax.png",
+      "patch": "16.24.1",
+      "bytes": 27107,
+      "sha256": "441e8d865d461bc338a2d2d5a2a09f6151bbfdb4795ec8b59e66ee8654eebcca"
+    },
+    {
+      "champion": "Jayce",
+      "kind": "portrait",
+      "path": "data/portraits/Jayce.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jayce.png",
+      "patch": "16.24.1",
+      "bytes": 23552,
+      "sha256": "81301e79adf1c92dd700defb5e1ee11cb8b7ef04b7034554aacb067c66256a38"
+    },
+    {
+      "champion": "Jhin",
+      "kind": "portrait",
+      "path": "data/portraits/Jhin.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jhin.png",
+      "patch": "16.24.1",
+      "bytes": 25526,
+      "sha256": "dd24ce955ba61995956f1a48cb9b90b9b52936bb23bf05e0cb74cfc9c74a4b0c"
+    },
+    {
+      "champion": "Jinx",
+      "kind": "portrait",
+      "path": "data/portraits/Jinx.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jinx.png",
+      "patch": "16.24.1",
+      "bytes": 27938,
+      "sha256": "2777d44345974b93f8af378430811670566d0451b6410b2caff2984e93797357"
+    },
+    {
+      "champion": "KSante",
+      "kind": "portrait",
+      "path": "data/portraits/KSante.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/KSante.png",
+      "patch": "16.24.1",
+      "bytes": 25880,
+      "sha256": "d7d62b07df5b66497195c68e3e2bbdc8c3d6078066aa2ed170cfbcb0fc2f5ddf"
+    },
+    {
+      "champion": "Kaisa",
+      "kind": "portrait",
+      "path": "data/portraits/Kaisa.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kaisa.png",
+      "patch": "16.24.1",
+      "bytes": 26828,
+      "sha256": "e0e86ccb7143d20bcbd83f192530f9712bf4b1d6306ec07a06992d4b72676443"
+    },
+    {
+      "champion": "Kalista",
+      "kind": "portrait",
+      "path": "data/portraits/Kalista.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kalista.png",
+      "patch": "16.24.1",
+      "bytes": 28603,
+      "sha256": "3809361a78dfb97d3660fd47345145287d48af10909426d353b451cf52dc093b"
+    },
+    {
+      "champion": "Karma",
+      "kind": "portrait",
+      "path": "data/portraits/Karma.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Karma.png",
+      "patch": "16.24.1",
+      "bytes": 30154,
+      "sha256": "e1df55d95c9a90445b59615db2984c3a8a9d8df3578faf968872bbe2e0075bc0"
+    },
+    {
+      "champion": "Karthus",
+      "kind": "portrait",
+      "path": "data/portraits/Karthus.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Karthus.png",
+      "patch": "16.24.1",
+      "bytes": 28743,
+      "sha256": "2b7015e102317b52900f9c69adfe462426301ac0f62c54502fdeae518d30392e"
+    },
+    {
+      "champion": "Kassadin",
+      "kind": "portrait",
+      "path": "data/portraits/Kassadin.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kassadin.png",
+      "patch": "16.24.1",
+      "bytes": 29874,
+      "sha256": "a7616e721346eef6a2af65470f98757e4ad184a53685d412edec583dd5989a15"
+    },
+    {
+      "champion": "Katarina",
+      "kind": "portrait",
+      "path": "data/portraits/Katarina.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Katarina.png",
+      "patch": "16.24.1",
+      "bytes": 26732,
+      "sha256": "998f3a479b5441f86f4031aace49bbd70bb83a76c05d39b0697288fe50ba029e"
+    },
+    {
+      "champion": "Kayle",
+      "kind": "portrait",
+      "path": "data/portraits/Kayle.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kayle.png",
+      "patch": "16.24.1",
+      "bytes": 24103,
+      "sha256": "63dd90ebddcf8fcda57aa20f6f6b490ceea0958a45f9411946d4b9bd0d1293c6"
+    },
+    {
+      "champion": "Kayn",
+      "kind": "portrait",
+      "path": "data/portraits/Kayn.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kayn.png",
+      "patch": "16.24.1",
+      "bytes": 25653,
+      "sha256": "7a7e6e8f8df01879296ed9de5710329a2f3c541418ae277c65175e1ba2212982"
+    },
+    {
+      "champion": "Kennen",
+      "kind": "portrait",
+      "path": "data/portraits/Kennen.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kennen.png",
+      "patch": "16.24.1",
+      "bytes": 26105,
+      "sha256": "71239ebd9236d5d0fdbccfb8741727e6f13dd007a4d6905e5aa82f6b36aceebd"
+    },
+    {
+      "champion": "Khazix",
+      "kind": "portrait",
+      "path": "data/portraits/Khazix.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Khazix.png",
+      "patch": "16.24.1",
+      "bytes": 23545,
+      "sha256": "30007408b2c91e58a8036116f222f70b1d148699b994a109a30eacb4eff6bb63"
+    },
+    {
+      "champion": "Kindred",
+      "kind": "portrait",
+      "path": "data/portraits/Kindred.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kindred.png",
+      "patch": "16.24.1",
+      "bytes": 29250,
+      "sha256": "a789f7340a9e390c8627be587cb4f236736f55907c8e36b792ca1f6221ade4ed"
+    },
+    {
+      "champion": "Kled",
+      "kind": "portrait",
+      "path": "data/portraits/Kled.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kled.png",
+      "patch": "16.24.1",
+      "bytes": 28478,
+      "sha256": "4d71421e5e0a4fd8092fc9b6d91cc10fb36a067fc8a74b5e2fce2e718d3f2566"
+    },
+    {
+      "champion": "KogMaw",
+      "kind": "portrait",
+      "path": "data/portraits/KogMaw.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/KogMaw.png",
+      "patch": "16.24.1",
+      "bytes": 29237,
+      "sha256": "a5836dd40801e9f6275c1b74de8ba6de2de09ab2d24ec2e9695f958917348f1a"
+    },
+    {
+      "champion": "Leblanc",
+      "kind": "portrait",
+      "path": "data/portraits/Leblanc.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Leblanc.png",
+      "patch": "16.24.1",
+      "bytes": 36027,
+      "sha256": "e48b97ce2451c37d4e4a747b37663bd1095730b4182b2805f397f60fd12c7c5d"
+    },
+    {
+      "champion": "LeeSin",
+      "kind": "portrait",
+      "path": "data/portraits/LeeSin.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/LeeSin.png",
+      "patch": "16.24.1",
+      "bytes": 24979,
+      "sha256": "890f439dd16bfa686b3c6f06f9749eb5477e5b706a8ff85cb8161f91adcff9a8"
+    },
+    {
+      "champion": "Leona",
+      "kind": "portrait",
+      "path": "data/portraits/Leona.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Leona.png",
+      "patch": "16.24.1",
+      "bytes": 31573,
+      "sha256": "d7e170e1d5c37b243663e03d480a4befe727d86d0733e3e411b90297cb192461"
+    },
+    {
+      "champion": "Lillia",
+      "kind": "portrait",
+      "path": "data/portraits/Lillia.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lillia.png",
+      "patch": "16.24.1",
+      "bytes": 28814,
+      "sha256": "b270de6af7ec29bb2fb91d6effec79f3c0b6d93811315dc54d101ee55f61fb31"
+    },
+    {
+      "champion": "Lissandra",
+      "kind": "portrait",
+      "path": "data/portraits/Lissandra.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lissandra.png",
+      "patch": "16.24.1",
+      "bytes": 28806,
+      "sha256": "ece7fc0269138d30380dbb0420ccf822e7ca95819d7d911a0e29f7d10cf7445d"
+    },
+    {
+      "champion": "Locke",
+      "kind": "portrait",
+      "path": "data/portraits/Locke.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Locke.png",
+      "patch": "16.24.1",
+      "bytes": 36247,
+      "sha256": "f05b0779ef6873f798d42f0bff433d54a7ba761d487ef36dd3de0c32bdf98d28"
+    },
+    {
+      "champion": "Lucian",
+      "kind": "portrait",
+      "path": "data/portraits/Lucian.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lucian.png",
+      "patch": "16.24.1",
+      "bytes": 27998,
+      "sha256": "75e3de3e43f732f815293472167e0022118a0be55a627f10794bc8043e2602cb"
+    },
+    {
+      "champion": "Lulu",
+      "kind": "portrait",
+      "path": "data/portraits/Lulu.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lulu.png",
+      "patch": "16.24.1",
+      "bytes": 29539,
+      "sha256": "ca22c4a042d66085ef7794c8b351b57880739be454aa4128fbdd7506c02d1a50"
+    },
+    {
+      "champion": "Lux",
+      "kind": "portrait",
+      "path": "data/portraits/Lux.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lux.png",
+      "patch": "16.24.1",
+      "bytes": 29188,
+      "sha256": "64639bea2aa7d622dd07287de7a7820950e567f0993c7dcc422e1e699fd743fd"
+    },
+    {
+      "champion": "Malphite",
+      "kind": "portrait",
+      "path": "data/portraits/Malphite.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Malphite.png",
+      "patch": "16.24.1",
+      "bytes": 26063,
+      "sha256": "233005b989ae25fc6e5e22d1325291bce2d64e49767ebb83413c0f91e1b157c6"
+    },
+    {
+      "champion": "Malzahar",
+      "kind": "portrait",
+      "path": "data/portraits/Malzahar.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Malzahar.png",
+      "patch": "16.24.1",
+      "bytes": 27604,
+      "sha256": "c0f9eb031b22805d1bbed0cd0ee2a7f148541076c1655271665325e2dbf06911"
+    },
+    {
+      "champion": "Maokai",
+      "kind": "portrait",
+      "path": "data/portraits/Maokai.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Maokai.png",
+      "patch": "16.24.1",
+      "bytes": 27854,
+      "sha256": "7e68c320efa332ba9126c6d2d6ccd3a51939d7d1f2b31785fbec8594a0e6f6b3"
+    },
+    {
+      "champion": "MasterYi",
+      "kind": "portrait",
+      "path": "data/portraits/MasterYi.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/MasterYi.png",
+      "patch": "16.24.1",
+      "bytes": 29421,
+      "sha256": "1c23534926a7956a260591fb3cee8f38cb6de3d9d4f064fe93fb88c8f76b1b66"
+    },
+    {
+      "champion": "Mel",
+      "kind": "portrait",
+      "path": "data/portraits/Mel.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Mel.png",
+      "patch": "16.24.1",
+      "bytes": 29534,
+      "sha256": "e464fe1e53f45f3c603cdf1bab1cd182ce6a429840e008d30ed41411d4a68ea0"
+    },
+    {
+      "champion": "Milio",
+      "kind": "portrait",
+      "path": "data/portraits/Milio.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Milio.png",
+      "patch": "16.24.1",
+      "bytes": 27199,
+      "sha256": "86517cc10c6c5670dcd6821a2e5c7bbb9e16aac597cda5d04578933bd5861343"
+    },
+    {
+      "champion": "MissFortune",
+      "kind": "portrait",
+      "path": "data/portraits/MissFortune.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/MissFortune.png",
+      "patch": "16.24.1",
+      "bytes": 25963,
+      "sha256": "a8c3048bfb76b4e8b34e00193ed2febe69669918055ffda835ddb24905588733"
+    },
+    {
+      "champion": "MonkeyKing",
+      "kind": "portrait",
+      "path": "data/portraits/MonkeyKing.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/MonkeyKing.png",
+      "patch": "16.24.1",
+      "bytes": 29161,
+      "sha256": "2264db1ffde08659aee3380c8ac5643771d872d95a9c9090951d7f2849e61353"
+    },
+    {
+      "champion": "Mordekaiser",
+      "kind": "portrait",
+      "path": "data/portraits/Mordekaiser.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Mordekaiser.png",
+      "patch": "16.24.1",
+      "bytes": 26259,
+      "sha256": "3d3521dedf02d446ae2a506b8b5395a9fba690567dbf6be3cf4523e8c439d9b8"
+    },
+    {
+      "champion": "Morgana",
+      "kind": "portrait",
+      "path": "data/portraits/Morgana.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Morgana.png",
+      "patch": "16.24.1",
+      "bytes": 26025,
+      "sha256": "bd170027904c2e5a354e53dca0f5d50516a4f3d60a4fbb0c286c9eb32d8d8954"
+    },
+    {
+      "champion": "Naafiri",
+      "kind": "portrait",
+      "path": "data/portraits/Naafiri.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Naafiri.png",
+      "patch": "16.24.1",
+      "bytes": 23851,
+      "sha256": "75a82287766d7bc333305390675eb5bd3a0b7522d0a69a46543e7bdc301a4ed7"
+    },
+    {
+      "champion": "Nami",
+      "kind": "portrait",
+      "path": "data/portraits/Nami.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nami.png",
+      "patch": "16.24.1",
+      "bytes": 28176,
+      "sha256": "f43e652c61cd4998274e966a1e91e00fb3d51cc6202f7e53a5f2c7da160ddd23"
+    },
+    {
+      "champion": "Nasus",
+      "kind": "portrait",
+      "path": "data/portraits/Nasus.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nasus.png",
+      "patch": "16.24.1",
+      "bytes": 29763,
+      "sha256": "80b838812e5f14b1e37900d1c14c54835b535d5bd36af6ace19fd23344989be3"
+    },
+    {
+      "champion": "Nautilus",
+      "kind": "portrait",
+      "path": "data/portraits/Nautilus.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nautilus.png",
+      "patch": "16.24.1",
+      "bytes": 28532,
+      "sha256": "6e8dfa2e6ba3d4564745fe69ace7c796898aa023a2af2727b0be127316712c2c"
+    },
+    {
+      "champion": "Neeko",
+      "kind": "portrait",
+      "path": "data/portraits/Neeko.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Neeko.png",
+      "patch": "16.24.1",
+      "bytes": 28615,
+      "sha256": "0fd600e0aeeca36f9245bcbc02ca666a2493b2b68a60ecd298a2ad26c33c8a92"
+    },
+    {
+      "champion": "Nidalee",
+      "kind": "portrait",
+      "path": "data/portraits/Nidalee.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nidalee.png",
+      "patch": "16.24.1",
+      "bytes": 26077,
+      "sha256": "f6291b72f4ea9ea1fa272f61443bc3580e3f61b870be31c0743824a1c25abf33"
+    },
+    {
+      "champion": "Nilah",
+      "kind": "portrait",
+      "path": "data/portraits/Nilah.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nilah.png",
+      "patch": "16.24.1",
+      "bytes": 28372,
+      "sha256": "564103bc6f32863242ea0d39fc40eb39c70cf4a1f28297c756f83d44195048b2"
+    },
+    {
+      "champion": "Nocturne",
+      "kind": "portrait",
+      "path": "data/portraits/Nocturne.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nocturne.png",
+      "patch": "16.24.1",
+      "bytes": 27356,
+      "sha256": "b9968b3e2bd60257ed23cede9e69b184ef78096bc196d157c1f6eff9b3d900d5"
+    },
+    {
+      "champion": "Nunu",
+      "kind": "portrait",
+      "path": "data/portraits/Nunu.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nunu.png",
+      "patch": "16.24.1",
+      "bytes": 27502,
+      "sha256": "dab4f686598e93d0d430db32d824a98f34b5a0055331a654c84ea3759fe6ed6a"
+    },
+    {
+      "champion": "Olaf",
+      "kind": "portrait",
+      "path": "data/portraits/Olaf.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Olaf.png",
+      "patch": "16.24.1",
+      "bytes": 30509,
+      "sha256": "17d439590f461a2d4d5bdacd33d4d2c31009ea8f57b46a6a427b0db96f6bd0ab"
+    },
+    {
+      "champion": "Orianna",
+      "kind": "portrait",
+      "path": "data/portraits/Orianna.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Orianna.png",
+      "patch": "16.24.1",
+      "bytes": 21902,
+      "sha256": "7d70d8bcb2991de3f3512efb565c453a9d470dca78088c05aec3691d22dd7511"
+    },
+    {
+      "champion": "Ornn",
+      "kind": "portrait",
+      "path": "data/portraits/Ornn.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ornn.png",
+      "patch": "16.24.1",
+      "bytes": 25086,
+      "sha256": "91374f0919871a6490ac7b8ff9b073efb8b6a797f28302cc3751294c47c58d6e"
+    },
+    {
+      "champion": "Pantheon",
+      "kind": "portrait",
+      "path": "data/portraits/Pantheon.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Pantheon.png",
+      "patch": "16.24.1",
+      "bytes": 28793,
+      "sha256": "0ab8b436d5d7dd0a4163ec105a4977fc77abfd16757d46a9e958242f2d6858c1"
+    },
+    {
+      "champion": "Poppy",
+      "kind": "portrait",
+      "path": "data/portraits/Poppy.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Poppy.png",
+      "patch": "16.24.1",
+      "bytes": 31447,
+      "sha256": "c2cdd3a868b4b9ac5f1f3fef5ca77e930f32b0c98a5c3b83bcb099f75a4b6b7c"
+    },
+    {
+      "champion": "Pyke",
+      "kind": "portrait",
+      "path": "data/portraits/Pyke.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Pyke.png",
+      "patch": "16.24.1",
+      "bytes": 29162,
+      "sha256": "384a69fbcbfed183b2ef591923e51cb56d5f55835a4dae2da716f858cd8a7a6f"
+    },
+    {
+      "champion": "Qiyana",
+      "kind": "portrait",
+      "path": "data/portraits/Qiyana.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Qiyana.png",
+      "patch": "16.24.1",
+      "bytes": 30662,
+      "sha256": "b7bc7f2b7b4acd45b994005e87710c779c1c9bb89343e02f1fd1e98533a1f93f"
+    },
+    {
+      "champion": "Quinn",
+      "kind": "portrait",
+      "path": "data/portraits/Quinn.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Quinn.png",
+      "patch": "16.24.1",
+      "bytes": 30154,
+      "sha256": "69ac72c21c771fe80492a7a6316dbe7053c0f20f0bb35ecb59d43f6d916d90e4"
+    },
+    {
+      "champion": "Rakan",
+      "kind": "portrait",
+      "path": "data/portraits/Rakan.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rakan.png",
+      "patch": "16.24.1",
+      "bytes": 28472,
+      "sha256": "b0252249ed33b226421595e5cf4f7a6b4e4fbe9441140e65cee05f82463f87fd"
+    },
+    {
+      "champion": "Rammus",
+      "kind": "portrait",
+      "path": "data/portraits/Rammus.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rammus.png",
+      "patch": "16.24.1",
+      "bytes": 27369,
+      "sha256": "911faa8b6e8a2b5e018fa1c5f36617488036782e163faa8029d1475885cef6ab"
+    },
+    {
+      "champion": "RekSai",
+      "kind": "portrait",
+      "path": "data/portraits/RekSai.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/RekSai.png",
+      "patch": "16.24.1",
+      "bytes": 27922,
+      "sha256": "881fcd45ab0566be11312e358b9fe33f61656bbafe5b0ae4c95e5b3ca9cacfc3"
+    },
+    {
+      "champion": "Rell",
+      "kind": "portrait",
+      "path": "data/portraits/Rell.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rell.png",
+      "patch": "16.24.1",
+      "bytes": 29915,
+      "sha256": "47c0724d3b71c8b4d2ae4eed8d3b793550e1f4ef0e2bf3807696c6bf2ebaa91c"
+    },
+    {
+      "champion": "Renata",
+      "kind": "portrait",
+      "path": "data/portraits/Renata.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Renata.png",
+      "patch": "16.24.1",
+      "bytes": 27669,
+      "sha256": "59f70a9f29de3a7740594e7f0a635e2d75f7e32b44c04f1d5b2576e91494baf0"
+    },
+    {
+      "champion": "Renekton",
+      "kind": "portrait",
+      "path": "data/portraits/Renekton.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Renekton.png",
+      "patch": "16.24.1",
+      "bytes": 29409,
+      "sha256": "a3b94121970f7649896ef8c695be265d31c617e33ff9c7c86cff56d1e19724fd"
+    },
+    {
+      "champion": "Rengar",
+      "kind": "portrait",
+      "path": "data/portraits/Rengar.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rengar.png",
+      "patch": "16.24.1",
+      "bytes": 31091,
+      "sha256": "afc37ac7e29cbc58e31e3d127e26a9c1e09f05fcc489adbb512ad6710b63ff5e"
+    },
+    {
+      "champion": "Riven",
+      "kind": "portrait",
+      "path": "data/portraits/Riven.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Riven.png",
+      "patch": "16.24.1",
+      "bytes": 27993,
+      "sha256": "4527ba3804c0b78e0127608708b2a425d1c6eef5f95925c5dcfd707f5fa32139"
+    },
+    {
+      "champion": "Rumble",
+      "kind": "portrait",
+      "path": "data/portraits/Rumble.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rumble.png",
+      "patch": "16.24.1",
+      "bytes": 29584,
+      "sha256": "e14a39464abbdb4aba3ac5827e8f717ff7ce5b13d9c6a932da3fc13caa783f36"
+    },
+    {
+      "champion": "Ryze",
+      "kind": "portrait",
+      "path": "data/portraits/Ryze.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ryze.png",
+      "patch": "16.24.1",
+      "bytes": 25185,
+      "sha256": "abb747c8b8402625d4cc6b5b3c48950b192823216532c74f26d4b5ccf8851290"
+    },
+    {
+      "champion": "Samira",
+      "kind": "portrait",
+      "path": "data/portraits/Samira.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Samira.png",
+      "patch": "16.24.1",
+      "bytes": 24690,
+      "sha256": "0a30028f649d72534fddf5c66e713792511dc79cb4ce882b7b7828eeabe35aa7"
+    },
+    {
+      "champion": "Sejuani",
+      "kind": "portrait",
+      "path": "data/portraits/Sejuani.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sejuani.png",
+      "patch": "16.24.1",
+      "bytes": 31761,
+      "sha256": "a84f6106746dd2cc0c173e6a995d7310a2ee676c7a22630f041fa1869bc6ef86"
+    },
+    {
+      "champion": "Senna",
+      "kind": "portrait",
+      "path": "data/portraits/Senna.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Senna.png",
+      "patch": "16.24.1",
+      "bytes": 23661,
+      "sha256": "9ea2bd78c36f3c9b466a0f6df52154007663bb77cab7c07d87496885f0f86683"
+    },
+    {
+      "champion": "Seraphine",
+      "kind": "portrait",
+      "path": "data/portraits/Seraphine.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Seraphine.png",
+      "patch": "16.24.1",
+      "bytes": 27763,
+      "sha256": "87bfe49f6595aa4b3b002f9768487d5d410badf25dfbb0f7bb54de11b0d50254"
+    },
+    {
+      "champion": "Sett",
+      "kind": "portrait",
+      "path": "data/portraits/Sett.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sett.png",
+      "patch": "16.24.1",
+      "bytes": 26531,
+      "sha256": "95823a0688664a52d1d46ebb0392c3cc45e26ab7e7a2510292a4f36239d9eea0"
+    },
+    {
+      "champion": "Shaco",
+      "kind": "portrait",
+      "path": "data/portraits/Shaco.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Shaco.png",
+      "patch": "16.24.1",
+      "bytes": 28951,
+      "sha256": "83ad990c0196b9b33c06b6cdf672db2d1ab3025cde131961ba767ddfff9c7a8a"
+    },
+    {
+      "champion": "Shen",
+      "kind": "portrait",
+      "path": "data/portraits/Shen.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Shen.png",
+      "patch": "16.24.1",
+      "bytes": 25298,
+      "sha256": "6570a91fb958ef079805dadd8c7a628da569d9601883b6b24610f0858bda8239"
+    },
+    {
+      "champion": "Shyvana",
+      "kind": "portrait",
+      "path": "data/portraits/Shyvana.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Shyvana.png",
+      "patch": "16.24.1",
+      "bytes": 39720,
+      "sha256": "f65317e9ded51d97ea2e53293984b7a5c640242a7099df7fb3de0aad356594b0"
+    },
+    {
+      "champion": "Singed",
+      "kind": "portrait",
+      "path": "data/portraits/Singed.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Singed.png",
+      "patch": "16.24.1",
+      "bytes": 27610,
+      "sha256": "0429cad926e909454d99f3286b091a143780b87f67f867b54ab4ee152bdbec99"
+    },
+    {
+      "champion": "Sion",
+      "kind": "portrait",
+      "path": "data/portraits/Sion.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sion.png",
+      "patch": "16.24.1",
+      "bytes": 26066,
+      "sha256": "4908e30a48ec3cbdb080de1667833e2d018ea03fb296e9760066a46793adb528"
+    },
+    {
+      "champion": "Sivir",
+      "kind": "portrait",
+      "path": "data/portraits/Sivir.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sivir.png",
+      "patch": "16.24.1",
+      "bytes": 28166,
+      "sha256": "dd8642cd3fb6df0d85d1837dc94c7128e4292554a93451081a5537d0b888172b"
+    },
+    {
+      "champion": "Skarner",
+      "kind": "portrait",
+      "path": "data/portraits/Skarner.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Skarner.png",
+      "patch": "16.24.1",
+      "bytes": 29500,
+      "sha256": "cefd97204e9634f6d46216b736279b988f5e0f3ce1ca49ed43a519effd6f05c9"
+    },
+    {
+      "champion": "Smolder",
+      "kind": "portrait",
+      "path": "data/portraits/Smolder.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Smolder.png",
+      "patch": "16.24.1",
+      "bytes": 29635,
+      "sha256": "8a7ffc62f2fe7904aee014201fe75e138b2bf82710d2bc3a6cf34d50d171e076"
+    },
+    {
+      "champion": "Sona",
+      "kind": "portrait",
+      "path": "data/portraits/Sona.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sona.png",
+      "patch": "16.24.1",
+      "bytes": 26340,
+      "sha256": "e77557069fdc32b412190e8218d2df235d89265100758f0fd8a3399e7b585548"
+    },
+    {
+      "champion": "Soraka",
+      "kind": "portrait",
+      "path": "data/portraits/Soraka.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Soraka.png",
+      "patch": "16.24.1",
+      "bytes": 31969,
+      "sha256": "ca2774023350198da7025b950c85be65e3506e2f40947ca4151f0e8df4a8be15"
+    },
+    {
+      "champion": "Swain",
+      "kind": "portrait",
+      "path": "data/portraits/Swain.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Swain.png",
+      "patch": "16.24.1",
+      "bytes": 24066,
+      "sha256": "9f4550dd903cf19ee587bd0870f630ce90d6f62fac2a2d07fe46bda153db8f9b"
+    },
+    {
+      "champion": "Sylas",
+      "kind": "portrait",
+      "path": "data/portraits/Sylas.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sylas.png",
+      "patch": "16.24.1",
+      "bytes": 27292,
+      "sha256": "3e724fcd4fffd0b36ea3dd2a60d7d3ed9aeb20ebc5e2dec2e8019b31c3097647"
+    },
+    {
+      "champion": "Syndra",
+      "kind": "portrait",
+      "path": "data/portraits/Syndra.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Syndra.png",
+      "patch": "16.24.1",
+      "bytes": 30524,
+      "sha256": "51424965682912746a4ac1a66c9c7d4e3d08333aaf8a59b9865725166580f7b3"
+    },
+    {
+      "champion": "TahmKench",
+      "kind": "portrait",
+      "path": "data/portraits/TahmKench.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/TahmKench.png",
+      "patch": "16.24.1",
+      "bytes": 27628,
+      "sha256": "138eaa3abe89c804e7ef287f8d3bf69172be797965df958b259663c3d4389e42"
+    },
+    {
+      "champion": "Taliyah",
+      "kind": "portrait",
+      "path": "data/portraits/Taliyah.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Taliyah.png",
+      "patch": "16.24.1",
+      "bytes": 24435,
+      "sha256": "436958c1d99411e473c7065bd969cec65ebdf61702d5b266db7e0720a3937c85"
+    },
+    {
+      "champion": "Talon",
+      "kind": "portrait",
+      "path": "data/portraits/Talon.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Talon.png",
+      "patch": "16.24.1",
+      "bytes": 26989,
+      "sha256": "fc05e5ae6e6d4705a9db3a842fdbce11f429bf333b278f8183caef1d669919d9"
+    },
+    {
+      "champion": "Taric",
+      "kind": "portrait",
+      "path": "data/portraits/Taric.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Taric.png",
+      "patch": "16.24.1",
+      "bytes": 27875,
+      "sha256": "3a91b21a88d562717fb78ada18c95a0b7a077e0c3b941d34829ba5e4d7eceaed"
+    },
+    {
+      "champion": "Teemo",
+      "kind": "portrait",
+      "path": "data/portraits/Teemo.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Teemo.png",
+      "patch": "16.24.1",
+      "bytes": 21456,
+      "sha256": "bbf4b7238b1f62dc02b39208db764588d18a712a7ea96205f5932730c08a62ee"
+    },
+    {
+      "champion": "Thresh",
+      "kind": "portrait",
+      "path": "data/portraits/Thresh.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Thresh.png",
+      "patch": "16.24.1",
+      "bytes": 26720,
+      "sha256": "27f9bfc32eb28d9e17e42e29f8d555c91110e040991d56577f433ddc9eca6c7e"
+    },
+    {
+      "champion": "Tristana",
+      "kind": "portrait",
+      "path": "data/portraits/Tristana.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Tristana.png",
+      "patch": "16.24.1",
+      "bytes": 30313,
+      "sha256": "9f46e6dd9d49bf8fd2c6dc7397fa4badb35bf0f355334301782c7f9e13f00aa5"
+    },
+    {
+      "champion": "Trundle",
+      "kind": "portrait",
+      "path": "data/portraits/Trundle.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Trundle.png",
+      "patch": "16.24.1",
+      "bytes": 28260,
+      "sha256": "e77d99af3ac328a80a247fafec728df7be4eda7200300a597b38f093fffe234e"
+    },
+    {
+      "champion": "Tryndamere",
+      "kind": "portrait",
+      "path": "data/portraits/Tryndamere.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Tryndamere.png",
+      "patch": "16.24.1",
+      "bytes": 31840,
+      "sha256": "e715ed3a7eb5f3a0dcfb6da2a9c8ae05d9c197ef514f959d5a94bff38d4dff48"
+    },
+    {
+      "champion": "TwistedFate",
+      "kind": "portrait",
+      "path": "data/portraits/TwistedFate.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/TwistedFate.png",
+      "patch": "16.24.1",
+      "bytes": 24949,
+      "sha256": "5f5944763b0d7c8fc68edad413a908799e2cfcae8a850a6ff746a16afc553670"
+    },
+    {
+      "champion": "Twitch",
+      "kind": "portrait",
+      "path": "data/portraits/Twitch.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Twitch.png",
+      "patch": "16.24.1",
+      "bytes": 28474,
+      "sha256": "823c7394b6cdc9fcc0b70f0e71578d8fbe1f06533e1010aa7785ebae4d1209ad"
+    },
+    {
+      "champion": "Udyr",
+      "kind": "portrait",
+      "path": "data/portraits/Udyr.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Udyr.png",
+      "patch": "16.24.1",
+      "bytes": 29169,
+      "sha256": "5fa439ae56b9b7a7bdc2ee35661caf8080c19bf2ef5fc0b87ad0315271ac9b93"
+    },
+    {
+      "champion": "Urgot",
+      "kind": "portrait",
+      "path": "data/portraits/Urgot.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Urgot.png",
+      "patch": "16.24.1",
+      "bytes": 25786,
+      "sha256": "35d3f774ca9b1430aa32fcacb9add8daa7cecb51411985a178e0d72d5571ec3d"
+    },
+    {
+      "champion": "Varus",
+      "kind": "portrait",
+      "path": "data/portraits/Varus.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Varus.png",
+      "patch": "16.24.1",
+      "bytes": 28137,
+      "sha256": "1a300d007f9a3bc76342534a16cdf025ac111e733f69667bb4f065869a5ae9f4"
+    },
+    {
+      "champion": "Vayne",
+      "kind": "portrait",
+      "path": "data/portraits/Vayne.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Vayne.png",
+      "patch": "16.24.1",
+      "bytes": 28367,
+      "sha256": "d9ea091b8d2eddbf7d08001866d7a0798f2649a7067c61dce15ac92fbc3cb723"
+    },
+    {
+      "champion": "Veigar",
+      "kind": "portrait",
+      "path": "data/portraits/Veigar.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Veigar.png",
+      "patch": "16.24.1",
+      "bytes": 26807,
+      "sha256": "ace2c32c06d8a96b4de943228b01812f220adf3a4dfaa396e922f7c696221024"
+    },
+    {
+      "champion": "Velkoz",
+      "kind": "portrait",
+      "path": "data/portraits/Velkoz.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Velkoz.png",
+      "patch": "16.24.1",
+      "bytes": 29187,
+      "sha256": "263e174bec40da4a00656390621f4bb7e81677c39527ed98ad63ed12c52308ee"
+    },
+    {
+      "champion": "Vex",
+      "kind": "portrait",
+      "path": "data/portraits/Vex.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Vex.png",
+      "patch": "16.24.1",
+      "bytes": 29332,
+      "sha256": "aaa93d7fab2d5d469778128ccdbe59bde00e601da065d17e3ae7bce4fe53c758"
+    },
+    {
+      "champion": "Vi",
+      "kind": "portrait",
+      "path": "data/portraits/Vi.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Vi.png",
+      "patch": "16.24.1",
+      "bytes": 33358,
+      "sha256": "282bd7a3e6a3bdd309f90eebf03b1fb7009a5357e6f53e158dd8c7df8103b4ab"
+    },
+    {
+      "champion": "Viego",
+      "kind": "portrait",
+      "path": "data/portraits/Viego.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Viego.png",
+      "patch": "16.24.1",
+      "bytes": 28601,
+      "sha256": "582fda91453e711bf45146e75ae7b0db0a2aa148499cffd4919050a1b96e9316"
+    },
+    {
+      "champion": "Viktor",
+      "kind": "portrait",
+      "path": "data/portraits/Viktor.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Viktor.png",
+      "patch": "16.24.1",
+      "bytes": 30530,
+      "sha256": "caf7df593c7713892aac575d1031e9693066c57b86c25ff19542f4ca98c2159a"
+    },
+    {
+      "champion": "Vladimir",
+      "kind": "portrait",
+      "path": "data/portraits/Vladimir.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Vladimir.png",
+      "patch": "16.24.1",
+      "bytes": 24626,
+      "sha256": "eebcd73ab4ba404c4c5b45b7665e5f31399515402b36d9ff8953bb02d4d4c0b3"
+    },
+    {
+      "champion": "Volibear",
+      "kind": "portrait",
+      "path": "data/portraits/Volibear.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Volibear.png",
+      "patch": "16.24.1",
+      "bytes": 29127,
+      "sha256": "36ab730707d6835a6a6fefe216ae3d8bf9d416970fc3223c857f109f404ee5ab"
+    },
+    {
+      "champion": "Warwick",
+      "kind": "portrait",
+      "path": "data/portraits/Warwick.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Warwick.png",
+      "patch": "16.24.1",
+      "bytes": 24895,
+      "sha256": "f5df0cb82ea9fba63308254d04d68307c09d1b17b1a28426d1550da39d9c79b8"
+    },
+    {
+      "champion": "Xayah",
+      "kind": "portrait",
+      "path": "data/portraits/Xayah.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Xayah.png",
+      "patch": "16.24.1",
+      "bytes": 26882,
+      "sha256": "4ecd1e37697ebc5ee54ca05f1914101ee49be334798287bb8a432f8dd42a5b3d"
+    },
+    {
+      "champion": "Xerath",
+      "kind": "portrait",
+      "path": "data/portraits/Xerath.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Xerath.png",
+      "patch": "16.24.1",
+      "bytes": 24656,
+      "sha256": "b204c7007dfe3dd7203c36a65ac6798f39fd96ba10ab981fa82e488aa170ed38"
+    },
+    {
+      "champion": "XinZhao",
+      "kind": "portrait",
+      "path": "data/portraits/XinZhao.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/XinZhao.png",
+      "patch": "16.24.1",
+      "bytes": 35410,
+      "sha256": "f70e9570c60a33328b4e0c0437bcb33cc2320056ba0724e0279e553436da5667"
+    },
+    {
+      "champion": "Yasuo",
+      "kind": "portrait",
+      "path": "data/portraits/Yasuo.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yasuo.png",
+      "patch": "16.24.1",
+      "bytes": 28213,
+      "sha256": "25a7597bfbd3198740b56d369734542f9e7b2100645d9f1199d969c7e1538ffb"
+    },
+    {
+      "champion": "Yone",
+      "kind": "portrait",
+      "path": "data/portraits/Yone.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yone.png",
+      "patch": "16.24.1",
+      "bytes": 26864,
+      "sha256": "cc02f91c39f7336562fb8fa5792eeaeeb1540517a54e7713f7c70732add51c6d"
+    },
+    {
+      "champion": "Yorick",
+      "kind": "portrait",
+      "path": "data/portraits/Yorick.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yorick.png",
+      "patch": "16.24.1",
+      "bytes": 26344,
+      "sha256": "151b64e886222db394d6397734f5297862ddc4216fcc1db4a6ad5d33d5dc241a"
+    },
+    {
+      "champion": "Yunara",
+      "kind": "portrait",
+      "path": "data/portraits/Yunara.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yunara.png",
+      "patch": "16.24.1",
+      "bytes": 39524,
+      "sha256": "1502b9641f838af84749a8b10db447942fa8f1661c1fc9c3d43330489427a9d5"
+    },
+    {
+      "champion": "Yuumi",
+      "kind": "portrait",
+      "path": "data/portraits/Yuumi.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yuumi.png",
+      "patch": "16.24.1",
+      "bytes": 28605,
+      "sha256": "63283c06c2b3a4873a83cb9d00b2ee5892f7bcd7cd009fd8b6ff893f92138b9e"
+    },
+    {
+      "champion": "Zaahen",
+      "kind": "portrait",
+      "path": "data/portraits/Zaahen.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zaahen.png",
+      "patch": "16.24.1",
+      "bytes": 40550,
+      "sha256": "2028854176d35cf2f1f926044f071bcd0b7cc8eed839590296e64852bedd35d4"
+    },
+    {
+      "champion": "Zac",
+      "kind": "portrait",
+      "path": "data/portraits/Zac.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zac.png",
+      "patch": "16.24.1",
+      "bytes": 25794,
+      "sha256": "be2426155e937aa048cd22cab2342dd7ecbc591a90c5417d0bd3759ab5876aa6"
+    },
+    {
+      "champion": "Zed",
+      "kind": "portrait",
+      "path": "data/portraits/Zed.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zed.png",
+      "patch": "16.24.1",
+      "bytes": 28879,
+      "sha256": "3ad3e956e9ad5ca3127d8f685faf69d4251fb726e9b4f0be989764f0027e9c5f"
+    },
+    {
+      "champion": "Zeri",
+      "kind": "portrait",
+      "path": "data/portraits/Zeri.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zeri.png",
+      "patch": "16.24.1",
+      "bytes": 28570,
+      "sha256": "5fc4e7ed3b8184495375ea0b8e35a625521cddc7d17d1d6e30e13b683b36100c"
+    },
+    {
+      "champion": "Ziggs",
+      "kind": "portrait",
+      "path": "data/portraits/Ziggs.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ziggs.png",
+      "patch": "16.24.1",
+      "bytes": 28542,
+      "sha256": "cc3ea57671db30642002b5c36c0a6c851aacb7b2d6a5af10069f9f00b00775a9"
+    },
+    {
+      "champion": "Zilean",
+      "kind": "portrait",
+      "path": "data/portraits/Zilean.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zilean.png",
+      "patch": "16.24.1",
+      "bytes": 32671,
+      "sha256": "07c45f7285e5d741f17ebdc07889971c46c67f09846fdb9a3f0f0123aedd8850"
+    },
+    {
+      "champion": "Zoe",
+      "kind": "portrait",
+      "path": "data/portraits/Zoe.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zoe.png",
+      "patch": "16.24.1",
+      "bytes": 27849,
+      "sha256": "2413cb98c5f863b8570a012e1927e4908ee78be0f7619ab3ce471e8c7da56bb2"
+    },
+    {
+      "champion": "Zyra",
+      "kind": "portrait",
+      "path": "data/portraits/Zyra.png",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zyra.png",
+      "patch": "16.24.1",
+      "bytes": 26347,
+      "sha256": "9993a6caf52f955ad41077e56b56f2472c07c1a589fb4d1c66097ddf775feda4"
+    },
+    {
+      "champion": "Alistar",
+      "kind": "splash",
+      "path": "data/splashes/Alistar.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Alistar_0.jpg",
+      "patch": null,
+      "bytes": 152482,
+      "sha256": "e745a226b2cb0dd71355ff11b1b131261a5e0d55d6ea5728f9259891f5551dad"
+    },
+    {
+      "champion": "Aphelios",
+      "kind": "splash",
+      "path": "data/splashes/Aphelios.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aphelios_0.jpg",
+      "patch": null,
+      "bytes": 183747,
+      "sha256": "a5aba47dcb8f66ac8823e3bc345552d028a65c3162dce8d6670c357fef5dd198"
+    },
+    {
+      "champion": "Ashe",
+      "kind": "splash",
+      "path": "data/splashes/Ashe.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ashe_0.jpg",
+      "patch": null,
+      "bytes": 155309,
+      "sha256": "2c8ca3fcf121d7c8fe88bfe88f07062ee3a7bbc44674e95e0105d9bacdc09035"
+    },
+    {
+      "champion": "Bard",
+      "kind": "splash",
+      "path": "data/splashes/Bard.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Bard_0.jpg",
+      "patch": null,
+      "bytes": 148238,
+      "sha256": "22fd6d421531c4180c2aab0461fea7d0857feadc211f87e06db1a952c27ebdcd"
+    },
+    {
+      "champion": "Blitzcrank",
+      "kind": "splash",
+      "path": "data/splashes/Blitzcrank.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Blitzcrank_0.jpg",
+      "patch": null,
+      "bytes": 218934,
+      "sha256": "1435d499f6de01bf87d21fdc1c226e15366306094516fba53fb91e2f2db7c035"
+    },
+    {
+      "champion": "Braum",
+      "kind": "splash",
+      "path": "data/splashes/Braum.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Braum_0.jpg",
+      "patch": null,
+      "bytes": 178576,
+      "sha256": "4c95367a56935afcc355fa89aca3c1d081765e098625b898091e683dc9429bd8"
+    },
+    {
+      "champion": "Caitlyn",
+      "kind": "splash",
+      "path": "data/splashes/Caitlyn.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Caitlyn_0.jpg",
+      "patch": null,
+      "bytes": 171642,
+      "sha256": "3e164b540b074edd792f4444ab1efe6d887143260a24fd99681e95a982e659cc"
+    },
+    {
+      "champion": "Corki",
+      "kind": "splash",
+      "path": "data/splashes/Corki.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Corki_0.jpg",
+      "patch": null,
+      "bytes": 145552,
+      "sha256": "ea9901fda6ca9d4d59f40a31db5c4958b5643ea1a02c4a039f7e314f048bfc04"
+    },
+    {
+      "champion": "Draven",
+      "kind": "splash",
+      "path": "data/splashes/Draven.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Draven_0.jpg",
+      "patch": null,
+      "bytes": 140393,
+      "sha256": "ec23393b57a27244cad8d2aafe210d04d32e3174bea3932526a2962da81c2446"
+    },
+    {
+      "champion": "Ezreal",
+      "kind": "splash",
+      "path": "data/splashes/Ezreal.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ezreal_0.jpg",
+      "patch": null,
+      "bytes": 180635,
+      "sha256": "447e6acac61e08312324c4c07c59cb9352bfe9637af60807697d62ee6fe9d33c"
+    },
+    {
+      "champion": "Janna",
+      "kind": "splash",
+      "path": "data/splashes/Janna.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Janna_0.jpg",
+      "patch": null,
+      "bytes": 159804,
+      "sha256": "3ed931f0ae4c68f7838d504e9a5bb4bece01419116de96667e22c002f4cb68de"
+    },
+    {
+      "champion": "Jhin",
+      "kind": "splash",
+      "path": "data/splashes/Jhin.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jhin_0.jpg",
+      "patch": null,
+      "bytes": 145379,
+      "sha256": "42e6bf54555b2981c12142d1640cd33d7fb16ef90b7c3bebbb7a949c97b48188"
+    },
+    {
+      "champion": "Jinx",
+      "kind": "splash",
+      "path": "data/splashes/Jinx.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jinx_0.jpg",
+      "patch": null,
+      "bytes": 161141,
+      "sha256": "95e7c9c71438f78e18b146aec29f7c8c183a24e01c42b00619e15daa0954f63a"
+    },
+    {
+      "champion": "Kaisa",
+      "kind": "splash",
+      "path": "data/splashes/Kaisa.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kaisa_0.jpg",
+      "patch": null,
+      "bytes": 143769,
+      "sha256": "05bc2fe17c4d512b55737ac96c4d7945ea171dd58604ae1af74f989efed8fd45"
+    },
+    {
+      "champion": "Kalista",
+      "kind": "splash",
+      "path": "data/splashes/Kalista.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kalista_0.jpg",
+      "patch": null,
+      "bytes": 136897,
+      "sha256": "513aa68398ca94e8153ebb9b0c717666eb24973e0d1ba1ced3c8dd61674d396e"
+    },
+    {
+      "champion": "Karma",
+      "kind": "splash",
+      "path": "data/splashes/Karma.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Karma_0.jpg",
+      "patch": null,
+      "bytes": 176554,
+      "sha256": "2c4310880f404da8da7a9199759ea5dc0609ed44aed47153f7c2bfc2b9ce2f62"
+    },
+    {
+      "champion": "Karthus",
+      "kind": "splash",
+      "path": "data/splashes/Karthus.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Karthus_0.jpg",
+      "patch": null,
+      "bytes": 131167,
+      "sha256": "0b304d9e6510357b649f06ea8301f1bc77803be6edb65c90c1530a3a09e5491d"
+    },
+    {
+      "champion": "KogMaw",
+      "kind": "splash",
+      "path": "data/splashes/KogMaw.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/KogMaw_0.jpg",
+      "patch": null,
+      "bytes": 142759,
+      "sha256": "8ce32306a9a8dfa882fa75108788d66e15f5778631dcb307c4e706c56e4a6f92"
+    },
+    {
+      "champion": "Leona",
+      "kind": "splash",
+      "path": "data/splashes/Leona.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Leona_0.jpg",
+      "patch": null,
+      "bytes": 141330,
+      "sha256": "ea02ae22bdcd1bd5ea8e8b968117e9c897a4bdc9a9992f971d42a7cccb3a5b63"
+    },
+    {
+      "champion": "Lucian",
+      "kind": "splash",
+      "path": "data/splashes/Lucian.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lucian_0.jpg",
+      "patch": null,
+      "bytes": 129637,
+      "sha256": "30da4f47729e3d2405d05e2527fe69d896092b664645614af653da462ff389f3"
+    },
+    {
+      "champion": "Lulu",
+      "kind": "splash",
+      "path": "data/splashes/Lulu.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lulu_0.jpg",
+      "patch": null,
+      "bytes": 199047,
+      "sha256": "0fa34d37da9d6a97a2f9c095716dfa1b4c8b98ecdb9369c3bebe1e1847000a1d"
+    },
+    {
+      "champion": "Lux",
+      "kind": "splash",
+      "path": "data/splashes/Lux.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_0.jpg",
+      "patch": null,
+      "bytes": 196519,
+      "sha256": "d148fbcd3985d2f46f928a6ec65cca3c4f3d088692926cb5004352de73636e2e"
+    },
+    {
+      "champion": "Milio",
+      "kind": "splash",
+      "path": "data/splashes/Milio.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Milio_0.jpg",
+      "patch": null,
+      "bytes": 257795,
+      "sha256": "4258e7a13a4219dbaaa68456c5c97d9dff87743b364cb5edb9a4ab0d1616e541"
+    },
+    {
+      "champion": "MissFortune",
+      "kind": "splash",
+      "path": "data/splashes/MissFortune.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/MissFortune_0.jpg",
+      "patch": null,
+      "bytes": 170686,
+      "sha256": "eeca480ba75f5a6821c416ece01223721e9c27db5492b47ff3cdcfb19a0e2824"
+    },
+    {
+      "champion": "Morgana",
+      "kind": "splash",
+      "path": "data/splashes/Morgana.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Morgana_0.jpg",
+      "patch": null,
+      "bytes": 207040,
+      "sha256": "55863e2e8ac8293de013d2e8b622821d0b2ecf4920fa6001965d8a46f391b75f"
+    },
+    {
+      "champion": "Nami",
+      "kind": "splash",
+      "path": "data/splashes/Nami.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nami_0.jpg",
+      "patch": null,
+      "bytes": 210724,
+      "sha256": "b4226eb7ff4886274e9bf85d9528675ad5c548cf4b968958d716d553e160af2e"
+    },
+    {
+      "champion": "Nautilus",
+      "kind": "splash",
+      "path": "data/splashes/Nautilus.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nautilus_0.jpg",
+      "patch": null,
+      "bytes": 175560,
+      "sha256": "c8389da01975174a6fc486d6930ef7291a16942d6bae55ad24f9bb185d78db9b"
+    },
+    {
+      "champion": "Neeko",
+      "kind": "splash",
+      "path": "data/splashes/Neeko.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Neeko_0.jpg",
+      "patch": null,
+      "bytes": 198879,
+      "sha256": "b559eed6f15d5d0e1a03b3fbb8ed5fa8acfe82289f285e9f826abf226b951a3e"
+    },
+    {
+      "champion": "Nilah",
+      "kind": "splash",
+      "path": "data/splashes/Nilah.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nilah_0.jpg",
+      "patch": null,
+      "bytes": 247729,
+      "sha256": "1c094cdc52c0b0a16fe4424207cc5d3cf10d9b14d526b8db87ecb895e74bc868"
+    },
+    {
+      "champion": "Pantheon",
+      "kind": "splash",
+      "path": "data/splashes/Pantheon.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Pantheon_0.jpg",
+      "patch": null,
+      "bytes": 154215,
+      "sha256": "1f81ee3dc9a0d86c0a80b197de54b0a7cd59427ddb27a2e80cb3a7e077288d75"
+    },
+    {
+      "champion": "Poppy",
+      "kind": "splash",
+      "path": "data/splashes/Poppy.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Poppy_0.jpg",
+      "patch": null,
+      "bytes": 176966,
+      "sha256": "e8ca3e0093cbd07d2f1461ed9b453b8352e33cdd2ce8b4fa11569bb44dc4300e"
+    },
+    {
+      "champion": "Pyke",
+      "kind": "splash",
+      "path": "data/splashes/Pyke.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Pyke_0.jpg",
+      "patch": null,
+      "bytes": 169876,
+      "sha256": "9bdf1e03a9bf37cc12cb748a2062a33b27a259d65d104231b5ea83bc3520b1c1"
+    },
+    {
+      "champion": "Rakan",
+      "kind": "splash",
+      "path": "data/splashes/Rakan.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Rakan_0.jpg",
+      "patch": null,
+      "bytes": 173599,
+      "sha256": "b0e7ea0bb02dc9605d04301c1d737a63d2797e9f74cfff45cb4661c914eea3ee"
+    },
+    {
+      "champion": "Rell",
+      "kind": "splash",
+      "path": "data/splashes/Rell.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Rell_0.jpg",
+      "patch": null,
+      "bytes": 172237,
+      "sha256": "0007284208b047f9e4be441038da8082eb4b7fa4062942477edc360266433180"
+    },
+    {
+      "champion": "Renata",
+      "kind": "splash",
+      "path": "data/splashes/Renata.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Renata_0.jpg",
+      "patch": null,
+      "bytes": 141757,
+      "sha256": "15fd9858de9591664e31772617c870ebba7594a84b17be4d22bf648610b53e1d"
+    },
+    {
+      "champion": "Samira",
+      "kind": "splash",
+      "path": "data/splashes/Samira.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Samira_0.jpg",
+      "patch": null,
+      "bytes": 142272,
+      "sha256": "9d4f8bfeb4dc9d69e4a30c250afbbc81ad4b3ada5bd391d7d4dc1a3b0c9e518f"
+    },
+    {
+      "champion": "Senna",
+      "kind": "splash",
+      "path": "data/splashes/Senna.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Senna_0.jpg",
+      "patch": null,
+      "bytes": 136396,
+      "sha256": "d3f4367a2f5f784011bd5412cc72196638c28675714da0fd957aff8316881811"
+    },
+    {
+      "champion": "Seraphine",
+      "kind": "splash",
+      "path": "data/splashes/Seraphine.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Seraphine_0.jpg",
+      "patch": null,
+      "bytes": 235109,
+      "sha256": "e0acdd9acb0b769b82ccb23bb1f40576b18b0b60099a491f2bd3640bf74e1c23"
+    },
+    {
+      "champion": "Sivir",
+      "kind": "splash",
+      "path": "data/splashes/Sivir.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Sivir_0.jpg",
+      "patch": null,
+      "bytes": 155152,
+      "sha256": "658632b38da4ff294c65e2fd2d25ac1ece17d441e1460bdd99566f1d88b73c27"
+    },
+    {
+      "champion": "Smolder",
+      "kind": "splash",
+      "path": "data/splashes/Smolder.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Smolder_0.jpg",
+      "patch": null,
+      "bytes": 169823,
+      "sha256": "ff0ac87e4551f80128dd22d981b1c9820d55aa23aeff70b7fbfa6bf1b0b75309"
+    },
+    {
+      "champion": "Sona",
+      "kind": "splash",
+      "path": "data/splashes/Sona.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Sona_0.jpg",
+      "patch": null,
+      "bytes": 183975,
+      "sha256": "424d67c9774215bd28c1c64031889dd0a65c5ad26b581c4bb9e2949588f0431e"
+    },
+    {
+      "champion": "Soraka",
+      "kind": "splash",
+      "path": "data/splashes/Soraka.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Soraka_0.jpg",
+      "patch": null,
+      "bytes": 152745,
+      "sha256": "e36a257ef5e9a5638e29583a48d7a7d0284ab999b866d8f6fd9c85fda7863c38"
+    },
+    {
+      "champion": "Swain",
+      "kind": "splash",
+      "path": "data/splashes/Swain.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Swain_0.jpg",
+      "patch": null,
+      "bytes": 141766,
+      "sha256": "7621c65d738075ba06af87ef3b7f080b6d1ecfe1976503ff10d3d18ba65efe66"
+    },
+    {
+      "champion": "TahmKench",
+      "kind": "splash",
+      "path": "data/splashes/TahmKench.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/TahmKench_0.jpg",
+      "patch": null,
+      "bytes": 132277,
+      "sha256": "a0f08c48e4bea96188a70a2638b19690fadd9b1245610ad98d88cda773239d85"
+    },
+    {
+      "champion": "Taric",
+      "kind": "splash",
+      "path": "data/splashes/Taric.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Taric_0.jpg",
+      "patch": null,
+      "bytes": 180131,
+      "sha256": "b6e6b9ae8317d928acea3be57a52007d4a4cce98d09fda6d2ca141c6791e239d"
+    },
+    {
+      "champion": "Thresh",
+      "kind": "splash",
+      "path": "data/splashes/Thresh.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Thresh_0.jpg",
+      "patch": null,
+      "bytes": 192020,
+      "sha256": "5dfe7df611da30e4ce758715d09393c1c460b775ea49efe9e8156ed3d635d679"
+    },
+    {
+      "champion": "Tristana",
+      "kind": "splash",
+      "path": "data/splashes/Tristana.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Tristana_0.jpg",
+      "patch": null,
+      "bytes": 147767,
+      "sha256": "0e351504c40c03baafc2e7bd84f7a295a1259bec1ec0fb4142bf4c34c6c2be02"
+    },
+    {
+      "champion": "Twitch",
+      "kind": "splash",
+      "path": "data/splashes/Twitch.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Twitch_0.jpg",
+      "patch": null,
+      "bytes": 147000,
+      "sha256": "a22e8a7a84c191c1b96fef8f8a5e3c2a4dc979cfd2a5b37a9132c903de9197ef"
+    },
+    {
+      "champion": "Varus",
+      "kind": "splash",
+      "path": "data/splashes/Varus.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Varus_0.jpg",
+      "patch": null,
+      "bytes": 149461,
+      "sha256": "0a4198985bfa7b68c88a74fa4b59723ce84c700026b75b0556d5f937617fe67a"
+    },
+    {
+      "champion": "Vayne",
+      "kind": "splash",
+      "path": "data/splashes/Vayne.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Vayne_0.jpg",
+      "patch": null,
+      "bytes": 204208,
+      "sha256": "2d4afc90d4470e9b0f3d7d4a600415a4e10eb8a1fb5508afca17689d64193c78"
+    },
+    {
+      "champion": "Veigar",
+      "kind": "splash",
+      "path": "data/splashes/Veigar.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Veigar_0.jpg",
+      "patch": null,
+      "bytes": 184714,
+      "sha256": "6bdcf02b9b5898cf2cfb30ee39b03379c58c59d1e2f018c0ffdc3e4ee87d2365"
+    },
+    {
+      "champion": "Velkoz",
+      "kind": "splash",
+      "path": "data/splashes/Velkoz.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Velkoz_0.jpg",
+      "patch": null,
+      "bytes": 144658,
+      "sha256": "9df27202fa3618f1e3a69b0613a696558c73792e85c7fb135bda6278684c6bf0"
+    },
+    {
+      "champion": "Xayah",
+      "kind": "splash",
+      "path": "data/splashes/Xayah.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Xayah_0.jpg",
+      "patch": null,
+      "bytes": 170707,
+      "sha256": "905f6332a9d430c93e2f795a1a836b442d6db79c0b5b4d382d9fb4ecb3b226d1"
+    },
+    {
+      "champion": "Xerath",
+      "kind": "splash",
+      "path": "data/splashes/Xerath.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Xerath_0.jpg",
+      "patch": null,
+      "bytes": 230237,
+      "sha256": "f734c034c70525e344d32b1dba90788f8c23305ebf62086652eaa06bb2a70b4b"
+    },
+    {
+      "champion": "Yunara",
+      "kind": "splash",
+      "path": "data/splashes/Yunara.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yunara_0.jpg",
+      "patch": null,
+      "bytes": 223799,
+      "sha256": "f52bfc15c3052a0761a4c2b516a07b3ca7c7a9e453ba1322451f8b7917fd2915"
+    },
+    {
+      "champion": "Yuumi",
+      "kind": "splash",
+      "path": "data/splashes/Yuumi.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yuumi_0.jpg",
+      "patch": null,
+      "bytes": 182797,
+      "sha256": "5a5fb840486692307c5e3e204ee6e910faa2dcc6a3800dfdafa164e28a6ff551"
+    },
+    {
+      "champion": "Zeri",
+      "kind": "splash",
+      "path": "data/splashes/Zeri.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zeri_0.jpg",
+      "patch": null,
+      "bytes": 222372,
+      "sha256": "7bf60af6cc692bc505dbb03f5df1ced08cc234292b81071c206edae560ac9c4c"
+    },
+    {
+      "champion": "Ziggs",
+      "kind": "splash",
+      "path": "data/splashes/Ziggs.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ziggs_0.jpg",
+      "patch": null,
+      "bytes": 143195,
+      "sha256": "305d37e437af1b246b91efa6bf6b955cfd93b791b2e7eeadd77b46360b159f24"
+    },
+    {
+      "champion": "Zilean",
+      "kind": "splash",
+      "path": "data/splashes/Zilean.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zilean_0.jpg",
+      "patch": null,
+      "bytes": 203713,
+      "sha256": "af1032a3460263d46c4221086b363506addf4392d04e5cd2a3169a321f6212c7"
+    },
+    {
+      "champion": "Zyra",
+      "kind": "splash",
+      "path": "data/splashes/Zyra.jpg",
+      "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zyra_0.jpg",
+      "patch": null,
+      "bytes": 166081,
+      "sha256": "fb4e582609c6486f14d07fb09739413561c3fec095377217bba3ad20195cae35"
+    }
+  ],
+  "failures": []
+}

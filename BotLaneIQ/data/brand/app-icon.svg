@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="BotLane IQ">
+  <rect x="1" y="1" width="78" height="78" rx="17" fill="#141516"/>
+  <g transform="translate(6 6)">
+    <path fill="#d4ae69" d="M10 46h33l3-3V10h12v38L48 58H10z"/>
+    <path fill="#f3f0e9" d="M10 27h15l2-2V10h12v20l-9 9H10z"/>
+  </g>
+</svg>
