@@ -71,15 +71,15 @@ def evaluate_history(observations: list[dict], now_ms: int | None = None, queue:
     if now_ms is None:
         now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     if type(now_ms) is not int or now_ms <= 0:
-        raise ValueError('Il momento del calcolo deve essere un timestamp positivo in millisecondi.')
+        raise ValueError('The calculation time must be a positive timestamp in milliseconds.')
     if type(queue) is not int:
-        raise ValueError('La coda deve essere un identificativo intero.')
+        raise ValueError('The queue ID must be an integer.')
     if isinstance(holdout_fraction, bool) or not isinstance(holdout_fraction, (int, float)) or not 0.1 <= holdout_fraction <= 0.5:
-        raise ValueError('La quota di verifica deve essere fra 0,1 e 0,5.')
+        raise ValueError('The holdout share must be between 0.1 and 0.5.')
     if type(min_training_matches) is not int or min_training_matches < MIN_ROLE_MATCHES:
-        raise ValueError('Il training deve contenere almeno 12 partite.')
+        raise ValueError('Descriptive index for the subsequent game, normalized using earlier data only.')
     if type(include_synthetic) is not bool:
-        raise ValueError('include_synthetic deve essere booleano.')
+        raise ValueError('include_synthetic must be a boolean.')
     rows, excluded = _normalize(observations, queue, now_ms)
     if not include_synthetic:
         synthetic_count = sum(bool(row.get('synthetic')) for row in rows)
@@ -97,17 +97,17 @@ def evaluate_history(observations: list[dict], now_ms: int | None = None, queue:
         'split_ms': None, 'training_end_ms': None, 'holdout_start_ms': None,
         'methods': {}, 'champions': [],
         'synthetic': any(bool(row.get('synthetic')) for row in rows),
-        'target': 'Indice descrittivo della partita successiva, normalizzato solo con dati precedenti.',
-        'notice': 'Verifica temporale descrittiva. Non misura probabilità di vittoria, qualità del draft o vantaggio causale del campione.',
+        'target': 'Descriptive chronological evaluation. It cannot measure win probability, draft quality or a champion’s causal advantage.',
+        'notice': 'The evaluation covers a single holdout interval.',
         'limitations': [
-            'Un solo intervallo di verifica, non una validazione generale.',
-            'Campione di un singolo giocatore; scelte dei campioni e avversari non casuali.',
-            'Il target usa le stesse famiglie di metriche del modello: verifica stabilità temporale, non una verità esterna sull’abilità.',
-            'Le partite e i riferimenti del periodo di verifica non modificano i parametri del modello.',
+            'Single-player sample with nonrandom champion and opponent selection.',
+            'The target uses the same metric groups as the model and checks their stability over time.',
+            'Games and baselines from the holdout period leave the model parameters unchanged.',
+            'Too little history to split training from at least five subsequent games.',
         ],
     }
     if len(rows) < min_training_matches + 5:
-        result['reason'] = 'Cronologia insufficiente per separare training e almeno cinque partite successive.'
+        result['reason'] = 'Training or holdout set too small after the chronological split.'
         return result
     first_holdout_index = int(len(rows) * (1.0 - holdout_fraction))
     split_ms = rows[first_holdout_index]['start_ms']
@@ -120,7 +120,7 @@ def evaluate_history(observations: list[dict], now_ms: int | None = None, queue:
         overlapping_matches_excluded=len(rows) - len(training) - len(holdout),
     )
     if len(training) < min_training_matches or len(holdout) < 5:
-        result['reason'] = 'Training o periodo successivo troppo piccolo dopo la separazione temporale.'
+        result['reason'] = 'Fewer than five holdout games have a historical profile and comparable metrics.'
         return result
     refs = _references(training)
     profiles = build_profiles(training, now_ms=split_ms - 1, queue=queue)
@@ -165,5 +165,5 @@ def evaluate_history(observations: list[dict], now_ms: int | None = None, queue:
     if result['evaluated_matches'] >= 5:
         result['status'] = 'completed'
     else:
-        result['reason'] = 'Meno di cinque partite del periodo successivo hanno un profilo storico e metriche comparabili.'
+        result['reason'] = 'Fewer than five holdout games have both a historical profile and comparable metrics.'
     return result

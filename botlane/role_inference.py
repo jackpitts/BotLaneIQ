@@ -19,23 +19,23 @@ MIN_ASSIGNMENT_MARGIN = 1.5
 
 def validate_priors(data: dict) -> None:
     if not isinstance(data, dict) or data.get("schema_version") != 1:
-        raise ValueError("Versione dei ruoli editoriali non supportata.")
+        raise ValueError("Unsupported editorial role catalog version.")
     if data.get("calibrated") is not False or data.get("kind") != "editorial_compatibility":
-        raise ValueError("I pesi di ruolo devono essere identificati come editoriali e non calibrati.")
+        raise ValueError("Role weights must be marked as editorial and uncalibrated.")
     champions = data.get("champions")
     if not isinstance(champions, dict) or not champions:
-        raise ValueError("Catalogo dei ruoli mancante.")
+        raise ValueError("Role catalog missing.")
     for champion, entry in champions.items():
         if not isinstance(champion, str) or not champion or not isinstance(entry, dict):
-            raise ValueError("Campione non valido nel catalogo dei ruoli.")
+            raise ValueError("Invalid champion in the role catalog.")
         weights = entry.get("weights")
         if not isinstance(weights, dict) or not weights:
-            raise ValueError("Ruoli incompleti: " + champion)
+            raise ValueError("Incomplete roles: " + champion)
         if any(role not in ROLES or type(weight) is not int or not 1 <= weight <= 5
                for role, weight in weights.items()):
-            raise ValueError("Peso di ruolo non valido: " + champion)
+            raise ValueError("Invalid role weight: " + champion)
     if not isinstance(data.get("sources"), list) or not data["sources"]:
-        raise ValueError("Provenienza del catalogo dei ruoli mancante.")
+        raise ValueError("Role catalog source information is missing.")
 
 
 @lru_cache(maxsize=1)
@@ -43,7 +43,7 @@ def load_priors() -> dict:
     try:
         data = json.loads((ROOT / "data" / "role_priors.json").read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
-        raise ValueError("Catalogo dei ruoli non disponibile. Installa tutti i file dell'aggiornamento.") from exc
+        raise ValueError("Role catalog unavailable. Install all update files.") from exc
     validate_priors(data)
     return data
 
@@ -61,14 +61,14 @@ def infer_roles(champions: list[str], *, overrides: dict | None = None,
     if (not isinstance(champions, list) or len(champions) > 5
             or any(not isinstance(c, str) or not c for c in champions)
             or len(set(champions)) != len(champions)):
-        raise ValueError("Sono richiesti fino a cinque campioni avversari distinti.")
+        raise ValueError("Provide up to five distinct enemy champions.")
     if overrides is not None and not isinstance(overrides, dict):
-        raise ValueError("Correzioni dei ruoli non valide.")
+        raise ValueError("Invalid role corrections.")
     explicit = {role: champion for role, champion in (overrides or {}).items() if champion is not None}
     if any(role not in BOT_ROLES or champion not in champions for role, champion in explicit.items()):
-        raise ValueError("Un ruolo manuale deve riferirsi a un campione avversario visibile.")
+        raise ValueError("A manual role correction must refer to a visible enemy champion.")
     if len(set(explicit.values())) != len(explicit):
-        raise ValueError("ADC e support avversari devono essere campioni diversi.")
+        raise ValueError("Enemy ADC and support must be different champions.")
     data = priors if priors is not None else load_priors()
     validate_priors(data)
     entries = data["champions"]
@@ -81,7 +81,7 @@ def infer_roles(champions: list[str], *, overrides: dict | None = None,
         "visible_count": len(picks), "complete": complete,
         "unknown_champions": unknown, "assignments": {},
         "hypothesis": {}, "compatible_assignments": 0,
-        "notice": "Ruoli stimati dai pick confermati: affidabilità euristica, non probabilità. Puoi correggerli.",
+        "notice": "Roles are inferred from confirmed picks and use heuristic confidence. You can correct them.",
     }
     scenarios = []
     for roles in permutations(ROLES, len(picks)):
@@ -100,15 +100,15 @@ def infer_roles(champions: list[str], *, overrides: dict | None = None,
         suggested = best.get(role)
         item = {
             "champion": None, "suggested_champion": suggested,
-            "confidence": "unknown", "confidence_label": "Da confermare",
+            "confidence": "unknown", "confidence_label": "Needs confirmation",
             "stability_index": None, "margin": 0.0,
-            "reason": "In attesa di un pick confermato per questo ruolo.",
+            "reason": "Waiting for a confirmed pick for this role.",
             "alternatives": [], "source": "inferred",
         }
         if role in explicit:
             item.update(champion=explicit[role], suggested_champion=explicit[role],
-                        confidence="manual", confidence_label="Manuale", source="manual",
-                        reason="Ruolo scelto da te; viene mantenuto finché il pick è presente in questa selezione.")
+                        confidence="manual", confidence_label="Manual", source="manual",
+                        reason="Your role correction stays active while the pick is present in this draft.")
             result["assignments"][role] = item
             continue
         alternative_scores = {}
@@ -124,12 +124,12 @@ def infer_roles(champions: list[str], *, overrides: dict | None = None,
         suitability = entries.get(suggested, {}).get("weights", {}).get(role, 0)
         if suggested is None:
             if picks:
-                item["reason"] = "Nessun pick visibile è abbastanza indicativo di questo ruolo; attendo le prossime scelte."
+                item["reason"] = "No visible pick strongly indicates this role. Waiting for more picks."
         elif suggested in unknown or suitability < 2:
             item["confidence"] = "low"
-            item["confidence_label"] = "Bassa"
+            item["confidence_label"] = "Low"
             item["stability_index"] = 0
-            item["reason"] = "Composizione insolita o campione senza un ruolo bot revisionato: conferma manualmente."
+            item["reason"] = "Unusual composition or a champion without a reviewed bot lane role. Confirm manually."
         else:
             # The scale is deliberately capped for partial compositions and
             # uncovered champions. It is not a posterior probability.
@@ -140,19 +140,19 @@ def infer_roles(champions: list[str], *, overrides: dict | None = None,
                 stability = min(55, stability)
             item["stability_index"] = stability
             if margin < MIN_ASSIGNMENT_MARGIN:
-                item.update(confidence="low", confidence_label="Bassa",
-                            reason="Più distribuzioni dei ruoli sono plausibili: il ruolo resta aperto finché arriva un altro pick o una tua correzione.")
+                item.update(confidence="low", confidence_label="Low",
+                            reason="Several role assignments are plausible. The role stays unresolved until the next pick or your correction.")
             else:
                 high = complete and not unknown and margin >= 4 and suitability >= 4
                 item.update(champion=suggested, confidence="high" if high else "medium",
-                            confidence_label="Alta" if high else "Media",
-                            reason=("La composizione completa favorisce nettamente questo ruolo. Restano possibili scelte fuori ruolo."
-                                    if high else "Assegnazione provvisoria coerente con i pick visibili; si aggiorna alle prossime scelte."))
+                            confidence_label="High" if high else "Medium",
+                            reason=("The full composition strongly favors this role. Off-role choices remain possible."
+                                    if high else "Tentative assignment based on visible picks. It updates as picks come in."))
                 if complete and not high:
-                    item["reason"] = "Questa distribuzione è la più coerente, ma il campione può occupare altri ruoli: verifica eventuali flex."
+                    item["reason"] = "This assignment best fits the current draft. Check for possible flex picks."
             if suggested == "Senna" and role == "adc" and item["champion"]:
-                item.update(confidence="medium", confidence_label="Media",
+                item.update(confidence="medium", confidence_label="Medium",
                             stability_index=min(65, item["stability_index"]),
-                            reason="Senna è il carry ipotizzato. I pick non rivelano chi farmerà: con una corsia fasting serve una tua verifica.")
+                            reason="Senna is the inferred carry. Confirm who will farm if the lane is playing fasting Senna.")
         result["assignments"][role] = item
     return result

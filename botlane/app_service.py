@@ -68,15 +68,15 @@ class AppService:
 
     def save_pool(self, player_id, role, champions, enabled=True):
         if type(enabled) is not bool:
-            raise ValueError("Il filtro pool deve essere booleano.")
+            raise ValueError("The champion pool filter must be a boolean.")
         if role not in ("adc", "support"):
-            raise ValueError("Ruolo non valido.")
+            raise ValueError("Invalid role.")
         if not isinstance(champions, list) or any(c not in self.engine.champs for c in champions):
-            raise ValueError("Pool con campioni non presenti nel catalogo.")
+            raise ValueError("The pool includes champions missing from the catalog.")
         for c in champions:
             roles = self.engine.champs[c]["roles"]
             if role not in roles and not (role == "adc" and "apc" in roles):
-                raise ValueError("Un campione del pool non ha una scheda per questo ruolo.")
+                raise ValueError("A champion in the pool has no strategic profile for this role.")
         with self.store() as db:
             db.save_pool(player_id, role, list(dict.fromkeys(champions)), bool(enabled))
             return db.get_pool(player_id, role)
@@ -86,21 +86,21 @@ class AppService:
         clean = {k: v for k, v in prefs.items() if k in allowed}
         import re
         for key in ('familiarity_priority','reference_ranking','record_drafts','overview_enabled'):
-            if key in clean and type(clean[key]) is not bool:raise ValueError('Preferenza non valida.')
+            if key in clean and type(clean[key]) is not bool:raise ValueError('Invalid preference.')
         if 'reference_patch' in clean and not re.fullmatch(r'\d{1,2}\.\d{1,2}',str(clean['reference_patch'])):
-            raise ValueError('Patch non valida; usa ad esempio 16.24.')
+            raise ValueError('Invalid patch. Use a value such as 16.24.')
         if "personalization" in clean and type(clean["personalization"]) is not bool:
-            raise ValueError("Preferenza non valida.")
+            raise ValueError("Invalid preference.")
         if "include_apc" in clean and type(clean["include_apc"]) is not bool:
-            raise ValueError("Preferenza carry AP non valida.")
+            raise ValueError("Invalid AP carry preference.")
         if "mode" in clean and clean["mode"] not in ("adc", "support", "duo"):
-            raise ValueError("Modalità non valida.")
+            raise ValueError("Invalid mode.")
         if "goal" in clean and clean["goal"] not in ("balanced", "lane", "safe", "scale"):
-            raise ValueError("Obiettivo non valido.")
+            raise ValueError("Invalid objective.")
         with self.store() as db:
             for key in ("adc_player", "support_player"):
                 if clean.get(key) and not db.get_player(clean[key]):
-                    raise ValueError("Profilo selezionato non trovato.")
+                    raise ValueError("Selected profile not found.")
             clean = {**db.get_setting("preferences", {}), **clean}
             db.set_setting("preferences", clean)
         return clean
@@ -125,14 +125,14 @@ class AppService:
         with self.store() as db:
             player = db.get_player(player_id)
             if not player:
-                raise ValueError("Profilo non trovato.")
+                raise ValueError("Profile not found.")
             observations=db.observations(player_id, queue=420)
             result = build_profiles(observations, db.get_mastery(player_id), now_ms=now_ms, queue=420)
             familiar=build_familiarity(observations, now_ms=now_ms)
             for profile in result['profiles']:
                 profile['familiarity']=familiar.get(profile['role'],{}).get(profile['champion'].casefold())
             result["coverage"] = db.coverage(player_id)
-            result["coverage_scope"] = "Archivio completo; il cutoff temporale riguarda il calcolo del profilo."
+            result["coverage_scope"] = "Complete archive. The time cutoff applies to profile computation."
             result["as_of_ms"] = now_ms
             result["player"] = player
         return result
@@ -142,20 +142,20 @@ class AppService:
         from .evaluation import evaluate_history
         with self.store() as db:
             if not db.get_player(player_id):
-                raise ValueError("Profilo non trovato.")
+                raise ValueError("Profile not found.")
             return evaluate_history(db.observations(player_id, queue=420), now_ms=now_ms, queue=420)
 
     def duo_analysis(self, adc_player, support_player, now_ms=None):
         from .duo_model import analyze_duo
         if not adc_player or not support_player:
-            raise ValueError("Seleziona entrambi i profili per analizzare la coppia.")
+            raise ValueError("Select both profiles to analyze the duo.")
         if adc_player == support_player:
-            raise ValueError("La coppia richiede due profili diversi.")
+            raise ValueError("The duo requires two different profiles.")
         with self.store() as db:
             adc = db.get_player(adc_player)
             support = db.get_player(support_player)
             if not adc or not support:
-                raise ValueError("Profilo della coppia non trovato.")
+                raise ValueError("Duo profile not found.")
             result = analyze_duo(db.observations(adc_player, queue=420),
                                  db.observations(support_player, queue=420), now_ms=now_ms, queue=420)
             result["players"] = {"adc": adc["display_name"], "support": support["display_name"]}
@@ -184,12 +184,12 @@ class AppService:
             return value
         return aggregate({"version": VERSION, "kind": "botlane-analysis", "generated_at_ms": now_ms or int(time.time()*1000),
                           "players": players, "duo": duo, "knowledge": self.engine.knowledge_report(), "matchup_archives": self.matchup_status(),
-                          "notice": "Riepiloghi personali aggregati con nomi dei profili; nessun PUUID, ID partita o chiave API. Non è un backup ripristinabile."})
+                          "notice": "Includes aggregated personal summaries and profile names. PUUIDs, match IDs and API keys are omitted. This file cannot be restored as a backup."})
 
     def export_analysis(self, path):
         destination = Path(path)
         if destination.resolve() == self.db_path.resolve():
-            raise ValueError("Scegli un file diverso dal database in uso.")
+            raise ValueError("Choose a file other than the active database.")
         content = json.dumps(self.analysis_report(), ensure_ascii=False, indent=2, allow_nan=False)
         import tempfile
         temporary = None
@@ -208,7 +208,7 @@ class AppService:
         model=self._load_reference()
         return {'personal':self.personal_matchups.summary(),'reference':self.reference_matchups.summary(),
                 'model':{k:v for k,v in (model or {}).items() if k not in ('weights','counts')},
-                'notice':'Gli archivi sono separati dai profili. OP.GG non qualificato: nessun dato esterno inventato.'}
+                'notice':'The matchup archives are separate from player profiles. OP.GG data is unavailable.'}
 
     def _load_reference(self):
         try:
@@ -235,7 +235,7 @@ class AppService:
             return self._matchup_cache[key]
         except Exception:
             index=DescriptiveIndex([],platform,patch,archive.source)
-            index.context['error']='Archivio non leggibile o oltre il limite; consiglio strategico disponibile.'
+            index.context['error']='The archive is unreadable or exceeds the size limit. Strategic recommendations remain available.'
             return index
 
     def import_reference(self, paths):
@@ -280,15 +280,15 @@ class AppService:
 
     def recommend(self, draft, adc_player=None, support_player=None, personalization=False, limit=8, *, queue=420, now_ms=None):
         if type(personalization) is not bool:
-            raise ValueError("La personalizzazione deve essere booleana.")
+            raise ValueError("The personalization setting must be a boolean.")
         if type(limit) is not int or not 1 <= limit <= 1000:
-            raise ValueError("Numero di risultati non valido.")
+            raise ValueError("Invalid result count.")
         if adc_player and support_player and adc_player == support_player:
-            raise ValueError("Seleziona due giocatori diversi oppure nessun profilo per il compagno.")
+            raise ValueError("Select two different players or leave the partner profile blank.")
         allowed = {"mode", "enemy_adc", "enemy_support", "ally_adc", "ally_support", "bans",
                    "include_apc", "goal", "taken"}
         if draft.get("mastery_adc") or draft.get("mastery_support"):
-            raise ValueError("La padronanza manuale è stata rimossa.")
+            raise ValueError("Manual champion proficiency ratings have been removed.")
         clean = {k: v for k, v in draft.items() if k in allowed}
         roles = ("adc", "support") if clean.get("mode", "duo") == "duo" else (clean["mode"],)
         personal = {}; familiarity={}; platform=None; platforms=set()
@@ -301,13 +301,13 @@ class AppService:
                     continue
                 player = db.get_player(player_id)
                 if not player:
-                    raise ValueError("Profilo selezionato non trovato.")
+                    raise ValueError("Selected profile not found.")
                 pool = db.get_pool(player_id, role)
                 is_fixed = bool(clean.get("ally_" + role)) and clean.get("mode", "duo") != role
                 if pool["enabled"] and role in roles and not is_fixed:
                     if not pool["champions"]:
                         return {"evaluated": 0, "results": [], "draft": clean,
-                                "notice": "Il filtro pool è attivo ma il pool è vuoto. Seleziona campioni o disattiva il filtro.",
+                                "notice": "The pool filter is enabled and the pool is empty. Select champions or disable the filter.",
                                 "version": VERSION}
                     clean[role + "_pool"] = pool["champions"]
                 observations=db.observations(player_id, queue=420)
@@ -342,23 +342,23 @@ class AppService:
                 profile = personal.get(role, {}).get(champion)
                 candidate["personal_profiles"][role] = profile
                 if not profile or profile.get("score") is None:
-                    candidate["warnings"].append("Rendimento personale " + role + ": non stimabile con i dati disponibili.")
+                    candidate["warnings"].append("Personal performance " + role + ": insufficient data for an estimate.")
                     continue
                 if profile.get("synthetic"):
-                    candidate["warnings"].append("Rendimento personale " + role + ": dati sintetici di collaudo esclusi dal ranking.")
+                    candidate["warnings"].append("Personal performance " + role + ": synthetic test data excluded from ranking.")
                     continue
                 if personalization and role in roles:
                     # Provisional experimental contribution, bounded and disabled by default.
                     evidence = max(0.0, min(1.0, float(profile.get("confidence_value", 0))))
                     delta = rounded(max(-5, min(5, (profile["score"] - 50) / 10)) * evidence)
-                    terms.append({"group": "personal", "label": "Profilo automatico · " + champion,
-                                  "points": delta, "detail": "Contributo sperimentale, ridotto secondo l'affidabilità; non è elo né win rate.",
+                    terms.append({"group": "personal", "label": "Automatic profile · " + champion,
+                                  "points": delta, "detail": "Experimental contribution scaled by reliability. It does not represent rank or win rate.",
                                   "sources": []})
                     candidate["personal_adjustment"] = rounded(candidate["personal_adjustment"] + delta)
             raw = 50 + sum(t["points"] for t in terms)
             candidate["score"] = rounded(max(0, min(100, raw)))
             if rounded(raw) != candidate["score"]:
-                terms.append({"group": "limit", "label": "Limite della scala",
+                terms.append({"group": "limit", "label": "Score limit",
                               "points": rounded(candidate["score"] - raw), "detail": "", "sources": []})
             candidate["terms"] = terms
             if duo:
@@ -368,7 +368,7 @@ class AppService:
                     "unverified": next((p for p in duo.get("unverified_pairs", [])
                                         if p.get("adc") == candidate.get("adc") and p.get("support") == candidate.get("support")), None),
                     "ranking_bonus": 0,
-                    "notice": "Le partite condivise sono evidenza descrittiva; non misurano un vantaggio causale del premade."}
+                    "notice": "Shared games provide descriptive evidence and cannot establish a causal premade advantage."}
         active=apply_policy(result['results'],familiarity,roles,enabled=prefs.get('familiarity_priority',True))
         # Only use the statistical comparator when every eligible candidate can
         # be compared within the same validated cohort. Never mix incomparable
@@ -383,19 +383,19 @@ class AppService:
         result['results']=result['results'][:limit]
         result["version"] = VERSION
         result["personalization_enabled"] = bool(personalization)
-        result['notice'] = ('Priorità ai campioni praticati. ' if active else 'Confronto libero. ')+('Modello statistico del campione validato applicato.' if use_reference else 'Strategia contestuale non calibrata.')+(' Rendimento sperimentale applicato.' if personalization else ' Rendimento descrittivo.')
-        if prefs.get('reference_ranking') and not use_reference:result['notice']+=' Modello di riferimento non applicabile a tutti i candidati o non validato.'
-        if 'error' in local_index.context or 'error' in ref_index.context:result['notice']+=' Archivio statistico non disponibile.'
+        result['notice'] = ('Practiced champions take priority. ' if active else 'Open comparison. ')+('Validated statistical model applied to this sample.' if use_reference else 'Uncalibrated contextual strategy.')+(' Experimental performance adjustment applied.' if personalization else ' Descriptive performance only.')
+        if prefs.get('reference_ranking') and not use_reference:result['notice']+=' The reference model is unvalidated or cannot compare every candidate.'
+        if 'error' in local_index.context or 'error' in ref_index.context:result['notice']+=' Statistical archive unavailable.'
         return result
 
     def import_files(self, player_id, match_paths, timeline_paths=()):
         if not 1 <= len(match_paths) <= 1000:
-            raise ValueError("Seleziona da 1 a 1000 partite.")
+            raise ValueError("Select 1 to 1,000 matches.")
         timelines = {}
         for path in timeline_paths:
             p = Path(path)
             if p.stat().st_size > 30_000_000:
-                raise ValueError("Timeline troppo grande.")
+                raise ValueError("Timeline file too large.")
             obj = json.loads(p.read_text(encoding="utf-8-sig"))
             match_id = obj.get("metadata", {}).get("matchId")
             if match_id:
@@ -406,7 +406,7 @@ class AppService:
                 try:
                     p = Path(path)
                     if p.stat().st_size > 30_000_000:
-                        raise ValueError("Partita troppo grande.")
+                        raise ValueError("Match file too large.")
                     obj = json.loads(p.read_text(encoding="utf-8-sig"))
                     match_id = obj.get("metadata", {}).get("matchId")
                     item = db.import_match(player_id, obj, timelines.get(match_id))
@@ -423,30 +423,30 @@ class AppService:
 
     def import_legacy_pool(self, player_id, payload):
         if payload.get("schema_version") != 1 or payload.get("kind") != "botlane-iq-profile":
-            raise ValueError("Formato del profilo 0.1 non valido.")
+            raise ValueError("Invalid version 0.1 profile format.")
         for role in ("adc", "support"):
             values = payload.get(role + "_pool", [])
             self.save_pool(player_id, role, values, enabled=bool(values))
-        return {"notice": "Pool importati. I vecchi voti manuali non sono stati importati."}
+        return {"notice": "Champion pools imported. Old manual ratings were not imported."}
 
     def backup(self, path):
         destination = Path(path)
         if destination.resolve() == self.db_path.resolve():
-            raise ValueError("Scegli un file diverso dal database in uso.")
+            raise ValueError("Choose a file other than the active database.")
         with self.store() as db:
             db.backup(destination)
         return str(destination)
 
     def start_sync(self, player_id, api_key, max_matches=100, start=0, with_timelines=True, end_time=None):
         if not isinstance(api_key, str) or not api_key.strip():
-            raise ValueError("Inserisci la chiave del Developer Portal nel campo locale.")
+            raise ValueError("Enter your Developer Portal key in the local field.")
         api_key = api_key.strip()
         if type(with_timelines) is not bool:
-            raise ValueError("La scelta delle timeline deve essere booleana.")
+            raise ValueError("The timeline option must be a boolean.")
         if type(max_matches) is not int or not 1 <= max_matches <= 1000:
-            raise ValueError("Il lotto deve contenere da 1 a 1000 partite.")
+            raise ValueError("The batch must contain 1 to 1,000 matches.")
         if type(start) is not int or start < 0:
-            raise ValueError("Posizione di partenza non valida.")
+            raise ValueError("Invalid starting offset.")
         with self.store() as db:
             db.get_player(player_id)
             cursor = db.get_setting("sync_cursor:" + player_id, {})
@@ -454,11 +454,11 @@ class AppService:
             end_time = cursor.get("end_time")
         with self.job_lock:
             if any(j["status"] in ("running", "cancelling") for j in self.jobs.values()):
-                raise ValueError("È già in corso una sincronizzazione. Attendi oppure interrompila.")
+                raise ValueError("A sync is already running. Wait for it to finish or cancel it.")
             job_id = uuid.uuid4().hex
             cancel = threading.Event()
             self.jobs[job_id] = {"id": job_id, "player_id": player_id, "status": "running",
-                                 "progress": "Connessione a Riot…", "result": None, "error": None,
+                                 "progress": "Connecting to Riot…", "result": None, "error": None,
                                  "_cancel": cancel}
         def update(*args, **kwargs):
             with self.job_lock:
@@ -476,10 +476,10 @@ class AppService:
                     self.jobs[job_id]["result"] = report
                     self.jobs[job_id]["status"] = ("cancelled" if cancel.is_set() or report.get("status")=="cancelled" else "error" if report.get("status")=="error" else "done")
                     if report.get("status")=="error":
-                        self.jobs[job_id]["error"] = "Sincronizzazione non riuscita: consulta il rapporto."
+                        self.jobs[job_id]["error"] = "Sync failed. Check the report."
             except Exception as exc:
                 # Do not expose a credential even if a transport error unexpectedly includes it.
-                message = str(exc).replace(api_key, "[chiave rimossa]")
+                message = str(exc).replace(api_key, "[key redacted]")
                 with self.job_lock:
                     self.jobs[job_id]["error"] = message
                     self.jobs[job_id]["status"] = "cancelled" if cancel.is_set() else "error"
@@ -489,19 +489,19 @@ class AppService:
     def start_backfill_15(self, player_id, api_key, max_matches=100):
         """Run backfill on stored observations; does not touch the history cursor."""
         if not isinstance(api_key, str) or not api_key.strip():
-            raise ValueError("Inserisci la chiave del Developer Portal nel campo locale.")
+            raise ValueError("Enter your Developer Portal key in the local field.")
         api_key = api_key.strip()
         if type(max_matches) is not int or not 1 <= max_matches <= 1000:
-            raise ValueError("Lotto di recupero non valido.")
+            raise ValueError("Invalid backfill batch.")
         with self.store() as db:
             db.get_player(player_id)
         with self.job_lock:
             if any(j['status'] in ('running', 'cancelling') for j in self.jobs.values()):
-                raise ValueError("È già in corso una sincronizzazione o un recupero.")
+                raise ValueError("A sync or backfill is already running.")
             job_id = uuid.uuid4().hex
             cancel = threading.Event()
             self.jobs[job_id] = {'id': job_id, 'player_id': player_id,
-                                 'status': 'running', 'progress': 'Recupero delle timeline…',
+                                 'status': 'running', 'progress': 'Backfilling timelines…',
                                  'result': None, 'error': None, '_cancel': cancel}
         def update(item):
             with self.job_lock:
@@ -519,18 +519,18 @@ class AppService:
                         'cancelled' if cancel.is_set() or report['status'] == 'cancelled'
                         else 'error' if report['status'] == 'error' else 'done')
                     if report['status'] == 'error':
-                        self.jobs[job_id]['error'] = 'Recupero non riuscito: consulta il rapporto.'
+                        self.jobs[job_id]['error'] = 'Backfill failed. Check the report.'
             except Exception as exc:
                 with self.job_lock:
                     self.jobs[job_id]['status'] = 'cancelled' if cancel.is_set() else 'error'
-                    self.jobs[job_id]['error'] = str(exc).replace(api_key, '[chiave rimossa]')
+                    self.jobs[job_id]['error'] = str(exc).replace(api_key, '[key redacted]')
         threading.Thread(target=work, daemon=True, name='riot-backfill15').start()
         return job_id
 
     def job(self, job_id):
         with self.job_lock:
             if job_id not in self.jobs:
-                raise ValueError("Operazione non trovata.")
+                raise ValueError("Operation not found.")
             return {k: v for k, v in self.jobs[job_id].items() if not k.startswith("_")}
 
     def cancel_sync(self, job_id):

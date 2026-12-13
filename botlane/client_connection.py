@@ -26,40 +26,40 @@ RECOVERABLE_CONNECTION_ERRORS = frozenset(("lockfile", "connection", "authorizat
 
 def _local_path(value, *, label, lockfile=False):
     if not isinstance(value, str):
-        raise ValueError(f"{label}: percorso non valido.")
+        raise ValueError(f"{label}: invalid path.")
     value = value.strip()
     if not value:
         return ""
     if len(value) > 4096 or any(ord(char) < 32 for char in value):
-        raise ValueError(f"{label}: percorso non valido.")
+        raise ValueError(f"{label}: invalid path.")
     # UNC/device paths and URLs can access a remote host; this integration only
     # needs normal local absolute filesystem paths. Windows paths are accepted
     # while running portable validation tests on another operating system.
     if value.startswith(("\\\\", "//")) or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*://", value):
-        raise ValueError(f"{label}: scegli un file locale.")
+        raise ValueError(f"{label}: choose a local file.")
     windows = PureWindowsPath(value)
     native = Path(value).expanduser()
     if not windows.is_absolute() and not native.is_absolute():
-        raise ValueError(f"{label}: scegli un percorso assoluto.")
+        raise ValueError(f"{label}: choose an absolute path.")
     if windows.drive.startswith("\\\\"):
-        raise ValueError(f"{label}: scegli un file locale.")
+        raise ValueError(f"{label}: choose a local file.")
     if lockfile and windows.name.casefold() != "lockfile":
-        raise ValueError("Seleziona il file chiamato lockfile nella cartella di League.")
+        raise ValueError("Select the file named lockfile in your League installation folder.")
     return str(native) if value.startswith("~") else value
 
 
 def validate_client_settings(settings, *, partial=False):
     """Strictly allow only non-secret preferences; never copy unknown fields."""
     if not isinstance(settings, dict) or set(settings) - set(DEFAULT_CLIENT_SETTINGS):
-        raise ValueError("Impostazioni client non valide: sono ammessi solo percorsi e collegamento automatico.")
+        raise ValueError("Invalid client settings. Only paths and automatic connection are supported.")
     result = {} if partial else dict(DEFAULT_CLIENT_SETTINGS)
     for key, value in settings.items():
         if key == "auto_connect":
             if type(value) is not bool:
-                raise ValueError("Il collegamento automatico deve essere attivo o disattivo.")
+                raise ValueError("Automatic connection must be on or off.")
             result[key] = value
         else:
-            result[key] = _local_path(value, label="Lockfile" if key == "lockfile_path" else "Certificato CA",
+            result[key] = _local_path(value, label="Lockfile" if key == "lockfile_path" else "CA certificate",
                                       lockfile=key == "lockfile_path")
     return result
 
@@ -103,7 +103,7 @@ def _manifest_league_paths(path):
         # directory. A directory is accepted only with LeagueClient.exe present;
         # other Riot products, executable arguments and values are ignored.
         try:
-            installed = _local_path(installed, label="Cartella League")
+            installed = _local_path(installed, label="League folder")
         except ValueError:
             continue
         cls = PureWindowsPath if "\\" in installed else Path
@@ -155,7 +155,7 @@ def lockfile_candidates(lockfile_path="", *, environ=None, windows=None):
     program_data = env.get("PROGRAMDATA") or env.get("ProgramData")
     if program_data:
         try:
-            program_data = _local_path(program_data, label="Cartella Riot")
+            program_data = _local_path(program_data, label="Riot folder")
         except ValueError:
             program_data = None
         if program_data:
@@ -210,7 +210,7 @@ def read_client_snapshot(settings=None, *, bundled_ca=None, environ=None, window
     candidates = list(islice(existing_lockfiles(options, environ=environ, windows=windows), MAX_CONNECTION_ATTEMPTS))
     if not candidates:
         return {"connected": False, "phase": "WaitingForClient", "session": None,
-                "notice": "In attesa di League. Il collegamento riprenderà quando apri il client.",
+                "notice": "Waiting for League. The app will reconnect when you open the client.",
                 "connection": {"state": "waiting", "path": options["lockfile_path"],
                                "source": "saved" if options["lockfile_path"] else "discovery"}}
     ca_file = options["ca_file"] or bundled_ca

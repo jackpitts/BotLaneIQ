@@ -16,11 +16,11 @@ def frame_near_15(frames: list[dict]) -> dict | None:
     candidates = []
     for frame in frames:
         if not isinstance(frame, dict):
-            raise ValueError("Frame della timeline non valido.")
+            raise ValueError("Invalid timeline frame.")
         timestamp = frame.get("timestamp")
         if (isinstance(timestamp, bool) or not isinstance(timestamp, (int, float))
                 or not math.isfinite(timestamp) or timestamp < 0):
-            raise ValueError("Timestamp della timeline non valido.")
+            raise ValueError("Invalid timeline timestamp.")
         if abs(timestamp - TARGET_MS) <= MAX_OFFSET_MS:
             # In a tie, prefer the earlier snapshot rather than future data.
             candidates.append((abs(timestamp - TARGET_MS), timestamp > TARGET_MS,

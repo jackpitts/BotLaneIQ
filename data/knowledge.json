@@ -3,40 +3,40 @@
   "app_version": "0.3.0",
   "created_at": "2026-12-13",
   "metadata": {
-    "dataset_status": "ARCHIVIO STRATEGICO EDITORIALE; NESSUNA STATISTICA GLOBALE INCLUSA",
+    "dataset_status": "EDITORIAL STRATEGY ARCHIVE. GLOBAL STATISTICS ARE NOT INCLUDED.",
     "ddragon_latest_observed": "16.24.1",
     "ddragon_verified_at": "2026-12-13",
-    "patch_validation": "Tratti e pesi non calibrati sulla patch 16.24.1 o su altre patch.",
-    "rank_validation": "Nessuna calibrazione per elo o regione.",
-    "editorial_status": "Tratti, difficoltà contestuale e pesi sono interpretazioni dichiarate; abilità confrontate con Data Dragon 16.24.1. Nessuna calibrazione del vantaggio sulla patch o per rango.",
-    "coverage": "60 schede strategiche; tutte le identità del catalogo ufficiale restano riconosciute. Una coppia senza regola specifica è non revisionata, non equivalente.",
+    "patch_validation": "Traits and weights have not been calibrated for patch 16.24.1 or any other patch.",
+    "rank_validation": "No calibration by rank or region.",
+    "editorial_status": "Traits, contextual difficulty and weights are editorial interpretations. Abilities were checked against Data Dragon 16.24.1. Advantages are uncalibrated by patch or rank.",
+    "coverage": "60 strategic profiles. The system recognizes all official catalog identities. Duos without a specific rule are unreviewed.",
     "sources": [
       {
-        "name": "Riot — documentazione LoL e Data Dragon",
+        "name": "Riot — League of Legends and Data Dragon documentation",
         "url": "https://developer.riotgames.com/docs/lol",
-        "use": "architettura, versioni, policy; nessun dataset statistico"
+        "use": "Architecture, versions and policies. No statistical dataset."
       },
       {
-        "name": "Riot — versioni Data Dragon",
+        "name": "Riot — Data Dragon versions",
         "url": "https://ddragon.leagueoflegends.com/api/versions.json",
-        "use": "riferimento osservato 16.24.1; non certifica la patch live di ogni regione"
+        "use": "Observed reference version 16.24.1. The live patch can vary by region."
       },
       {
-        "name": "Riot — descrizioni campioni",
+        "name": "Riot — champion descriptions",
         "url": "https://www.leagueoflegends.com/en-us/champions/",
-        "use": "base descrittiva; i tratti ordinali sono interpretazioni proprie"
+        "use": "Descriptive source. Ordinal traits are editorial interpretations."
       },
       {
-        "name": "Riot — Data Dragon: descrizioni abilità per campione",
+        "name": "Riot — Data Dragon champion ability descriptions",
         "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json",
-        "use": "revisioni descrittive del kit; difficoltà ufficiale 0–10 distinta dalla valutazione editoriale"
+        "use": "Kit descriptions. The official 0–10 difficulty rating is separate from editorial difficulty."
       }
     ],
     "mechanic_sources_patch": "16.24.1",
     "reviewed_at": "2026-12-13",
-    "rule_application": "Le regole descrivono opportunità condizionate. Cooldown, livello, wave, build e capacità esecutiva non sono osservati nella champion select.",
-    "scoring_policy": "La quota generica della stessa famiglia e dello stesso segno è conteggiata una sola volta con la regola specifica; rischi o vantaggi di segno opposto restano. Il budget assoluto delle regole specifiche è limitato a 8 punti.",
-    "difficulty_policy": "Richieste del kit e della corsia, separate da rendimento personale. Nessuna penalità numerica automatica perché un campione è difficile.",
+    "rule_application": "Rules describe conditional opportunities. Champion select does not reveal cooldowns, level, wave state, build or execution.",
+    "scoring_policy": "The generic contribution is counted once when a specific rule has the same family and sign. Opposite-sign risks or advantages still apply. Specific rules have an absolute budget of 8 points.",
+    "difficulty_policy": "Kit and lane demands are separate from personal performance. Champion difficulty does not automatically incur a score penalty.",
     "strategic_pair_coverage": {
       "synergies": 98,
       "directed_interactions": 73
@@ -60,19 +60,19 @@
   ],
   "trait_labels": {
     "poke": "Poke",
-    "reach": "Portata effettiva",
-    "wave": "Pulizia wave",
-    "engage": "Ingaggio",
-    "cc": "Controlli",
-    "peel": "Protezione",
-    "sustain": "Sustain alleato",
-    "buff": "Potenziamenti",
-    "mobility": "Mobilità",
-    "burst": "Danno rapido",
-    "dps": "Danno continuato",
-    "scale": "Crescita nel tempo",
-    "safety": "Autonomia difensiva",
-    "follow": "Seguito all’ingaggio"
+    "reach": "Effective range",
+    "wave": "Wave clear",
+    "engage": "Engage",
+    "cc": "Crowd control",
+    "peel": "Peel",
+    "sustain": "Allied sustain",
+    "buff": "Buffs",
+    "mobility": "Mobility",
+    "burst": "Burst damage",
+    "dps": "Sustained damage",
+    "scale": "Scaling",
+    "safety": "Self-protection",
+    "follow": "Engage follow-up"
   },
   "champions": [
     {
@@ -99,14 +99,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/aphelios/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 5,
         "decision": 5,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Rotazione delle armi, munizioni e combinazioni; decidere il combattimento in base alle armi disponibili."
+          "Track weapon rotation, ammo and combinations. Choose fights based on the weapons available."
         ],
         "official_ddragon": {
           "value": 10,
@@ -144,14 +144,14 @@
         "follow": 4
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/ashe/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 2,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Kiting senza dash e scelta del bersaglio della freccia; usare la ricognizione prima di avanzare."
+          "Kite without a dash, choose arrow targets carefully and scout before moving up."
         ],
         "official_ddragon": {
           "value": 4,
@@ -189,14 +189,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/caitlyn/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 4,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Posizionare trappole dopo i controlli; mantenere portata e pressione senza esporsi al gank."
+          "Place traps after crowd control and maintain range and pressure without opening yourself up to ganks."
         ],
         "official_ddragon": {
           "value": 6,
@@ -234,14 +234,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/corki/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 3,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Alternare attacchi e abilità; conservare la mobilità quando mancano informazioni."
+          "Weave attacks between abilities and save mobility when enemy positions are unknown."
         ],
         "official_ddragon": {
           "value": 6,
@@ -279,14 +279,14 @@
         "follow": 5
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/draven/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 5,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Raccogliere le asce senza rendere prevedibile il movimento; valutare il rischio prima di inseguire."
+          "Catch axes without telegraphing movement. Assess the risk before chasing."
         ],
         "official_ddragon": {
           "value": 8,
@@ -324,14 +324,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/ezreal/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 4,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Precisione ripetuta delle Q, attacchi fra le abilità e uso prudente della E."
+          "Land Q consistently, weave attacks between abilities and use E carefully."
         ],
         "official_ddragon": {
           "value": 7,
@@ -369,14 +369,14 @@
         "follow": 4
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/jhin/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Gestire ricarica e quarto colpo; concatenare la W sul danno alleato e scegliere una posizione sicura per R."
+          "Manage reloads and the fourth shot, follow allied damage with W and channel R from safety."
         ],
         "official_ddragon": {
           "value": 6,
@@ -414,14 +414,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/jinx/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Alternare le armi, conservare spazio prima del primo takedown e controllare il consumo di mana."
+          "Switch weapons as needed, keep space before the first takedown and watch your mana."
         ],
         "official_ddragon": {
           "value": 6,
@@ -459,14 +459,14 @@
         "follow": 5
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/kaisa/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 4,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Isolare il danno della Q, seguire i controlli alleati e scegliere un arrivo sicuro con R."
+          "Isolate Q damage, follow allied crowd control and choose a safe R landing spot."
         ],
         "official_ddragon": {
           "value": 6,
@@ -504,14 +504,14 @@
         "follow": 5
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/kalista/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 5,
         "decision": 5,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Movimento fra gli attacchi, gestione delle lance e coordinazione della R con il compagno legato."
+          "Move between attacks, manage spears and coordinate R with your bound ally."
         ],
         "official_ddragon": {
           "value": 7,
@@ -549,14 +549,14 @@
         "follow": 2
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/kogmaw/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Danno continuato durante la W e posizionamento senza scatto difensivo."
+          "Maintain damage during W and position carefully without a defensive dash."
         ],
         "official_ddragon": {
           "value": 6,
@@ -594,14 +594,14 @@
         "follow": 5
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/lucian/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 4,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Alternare abilità e doppio colpo; usare i potenziamenti alleati senza consumare la fuga troppo presto."
+          "Weave abilities with double shots and use allied buffs without giving up your escape too early."
         ],
         "official_ddragon": {
           "value": 6,
@@ -639,14 +639,14 @@
         "follow": 5
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/missfortune/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 2,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Allineare il rimbalzo della Q e trovare un angolo della R che non venga interrotto."
+          "Line up the Q bounce and find an R angle where the channel cannot be interrupted."
         ],
         "official_ddragon": {
           "value": 1,
@@ -684,14 +684,14 @@
         "follow": 5
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/nilah/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 4,
         "decision": 5,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Farm a portata ridotta, tempismo della schivata e valutazione dell’ingresso in mischia."
+          "Farm at short range, time the dodge and choose when to enter melee range."
         ],
         "official_ddragon": {
           "value": 10,
@@ -729,14 +729,14 @@
         "follow": 5
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/samira/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 5,
         "decision": 5,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Varietà della combo, gestione del grado stile e ingresso dopo i controlli avversari decisivi."
+          "Vary the combo, manage Style rank and enter after key enemy crowd control is spent."
         ],
         "official_ddragon": {
           "value": 6,
@@ -774,14 +774,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/sivir/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 2,
         "decision": 3,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Tempismo dello scudo su una sola abilità e gestione di mana e wave."
+          "Time the shield to absorb a key ability while managing mana and the wave."
         ],
         "official_ddragon": {
           "value": 4,
@@ -819,14 +819,14 @@
         "follow": 2
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/smolder/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Ottenere accumuli senza sacrificare sicurezza e coordinare la fuga con il support."
+          "Build stacks safely and coordinate disengage with your support."
         ],
         "official_ddragon": {
           "value": 6,
@@ -864,14 +864,14 @@
         "follow": 5
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/tristana/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Completare la bomba e distinguere un salto offensivo sostenibile da un ingresso senza uscita."
+          "Fully stack the bomb and judge whether an offensive jump leaves you an exit."
         ],
         "official_ddragon": {
           "value": 4,
@@ -909,14 +909,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/twitch/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 5,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Scegliere l’angolo d’uscita dal camuffamento e mantenere una linea utile durante la R."
+          "Choose the angle to break camouflage and line up targets during R."
         ],
         "official_ddragon": {
           "value": 6,
@@ -954,14 +954,14 @@
         "follow": 4
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/varus/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Gestire distanza e sequenza delle abilità secondo la build; nessuna mobilità istantanea."
+          "Manage range and ability sequencing for your build. The kit lacks instant mobility."
         ],
         "official_ddragon": {
           "value": 2,
@@ -999,14 +999,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/vayne/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 5,
         "decision": 5,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Kiting a portata ridotta, bersaglio costante per i tre colpi e allineamento della E al muro."
+          "Kite at short range, stay on one target for the three-hit proc and line up E against a wall."
         ],
         "official_ddragon": {
           "value": 8,
@@ -1044,14 +1044,14 @@
         "follow": 4
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/xayah/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 4,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Costruire la geometria delle piume e conservare la R per una minaccia concreta."
+          "Set up feather lines and save R for a clear threat."
         ],
         "official_ddragon": {
           "value": 5,
@@ -1089,14 +1089,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/zeri/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 5,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Mirare gli attacchi Q mentre si muove e scegliere percorsi che mantengano il danno senza isolarsi."
+          "Aim Q attacks on the move and maintain damage along routes that keep you with your team."
         ],
         "official_ddragon": {
           "value": 6,
@@ -1134,14 +1134,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/yunara/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Distinguere abilità normali e potenziate durante R; gestire distanza e finestra di attacchi."
+          "Track normal and empowered abilities during R, manage distance and use attack windows."
         ],
         "official_ddragon": {
           "value": 4,
@@ -1179,14 +1179,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/ziggs/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Precisione delle bombe, controllo della wave e gestione della W fra fuga e pressione alla torre."
+          "Aim bombs, control the wave and choose between using W to escape or pressure the turret."
         ],
         "official_ddragon": {
           "value": 4,
@@ -1224,14 +1224,14 @@
         "follow": 2
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/karthus/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 4,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Colpire Q isolate, gestire mana e distanza; non assumere che la passiva renda buona ogni morte."
+          "Land isolated Qs and manage mana and distance. Evaluate deaths even when the passive is available."
         ],
         "official_ddragon": {
           "value": 7,
@@ -1269,14 +1269,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/alistar/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Coordinare spostamento e sollevamento senza allontanare il bersaglio dal danno alleato."
+          "Coordinate the displacement and knock-up so the target stays within allied damage range."
         ],
         "official_ddragon": {
           "value": 7,
@@ -1314,14 +1314,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/bard/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 4,
         "decision": 5,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Angoli della Q, tempi dei roam e stasi della R che può proteggere anche il nemico."
+          "Find Q angles, time roams and account for R stasis protecting enemies as well as allies."
         ],
         "official_ddragon": {
           "value": 9,
@@ -1359,14 +1359,14 @@
         "follow": 4
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/blitzcrank/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Selezionare il bersaglio del gancio e valutare cosa succede dopo averlo avvicinato."
+          "Choose your hook target and plan for what happens once they are pulled in."
         ],
         "official_ddragon": {
           "value": 4,
@@ -1404,14 +1404,14 @@
         "follow": 4
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/braum/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 2,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Orientare lo scudo e applicare la prima carica; il carry deve poter completare gli attacchi."
+          "Face the shield toward incoming damage and apply the first stack where the carry can follow up."
         ],
         "official_ddragon": {
           "value": 3,
@@ -1449,14 +1449,14 @@
         "follow": 2
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/janna/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Interrompere l’ingresso al momento utile e respingere senza rovinare la combo alleata."
+          "Time your interruption and avoid knocking enemies away from your ally’s combo."
         ],
         "official_ddragon": {
           "value": 7,
@@ -1494,14 +1494,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/karma/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 2,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Scegliere la Mantra fra pressione e protezione; tenere conto delle risorse e della wave."
+          "Choose between Mantra for pressure or protection based on resources and wave state."
         ],
         "official_ddragon": {
           "value": 5,
@@ -1539,14 +1539,14 @@
         "follow": 5
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/leona/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 2,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Scegliere un bersaglio raggiungibile dal carry e conservare una via d’uscita per la coppia."
+          "Choose a target your carry can reach and preserve an exit for the duo."
         ],
         "official_ddragon": {
           "value": 4,
@@ -1584,14 +1584,14 @@
         "follow": 2
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/lulu/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 2,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Decidere se usare W sull’alleato o sul nemico e distribuire protezioni al momento giusto."
+          "Choose whether to use W on an ally or enemy, and time your defensive tools."
         ],
         "official_ddragon": {
           "value": 5,
@@ -1629,14 +1629,14 @@
         "follow": 4
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/lux/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 3,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Colpire la Q attraverso al massimo un’altra unità e proteggere la propria posizione dopo il lancio."
+          "Line Q up through at most one other unit and stay safe after casting."
         ],
         "official_ddragon": {
           "value": 5,
@@ -1674,14 +1674,14 @@
         "follow": 1
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/milio/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 2,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Tenere il carry nel raggio dei potenziamenti e scegliere il tempo di Q e R difensive."
+          "Keep the carry within buff range and time defensive Q and R casts."
         ],
         "official_ddragon": {
           "value": 5,
@@ -1719,14 +1719,14 @@
         "follow": 4
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/morgana/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Anticipare il controllo con lo scudo e riconoscere quando il danno magico può romperlo."
+          "Shield before crowd control lands and anticipate magic damage that can break the shield."
         ],
         "official_ddragon": {
           "value": 1,
@@ -1764,14 +1764,14 @@
         "follow": 4
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/nami/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Preparare la bolla con un rallentamento e coordinare il potenziamento con lo scambio del carry."
+          "Set up bubble with a slow and time the buff for the carry’s trade."
         ],
         "official_ddragon": {
           "value": 5,
@@ -1809,14 +1809,14 @@
         "follow": 5
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/nautilus/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 2,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Usare il gancio senza farsi trascinare in uno scambio sfavorevole; distribuire i controlli."
+          "Use the hook without pulling yourself into a bad trade. Space out your crowd control."
         ],
         "official_ddragon": {
           "value": 6,
@@ -1854,14 +1854,14 @@
         "follow": 4
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/neeko/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 4,
         "decision": 5,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Usare travestimento e angoli d’ingresso; nascondere la preparazione non garantisce il seguito alleato."
+          "Use disguise and engage angles, and confirm allies can follow up even when the setup is hidden."
         ],
         "official_ddragon": {
           "value": 5,
@@ -1899,14 +1899,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/poppy/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 5,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Allineare il bersaglio al muro e conservare W per il dash rilevante; scegliere la direzione della R."
+          "Line the target up with a wall, save W for the relevant dash and aim R carefully."
         ],
         "official_ddragon": {
           "value": 6,
@@ -1944,14 +1944,14 @@
         "follow": 5
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/pyke/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 5,
         "decision": 5,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Gancio e traiettoria della E, scelta del roam e verifica della soglia di esecuzione prima della R."
+          "Line up the hook and E path, choose when to roam and check the execute threshold before R."
         ],
         "official_ddragon": {
           "value": 7,
@@ -1989,14 +1989,14 @@
         "follow": 4
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/rakan/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 4,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Percorso d’ingresso e rientro sulle E alleate; controllare la distanza prima di partire."
+          "Plan your engage route and exit via E to an ally. Check distances before committing."
         ],
         "official_ddragon": {
           "value": 5,
@@ -2034,14 +2034,14 @@
         "follow": 4
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/rell/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Valutare l’ingresso montato e il rischio dopo la discesa; concatenare i controlli senza sovrapporli."
+          "Assess the mounted engage and post-dismount risk. Chain crowd control without overlap."
         ],
         "official_ddragon": {
           "value": 0,
@@ -2079,14 +2079,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/renata/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 5,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Tempismo della W e direzione della Q; il salvataggio dipende da ciò che accade dopo il potenziamento."
+          "Time W and aim Q. Whether the target survives depends on what happens after the buff."
         ],
         "official_ddragon": {
           "value": 8,
@@ -2124,14 +2124,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/senna/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Colpire per accumulare senza esporsi; allineare la Q fra alleati e bersagli e preparare la W ritardata."
+          "Land attacks for stacks while staying safe, line up Q through allies and targets, and set up delayed W."
         ],
         "official_ddragon": {
           "value": 7,
@@ -2170,14 +2170,14 @@
         "follow": 4
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/seraphine/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Gestire l’eco delle abilità e le linee della R attraverso i campioni; conservare la W per il momento utile."
+          "Manage echoed spells and R lines through champions. Save W for when it matters."
         ],
         "official_ddragon": {
           "value": 0,
@@ -2215,14 +2215,14 @@
         "follow": 2
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/sona/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 1,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Posizionarsi per le aure senza entrare nel raggio dell’ingaggio e scegliere l’accordo potenziato."
+          "Stay in aura range without entering engage range, and choose the empowered chord."
         ],
         "official_ddragon": {
           "value": 4,
@@ -2260,14 +2260,14 @@
         "follow": 1
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/soraka/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 2,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Gestire la propria salute insieme alle cure e posizionare il silenzio quando conta."
+          "Manage your own health while healing and place silence where it matters."
         ],
         "official_ddragon": {
           "value": 3,
@@ -2305,14 +2305,14 @@
         "follow": 4
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/swain/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Colpire la E di ritorno e scegliere combattimenti in cui mantenere nemici vicini durante R."
+          "Land the returning E and choose fights where enemies stay close during R."
         ],
         "official_ddragon": {
           "value": 8,
@@ -2350,14 +2350,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/tahmkench/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 5,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Gestire le cariche della passiva e scegliere fra Devour offensiva e salvataggio del carry."
+          "Manage passive stacks and choose between offensive Devour and saving the carry."
         ],
         "official_ddragon": {
           "value": 5,
@@ -2395,14 +2395,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/taric/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 5,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Allineare lo stun tramite il compagno e anticipare il ritardo dell’invulnerabilità."
+          "Line up the stun through your linked ally and anticipate the delay before invulnerability."
         ],
         "official_ddragon": {
           "value": 3,
@@ -2440,14 +2440,14 @@
         "follow": 4
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/thresh/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 5,
         "decision": 5,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Gancio, direzione della E e posizione della lanterna; distinguere aggancio da ingresso obbligatorio."
+          "Aim the hook and E, place the lantern and choose whether to follow a landed hook."
         ],
         "official_ddragon": {
           "value": 7,
@@ -2485,14 +2485,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/velkoz/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 4,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Angoli della Q e sequenza dei colpi; trovare una posizione sicura per il canale della R."
+          "Find Q angles, sequence hits and channel R from safety."
         ],
         "official_ddragon": {
           "value": 8,
@@ -2530,14 +2530,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/xerath/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 4,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Precisione ripetuta a distanza e scelta di quando immobilizzarsi per la R."
+          "Land long-range skillshots consistently and choose a safe time to stand still for R."
         ],
         "official_ddragon": {
           "value": 8,
@@ -2575,14 +2575,14 @@
         "follow": 1
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/yuumi/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 2,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Scegliere compagno e tempi dei potenziamenti; essere agganciata non protegge il carry dalla pressione."
+          "Choose your partner and buff timings. Think about incoming pressure on the carry while attached."
         ],
         "official_ddragon": {
           "value": 2,
@@ -2620,14 +2620,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/zilean/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 4,
         "decision": 5,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Colpire la doppia bomba e applicare la R al bersaglio che rischia davvero il danno letale."
+          "Land the double bomb and use R on someone facing a genuine lethal threat."
         ],
         "official_ddragon": {
           "value": 6,
@@ -2665,14 +2665,14 @@
         "follow": 4
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/zyra/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Tratti sintetici 0–5: non descrivono cooldown, build o tutti i picchi di livello.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Summary traits from 0 to 5 omit cooldowns, builds and some level spikes.",
       "difficulty": {
         "mechanical": 3,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Posizionare semi e piante, colpire i controlli e conservare una via d’uscita."
+          "Position seeds and plants, land crowd control and save an escape route."
         ],
         "official_ddragon": {
           "value": 7,
@@ -2710,14 +2710,14 @@
         "follow": 4
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/pantheon/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Ruolo bot alternativo: frequenza e risultati nella patch non verificati.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Alternative bot lane role. Pick frequency and results for this patch are unverified.",
       "difficulty": {
         "mechanical": 2,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Entrare con la passiva utile, orientare E verso la fonte di danno e valutare il ritorno al carry."
+          "Enter with the appropriate passive, face E toward the damage source and plan your path back to the carry."
         ],
         "official_ddragon": {
           "value": 4,
@@ -2755,14 +2755,14 @@
         "follow": 3
       },
       "source": "https://www.leagueoflegends.com/en-us/champions/veigar/",
-      "status": "ipotesi editoriale non validata",
-      "notes": "Ruolo bot alternativo: frequenza e risultati nella patch non verificati.",
+      "status": "Unvalidated editorial assumption",
+      "notes": "Alternative bot lane role. Pick frequency and results for this patch are unverified.",
       "difficulty": {
         "mechanical": 2,
         "decision": 4,
-        "scale": "1–5, richiesta editoriale; non misura il giocatore",
+        "scale": "1–5, editorial assessment of execution demands",
         "notes": [
-          "Posizionare il bordo della gabbia e far atterrare W sul controllo; gestire la vulnerabilità senza E."
+          "Place the cage edge, land W on crowd-controlled targets and account for vulnerability with E down."
         ],
         "official_ddragon": {
           "value": 7,
@@ -2789,12 +2789,12 @@
         "Ashe P/R",
         "Tahm Kench Q/R"
       ],
-      "text": "I rallentamenti preparano la lingua; Devour offre una finestra di riposizionamento al carry immobile.",
+      "text": "Slows set up Tongue Lash, and Devour gives the immobile carry a chance to reposition.",
       "conditions": [
-        "Tahm vicino",
-        "Devour disponibile dal livello 6"
+        "Tahm nearby",
+        "Devour available from level 6"
       ],
-      "caution": "Prima del livello 6 manca il salvataggio; divorare interrompe anche il danno del carry.",
+      "caution": "Devour is unavailable before level 6 and interrupts the carry’s damage while they are swallowed.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/ashe/",
@@ -2819,12 +2819,12 @@
         "Ashe P",
         "Poppy E/W"
       ],
-      "text": "I rallentamenti aiutano Poppy a trovare l’angolo; il blocco dei dash protegge lo spazio di Ashe.",
+      "text": "Slows help Poppy find an angle, while her anti-dash zone protects Ashe’s space.",
       "conditions": [
-        "Angolo al muro o dash in arrivo",
-        "W conservata"
+        "Wall angle or incoming dash",
+        "W held in reserve"
       ],
-      "caution": "Il rallentamento non crea un muro e non rende la W efficace contro i teletrasporti istantanei.",
+      "caution": "A slow still requires a wall angle, and W does not stop blinks.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/ashe/",
@@ -2849,12 +2849,12 @@
         "Ashe P/R",
         "Leona E/Q/R"
       ],
-      "text": "Ashe rallenta il bersaglio e può concatenare il proprio controllo a quello di Leona.",
+      "text": "Ashe slows the target and can chain her crowd control after Leona’s.",
       "conditions": [
-        "Carry in distanza",
-        "Controlli concatenati"
+        "Carry in range",
+        "Crowd control chained"
       ],
-      "caution": "L’ingresso profondo di Leona può lasciare Ashe senza protezione.",
+      "caution": "A deep engage from Leona can leave Ashe unprotected.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/ashe/",
@@ -2879,12 +2879,12 @@
         "Ashe P",
         "Pantheon W/Q"
       ],
-      "text": "Il rallentamento aiuta Pantheon a raggiungere la W e prepara gli attacchi di Ashe.",
+      "text": "The slow helps Pantheon get into W range and sets up Ashe’s attacks.",
       "conditions": [
         "Bersaglio in portata W",
-        "Wave favorevole"
+        "Favorable wave"
       ],
-      "caution": "Una corsa frontale senza vantaggio di distanza resta punibile.",
+      "caution": "A direct approach without a range advantage leaves room for a punish.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/ashe/",
@@ -2909,12 +2909,12 @@
         "Ashe P/R",
         "Pyke Q/E"
       ],
-      "text": "Il rallentamento riduce lo spazio di schivata di gancio e stordimento; la freccia può iniziare la sequenza.",
+      "text": "The slow makes hook and stun harder to dodge. Arrow can start the sequence.",
       "conditions": [
-        "Linea del gancio libera",
-        "Pyke può rientrare"
+        "Clear hook line",
+        "Pyke can retreat"
       ],
-      "caution": "Ashe è vulnerabile durante i roam; non inseguire fuori dalla propria portata.",
+      "caution": "Ashe is vulnerable while Pyke roams. Avoid chasing beyond your effective range.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/ashe/",
@@ -2939,12 +2939,12 @@
         "Ashe P/R",
         "Bard Q/R"
       ],
-      "text": "Rallentamento e freccia preparano la Q; una stasi coordinata può separare la risposta avversaria.",
+      "text": "Slows and arrow set up Q. Coordinated stasis can split the enemy response.",
       "conditions": [
         "Secondo bersaglio o muro per Q",
-        "R concordata"
+        "Coordinated R"
       ],
-      "caution": "La R di Bard può annullare una freccia o sottrarre il bersaglio agli attacchi.",
+      "caution": "Bard’s R can negate an arrow or make the target temporarily untargetable.",
       "coordination": 5,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/ashe/",
@@ -2969,12 +2969,12 @@
         "Ashe Q/P",
         "Renata W/E"
       ],
-      "text": "Il potenziamento e lo scudo sostengono una finestra di attacchi; i rallentamenti aiutano a restare sul bersaglio.",
+      "text": "The buff and shield support an attack window, and slows help Ashe stay on the target.",
       "conditions": [
-        "Ashe può continuare ad attaccare",
-        "W al momento utile"
+        "Ashe can keep attacking",
+        "W timed correctly"
       ],
-      "caution": "La W non garantisce la sopravvivenza senza un takedown.",
+      "caution": "Survival after lethal damage still requires a takedown.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/ashe/",
@@ -2999,12 +2999,12 @@
         "Ashe Q/P",
         "Braum P/Q"
       ],
-      "text": "Ashe può continuare gli attacchi sul bersaglio già marcato da Braum.",
+      "text": "Ashe can keep attacking a target Braum has marked.",
       "conditions": [
-        "Braum applica la prima carica",
-        "Bersaglio attaccabile"
+        "Braum applies the first stack",
+        "Target can be attacked"
       ],
-      "caution": "I proiettili visivi della Q di Ashe non valgono automaticamente come più attacchi per le cariche.",
+      "caution": "The visual bolts from Ashe’s Q do not each count as a separate attack for Braum stacks.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/ashe/",
@@ -3029,12 +3029,12 @@
         "Ashe W/R",
         "Seraphine E/R"
       ],
-      "text": "Rallentamenti e freccia preparano le abilità in linea di Seraphine.",
+      "text": "Slows and arrow set up Seraphine’s line skillshots.",
       "conditions": [
-        "Abilità disponibili",
-        "Linea libera"
+        "Abilities available",
+        "Clear line"
       ],
-      "caution": "Entrambe restano vulnerabili dopo i controlli; l’effetto preciso della E dipende dallo stato del bersaglio.",
+      "caution": "Both are vulnerable after spending crowd control. E’s exact effect depends on the target’s status.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/ashe/",
@@ -3059,12 +3059,12 @@
         "Ashe W/P",
         "Zyra E/W"
       ],
-      "text": "Rallentamenti e piante sostengono la pressione e preparano la radice.",
+      "text": "Slows and plants maintain pressure and set up the root.",
       "conditions": [
-        "Piante e mana disponibili",
-        "Spazio per colpire"
+        "Plants and mana available",
+        "Room to land hits"
       ],
-      "caution": "La pressione non risolve la scarsa mobilità della coppia.",
+      "caution": "The duo’s low mobility remains a weakness under pressure.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/ashe/",
@@ -3089,12 +3089,12 @@
         "Draven Q",
         "Tahm Kench R"
       ],
-      "text": "Devour può salvare Draven dopo uno scambio aggressivo.",
+      "text": "Devour can save Draven after an aggressive trade.",
       "conditions": [
-        "Tahm vicino dal livello 6",
-        "Asce e uscita gestite"
+        "Tahm nearby from level 6",
+        "Axes and exit accounted for"
       ],
-      "caution": "Il salvataggio interrompe gli attacchi e può far perdere la rotazione delle asce.",
+      "caution": "Devour interrupts attacks and can disrupt the axe rotation.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/draven/",
@@ -3119,12 +3119,12 @@
         "Draven Q/E",
         "Poppy E"
       ],
-      "text": "Lo stun al muro offre tempo per colpire con le asce.",
+      "text": "A wall stun gives Draven time to land axe attacks.",
       "conditions": [
-        "Bersaglio allineato al muro",
-        "Draven già in distanza"
+        "Target lined up with a wall",
+        "Draven already in range"
       ],
-      "caution": "Le due spinte vanno coordinate per non spostare il bersaglio fuori dall’angolo utile.",
+      "caution": "Coordinate both displacements to keep the target in the right angle.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/draven/",
@@ -3149,12 +3149,12 @@
         "Draven Q",
         "Leona E/Q"
       ],
-      "text": "La catena di controlli offre una finestra per più attacchi potenziati.",
+      "text": "Chained crowd control creates a window for multiple empowered attacks.",
       "conditions": [
-        "Asce pronte",
-        "Ingresso raggiungibile"
+        "Axes ready",
+        "Engage within follow-up range"
       ],
-      "caution": "Una wave grande o il poke precedente possono rendere il seguito svantaggioso.",
+      "caution": "A large enemy wave or earlier poke can make follow-up unfavorable.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/draven/",
@@ -3179,12 +3179,12 @@
         "Draven Q",
         "Pantheon W"
       ],
-      "text": "Lo stun a bersaglio prepara uno scambio breve con le asce.",
+      "text": "The targeted stun sets up a short trade with axes.",
       "conditions": [
-        "Passiva e asce pronte",
-        "Bersaglio in portata"
+        "Passive and axes ready",
+        "Target in range"
       ],
-      "caution": "Non c’è sustain alleato significativo: perdere lo scambio riduce la pressione successiva.",
+      "caution": "The duo has little allied sustain. Losing the trade reduces pressure afterward.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/draven/",
@@ -3209,12 +3209,12 @@
         "Draven Q",
         "Pyke Q/E/R"
       ],
-      "text": "Gancio e stun portano il bersaglio nel danno delle asce.",
+      "text": "Hook and stun bring the target into range of the axes.",
       "conditions": [
-        "Linea libera",
-        "Draven può colpire subito"
+        "Clear line",
+        "Draven can hit immediately"
       ],
-      "caution": "Pyke in roam lascia Draven senza protezione; il gancio non garantisce il seguito delle asce.",
+      "caution": "Pyke’s roam leaves Draven without protection. A landed hook still needs follow-up range.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/draven/",
@@ -3239,12 +3239,12 @@
         "Draven Q",
         "Renata W"
       ],
-      "text": "La W sostiene il combattimento di Draven mentre mantiene gli attacchi potenziati.",
+      "text": "W lets Draven keep fighting while he maintains empowered attacks.",
       "conditions": [
-        "Bersaglio raggiungibile",
-        "Possibilità concreta di takedown"
+        "Target reachable",
+        "A realistic takedown opportunity"
       ],
-      "caution": "Il rinvio della morte non compensa un ingresso senza danno disponibile.",
+      "caution": "Delayed death cannot make up for unavailable damage after an engage.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/draven/",
@@ -3269,12 +3269,12 @@
         "Draven Q",
         "Thresh Q/E/W"
       ],
-      "text": "Gancio e spinta preparano gli attacchi; la lanterna offre un rientro.",
+      "text": "Hook and displacement set up attacks, and lantern offers an escape.",
       "conditions": [
-        "Asce in posizione",
-        "Lanterna raggiungibile"
+        "Axes in position",
+        "Lantern within reach"
       ],
-      "caution": "Draven deve poter cliccare la lanterna; non è una fuga automatica.",
+      "caution": "Draven must be able to click the lantern to escape.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/draven/",
@@ -3299,12 +3299,12 @@
         "Draven Q",
         "Janna E/Q"
       ],
-      "text": "Lo scudo con attacco fisico accompagna lo scambio e il tornado difende il rientro.",
+      "text": "The attack damage shield supports the trade, and tornado covers the retreat.",
       "conditions": [
-        "Scudo presente durante gli attacchi",
-        "Q conservata"
+        "Shield active during attacks",
+        "Q held in reserve"
       ],
-      "caution": "Consumare tutti gli strumenti per attaccare lascia aperto il contrattacco.",
+      "caution": "Spending all tools on offense leaves the duo open to a counter-engage.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/draven/",
@@ -3329,12 +3329,12 @@
         "Jinx Q/P",
         "Tahm Kench R"
       ],
-      "text": "Il salvataggio può consentire a Jinx di riposizionarsi e riprendere il danno.",
+      "text": "Devour can let Jinx reposition and resume dealing damage.",
       "conditions": [
-        "Livello 6",
-        "Distanza utile per Devour"
+        "Level 6",
+        "Within Devour range"
       ],
-      "caution": "Durante Devour Jinx non attacca; non garantisce il primo takedown.",
+      "caution": "Jinx cannot attack while swallowed, and the first takedown still depends on follow-up.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/jinx/",
@@ -3359,12 +3359,12 @@
         "Jinx E/Q",
         "Poppy W/E"
       ],
-      "text": "Il presidio contro i dash e le trappole creano spazio per gli attacchi di Jinx.",
+      "text": "Anti-dash coverage and traps make room for Jinx to attack.",
       "conditions": [
-        "W disponibile",
-        "Trappole piazzate prima dell’arrivo"
+        "W available",
+        "Traps placed before the enemy arrives"
       ],
-      "caution": "La protezione dipende dal percorso avversario e dai tempi delle abilità.",
+      "caution": "Protection depends on the enemy path and ability timing.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/jinx/",
@@ -3389,12 +3389,12 @@
         "Jinx E",
         "Leona E/Q"
       ],
-      "text": "Un bersaglio fermato permette di preparare le trappole sotto il controllo.",
+      "text": "Crowd control can hold a target in place while the traps arm.",
       "conditions": [
-        "Trappole pronte",
-        "Tempo per attivarle"
+        "Traps ready",
+        "Time for traps to arm"
       ],
-      "caution": "Se Jinx è distante, Leona resta isolata e le trappole arrivano tardi.",
+      "caution": "If Jinx is too far back, Leona is isolated and the traps arrive late.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/jinx/",
@@ -3419,12 +3419,12 @@
         "Jinx P/Q",
         "Renata W"
       ],
-      "text": "La W sostiene il tentativo di ottenere il primo takedown, dopo il quale Jinx può accelerare.",
+      "text": "W supports the first takedown attempt, which can trigger Jinx’s speed boost.",
       "conditions": [
-        "Danno continuato possibile",
-        "W prima del danno letale"
+        "Sustained damage possible",
+        "W before lethal damage"
       ],
-      "caution": "Senza takedown non c’è salvataggio garantito.",
+      "caution": "Survival after lethal damage depends on getting a takedown.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/jinx/",
@@ -3449,12 +3449,12 @@
         "Jinx Q",
         "Lulu W/E/R"
       ],
-      "text": "Potenziamento degli attacchi e difesa aiutano Jinx a mantenere una posizione utile.",
+      "text": "Attack buffs and defensive tools help Jinx hold a useful position.",
       "conditions": [
-        "Jinx libera di attaccare",
-        "Lulu in raggio"
+        "Jinx free to attack",
+        "Lulu in range"
       ],
-      "caution": "I controlli concatenati possono impedire ogni danno anche sotto protezione.",
+      "caution": "Chained crowd control can deny damage even through protection.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/jinx/",
@@ -3479,12 +3479,12 @@
         "Jinx Q",
         "Milio W/E"
       ],
-      "text": "L’aumento di portata e lo scudo sostengono gli attacchi a distanza.",
+      "text": "Bonus range and a shield support attacks from a distance.",
       "conditions": [
         "Jinx dentro l’area W",
-        "Mana e risorse disponibili"
+        "Mana and resources available"
       ],
-      "caution": "Il potenziamento non risolve un avversario già a contatto.",
+      "caution": "An enemy already on top of the duo remains a threat through the buff.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/jinx/",
@@ -3509,12 +3509,12 @@
         "Jinx E",
         "Thresh Q/E/W"
       ],
-      "text": "I controlli preparano le trappole; la lanterna copre una posizione aggressiva.",
+      "text": "Crowd control sets up traps, while lantern covers aggressive positioning.",
       "conditions": [
-        "Trappole pronte",
-        "Lanterna in posizione"
+        "Traps ready",
+        "Lantern in position"
       ],
-      "caution": "Il salvataggio richiede reazione e un percorso utile.",
+      "caution": "The escape requires a quick reaction and a viable route.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/jinx/",
@@ -3539,12 +3539,12 @@
         "Miss Fortune R",
         "Leona R/E/Q"
       ],
-      "text": "I controlli possono trattenere bersagli nel cono della R.",
+      "text": "Crowd control can hold targets inside the cone of R.",
       "conditions": [
-        "Livello 6",
-        "Angolo sicuro di canalizzazione"
+        "Level 6",
+        "Safe channel angle"
       ],
-      "caution": "Uno stun avversario o un fianco aperto possono interrompere il canale.",
+      "caution": "An enemy stun or an open flank can interrupt the channel.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/missfortune/",
@@ -3569,12 +3569,12 @@
         "Miss Fortune R",
         "Nautilus Q/R"
       ],
-      "text": "Controlli e sollevamento preparano il cono di danno.",
+      "text": "Crowd control and knock-up set up the damage cone.",
       "conditions": [
-        "Livello 6",
-        "Miss Fortune in posizione"
+        "Level 6",
+        "Miss Fortune in position"
       ],
-      "caution": "Colpire un solo bersaglio non garantisce un’ultimate efficace sulla coppia.",
+      "caution": "Locking down one target may leave the other free to avoid the ultimate.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/missfortune/",
@@ -3599,12 +3599,12 @@
         "Miss Fortune R",
         "Rell W/R"
       ],
-      "text": "L’ingresso ad area e il raggruppamento possono preparare più bersagli nel cono.",
+      "text": "Area engage and displacement can group multiple targets inside the cone.",
       "conditions": [
-        "Rell raggiunge il gruppo",
-        "Canale protetto"
+        "Rell reaches the group",
+        "Channel protected"
       ],
-      "caution": "L’aggancio non rende i bersagli immobili per tutta la durata della R.",
+      "caution": "Enemies can move before the R channel finishes.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/missfortune/",
@@ -3629,12 +3629,12 @@
         "Miss Fortune E/R",
         "Seraphine R"
       ],
-      "text": "Rallentamento e charme possono allineare una finestra di danno ad area.",
+      "text": "Slow and charm can set up an area damage window.",
       "conditions": [
-        "Ultimate disponibili",
-        "Corretta direzione della combo"
+        "Ultimates available",
+        "Correct combo direction"
       ],
-      "caution": "Entrambe possono essere raggiunte se manca una linea frontale.",
+      "caution": "Both can be reached if there is no frontline.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/missfortune/",
@@ -3659,12 +3659,12 @@
         "Miss Fortune Q/E",
         "Pantheon W"
       ],
-      "text": "Lo stun prepara il danno breve e la zona rallentante.",
+      "text": "The stun sets up burst damage and the slowing zone.",
       "conditions": [
-        "Bersaglio in portata",
-        "Risorse per il seguito"
+        "Target in range",
+        "Resources for follow-up"
       ],
-      "caution": "La R di Pantheon è uno strumento di arrivo, non un controllo continuo per Bullet Time.",
+      "caution": "Pantheon’s R gets him into position. Bullet Time still requires separate crowd control.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/missfortune/",
@@ -3689,12 +3689,12 @@
         "Miss Fortune E",
         "Pyke Q/E"
       ],
-      "text": "La zona rallentante facilita il tentativo di gancio o stun.",
+      "text": "The slowing zone makes a hook or stun attempt easier.",
       "conditions": [
-        "E pronta",
-        "Linea del gancio libera"
+        "E ready",
+        "Clear hook line"
       ],
-      "caution": "Il consumo di mana limita la ripetizione del piano.",
+      "caution": "Mana costs limit how often the duo can repeat the plan.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/missfortune/",
@@ -3719,12 +3719,12 @@
         "Jhin W",
         "Leona E/Q"
       ],
-      "text": "Il danno e i controlli di Leona preparano la radice della W.",
+      "text": "Leona’s damage and crowd control set up Jhin’s W root.",
       "conditions": [
-        "Jhin ha linea e colpi",
-        "W disponibile"
+        "Jhin has line of sight and ammo",
+        "W available"
       ],
-      "caution": "La ricarica può togliere il seguito anche con un buon ingresso.",
+      "caution": "Reloading can deny follow-up even after a good engage.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/jhin/",
@@ -3749,12 +3749,12 @@
         "Jhin W/Q",
         "Pantheon W"
       ],
-      "text": "Lo stun con danno prepara una W di seguito a distanza.",
+      "text": "The damaging stun sets up long-range W follow-up.",
       "conditions": [
-        "Jhin non in ricarica",
-        "Linea della W libera"
+        "Jhin is not reloading",
+        "Clear W line"
       ],
-      "caution": "Il bersaglio può sopravvivere al primo scambio e punire i cooldown.",
+      "caution": "The target can survive the first trade and punish the cooldowns.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/jhin/",
@@ -3779,12 +3779,12 @@
         "Jhin W",
         "Pyke Q/E"
       ],
-      "text": "Il danno del gancio abilita la radice di Jhin per concatenare i controlli.",
+      "text": "Hook damage enables Jhin’s root to chain crowd control.",
       "conditions": [
-        "Q a segno",
-        "W pronta"
+        "Q lands",
+        "W ready"
       ],
-      "caution": "I controlli vanno concatenati e non spesi tutti nello stesso istante.",
+      "caution": "Stagger the crowd control to extend the lockdown.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/jhin/",
@@ -3809,12 +3809,12 @@
         "Jhin W",
         "Bard Q/P/R"
       ],
-      "text": "Il danno di Bard prepara la W; la stasi può creare un tempo per riposizionarsi.",
+      "text": "Bard’s damage sets up W. Stasis can buy time to reposition.",
       "conditions": [
         "Linea della W",
-        "Fine della stasi coordinata"
+        "Coordinated stasis ending"
       ],
-      "caution": "Una R fuori tempo può negare il quarto colpo o una W già lanciata.",
+      "caution": "A poorly timed R can deny the fourth shot or an already cast W.",
       "coordination": 5,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/jhin/",
@@ -3839,12 +3839,12 @@
         "Jhin P",
         "Renata E/W"
       ],
-      "text": "Scudo e W possono sostenere il quarto colpo e il rientro dopo lo scambio.",
+      "text": "Shield and W can support the fourth shot and cover the retreat.",
       "conditions": [
-        "Munizioni disponibili",
-        "Possibilità di finire il bersaglio"
+        "Ammo available",
+        "Chance to finish the target"
       ],
-      "caution": "La cadenza fissa e la ricarica di Jhin limitano l’uso di una breve finestra offensiva.",
+      "caution": "Jhin’s fixed attack cadence and reload limit what he can do in a short offensive window.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/jhin/",
@@ -3869,12 +3869,12 @@
         "Jhin W",
         "Lux E/Q"
       ],
-      "text": "Il danno a distanza prepara la W e una catena di radici.",
+      "text": "Ranged damage sets up W and a chain of roots.",
       "conditions": [
-        "Skillshot a segno",
-        "Spazio fra la coppia e l’ingaggio"
+        "Skillshot lands",
+        "Space between the duo and the enemy engage"
       ],
-      "caution": "Dopo i controlli sbagliati manca una difesa immediata affidabile.",
+      "caution": "Missing crowd control leaves the duo without reliable immediate defense.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/jhin/",
@@ -3899,12 +3899,12 @@
         "Jhin W",
         "Morgana Q"
       ],
-      "text": "La Q ferma e danneggia il bersaglio, preparando il seguito della W.",
+      "text": "Q stops and damages the target, setting up W follow-up.",
       "conditions": [
-        "Q a segno",
+        "Q lands",
         "Linea della W"
       ],
-      "caution": "Lo scudo difensivo va valutato separatamente dal tentativo di cattura.",
+      "caution": "Evaluate shield use separately from the catch attempt.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/jhin/",
@@ -3929,12 +3929,12 @@
         "Tristana E/Q",
         "Leona E/Q"
       ],
-      "text": "La catena di controllo concede una finestra per caricare la bomba con gli attacchi.",
+      "text": "Chained crowd control gives time to stack the bomb with attacks.",
       "conditions": [
-        "Bomba e Q disponibili",
-        "Salto con percorso sicuro"
+        "Bomb and Q available",
+        "Safe jump path"
       ],
-      "caution": "Saltare prima del controllo espone Tristana a interruzioni e contrattacco.",
+      "caution": "Jumping before crowd control lands exposes Tristana to interruption and retaliation.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/tristana/",
@@ -3959,12 +3959,12 @@
         "Tristana E/Q",
         "Pantheon W"
       ],
-      "text": "Lo stun prepara gli attacchi sulla bomba.",
+      "text": "The stun sets up attacks to stack the bomb.",
       "conditions": [
-        "W a portata",
-        "Tristana può seguire"
+        "Within W range",
+        "Tristana can follow up"
       ],
-      "caution": "L’ingresso resta vincolato a wave e cooldown avversari.",
+      "caution": "Engage still depends on the wave and enemy cooldowns.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/tristana/",
@@ -3989,12 +3989,12 @@
         "Tristana E",
         "Nautilus Q/P"
       ],
-      "text": "Gancio e radice danno tempo di continuare ad attaccare la bomba.",
+      "text": "Hook and root buy time to stack the bomb with attacks.",
       "conditions": [
-        "Tristana in distanza",
-        "Bomba pronta"
+        "Tristana in range",
+        "Bomb ready"
       ],
-      "caution": "Il gancio può portare Nautilus troppo avanti rispetto al carry.",
+      "caution": "The hook can take Nautilus too far ahead of the carry.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/tristana/",
@@ -4019,12 +4019,12 @@
         "Tristana E/Q",
         "Rell W/Q"
       ],
-      "text": "Il sollevamento e lo stun aprono il seguito della bomba.",
+      "text": "Knock-up and stun create a window to follow up with the bomb.",
       "conditions": [
-        "Rell in posizione",
-        "Risorse per l’all-in"
+        "Rell in position",
+        "Resources for the all-in"
       ],
-      "caution": "Dopo due ingressi simultanei la coppia può restare senza uscita.",
+      "caution": "Engaging simultaneously can leave the duo without an exit.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/tristana/",
@@ -4049,12 +4049,12 @@
         "Tristana E",
         "Renata W"
       ],
-      "text": "La W sostiene il tentativo di completare il bersaglio dopo il salto.",
+      "text": "W supports the attempt to finish a target after the jump.",
       "conditions": [
-        "Bomba e attacchi disponibili",
-        "Takedown plausibile"
+        "Bomb and attacks available",
+        "Takedown plausible"
       ],
-      "caution": "Non è un’autorizzazione a saltare contro controlli ancora pronti.",
+      "caution": "Jumping into available crowd control remains risky.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/tristana/",
@@ -4079,12 +4079,12 @@
         "Ziggs Q/R",
         "Leona E/Q"
       ],
-      "text": "Il controllo aiuta a colpire le bombe a impatto ritardato.",
+      "text": "Crowd control helps land delayed-impact bombs.",
       "conditions": [
         "Linea e distanza per Q",
-        "Leona non isolata"
+        "Leona can avoid isolation"
       ],
-      "caution": "La spinta della W di Ziggs può far uscire il bersaglio dal controllo utile.",
+      "caution": "Ziggs’s W can knock the target out of a useful crowd-control zone.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/ziggs/",
@@ -4109,12 +4109,12 @@
         "Ziggs Q/E",
         "Poppy E"
       ],
-      "text": "Uno stun al muro prepara bombe e zona di mine.",
+      "text": "A wall stun sets up bombs and the minefield.",
       "conditions": [
-        "Angolo al muro",
-        "Ziggs vicino abbastanza"
+        "Wall angle",
+        "Ziggs close enough"
       ],
-      "caution": "Le spinte vanno coordinate; una R caricata può allontanare il bersaglio dal danno.",
+      "caution": "Coordinate displacements. A charged R can send the target away from the damage.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/ziggs/",
@@ -4139,12 +4139,12 @@
         "Ziggs Q/W",
         "Bard W/E"
       ],
-      "text": "Il farm a distanza e i santuari possono creare alcune finestre di roam.",
+      "text": "Ranged farming and shrines can create opportunities to roam.",
       "conditions": [
-        "Wave gestibile senza Bard",
-        "W difensiva disponibile"
+        "Manageable wave without Bard",
+        "Defensive W available"
       ],
-      "caution": "Ziggs non è automaticamente al sicuro contro un dive; la stasi può negare le bombe.",
+      "caution": "Ziggs is still vulnerable to dives, and stasis can negate bomb damage.",
       "coordination": 5,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/ziggs/",
@@ -4169,12 +4169,12 @@
         "Ziggs Q/R",
         "Lux Q/E"
       ],
-      "text": "La radice e il rallentamento aiutano a far atterrare le bombe.",
+      "text": "Root and slow help land bombs.",
       "conditions": [
-        "Mana disponibile",
-        "Linea di tiro"
+        "Mana available",
+        "Clear shot"
       ],
-      "caution": "La pressione ad area può spingere la wave e aumentare l’esposizione ai gank.",
+      "caution": "Area pressure can push the wave and increase exposure to ganks.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/ziggs/",
@@ -4199,12 +4199,12 @@
         "Caitlyn W",
         "Lux Q"
       ],
-      "text": "La radice prepara il posizionamento di una trappola.",
+      "text": "The root sets up trap placement.",
       "conditions": [
-        "Q a segno",
-        "Trappola pronta e tempo di attivazione"
+        "Q lands",
+        "Trap ready with time to arm"
       ],
-      "caution": "Il colpo iniziale può essere evitato o bloccato; la combo non è automatica.",
+      "caution": "The opening can be dodged or blocked, preventing the combo.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/caitlyn/",
@@ -4229,12 +4229,12 @@
         "Caitlyn W",
         "Morgana Q"
       ],
-      "text": "La Q concede una finestra per attivare la trappola sotto il bersaglio.",
+      "text": "Q opens a window to arm a trap under the target.",
       "conditions": [
-        "Radice a segno",
-        "Caitlyn in portata"
+        "Root lands",
+        "Caitlyn in range"
       ],
-      "caution": "Una trappola tardiva o fuori posizione spreca il seguito.",
+      "caution": "A late or misplaced trap misses the follow-up.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/caitlyn/",
@@ -4259,12 +4259,12 @@
         "Caitlyn W",
         "Bard Q/R"
       ],
-      "text": "Stun e stasi possono preparare trappole con un tempo prevedibile.",
+      "text": "Stun and stasis can set up traps with predictable timing.",
       "conditions": [
-        "Fine della stasi coordinata",
-        "Trappole disponibili"
+        "Coordinated stasis ending",
+        "Traps available"
       ],
-      "caution": "La stasi rende temporaneamente impossibile infliggere danno anche agli alleati.",
+      "caution": "Stasis temporarily prevents even allies from dealing damage to the target.",
       "coordination": 5,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/caitlyn/",
@@ -4289,12 +4289,12 @@
         "Caitlyn W",
         "Thresh Q/E"
       ],
-      "text": "Gancio e spostamento possono portare il bersaglio nella trappola preparata.",
+      "text": "Hook and displacement can move the target into an armed trap.",
       "conditions": [
-        "Direzione della E concordata",
-        "Trappola attiva"
+        "E direction coordinated",
+        "Trap armed"
       ],
-      "caution": "Una spinta dalla parte sbagliata annulla il seguito.",
+      "caution": "A displacement in the wrong direction loses the follow-up.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/caitlyn/",
@@ -4319,12 +4319,12 @@
         "Caitlyn P",
         "Milio W/E"
       ],
-      "text": "La portata aggiuntiva e lo scudo sostengono la pressione con gli attacchi.",
+      "text": "Bonus range and a shield help maintain attack pressure.",
       "conditions": [
         "Caitlyn nella W",
-        "Spazio davanti alla coppia"
+        "Space in front of the duo"
       ],
-      "caution": "Non sostituisce un controllo affidabile quando il nemico entra a contatto.",
+      "caution": "A reliable disable is still needed when the enemy gets into close range.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/caitlyn/",
@@ -4349,12 +4349,12 @@
         "Twitch Q/R",
         "Lulu W/E"
       ],
-      "text": "Gli attacchi potenziati accompagnano l’uscita dal camuffamento.",
+      "text": "Empowered attacks pair with the moment Twitch breaks camouflage.",
       "conditions": [
-        "Finestra offensiva concordata",
-        "Lulu in raggio"
+        "Coordinated offensive window",
+        "Lulu in range"
       ],
-      "caution": "Attivare i potenziamenti troppo presto ne spreca la durata.",
+      "caution": "Buffing too early wastes part of the duration.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/twitch/",
@@ -4379,12 +4379,12 @@
         "Twitch R",
         "Renata W"
       ],
-      "text": "La W sostiene il tentativo di completare un bersaglio durante la R.",
+      "text": "W supports an attempt to finish a target during R.",
       "conditions": [
-        "Twitch può attaccare",
-        "W nel momento decisivo"
+        "Twitch can attack",
+        "W timed for the decisive moment"
       ],
-      "caution": "Un controllo immediato può impedire il takedown necessario al salvataggio.",
+      "caution": "Immediate crowd control can prevent the takedown needed to survive.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/twitch/",
@@ -4409,12 +4409,12 @@
         "Twitch Q/R",
         "Yuumi E/R"
       ],
-      "text": "Scudo e potenziamento possono accompagnare il riposizionamento e la finestra di attacchi.",
+      "text": "Shield and buff can support repositioning and an attack window.",
       "conditions": [
-        "Risorse di Yuumi",
-        "Angolo d’uscita sicuro"
+        "Yuumi’s resources available",
+        "Safe angle to break camouflage"
       ],
-      "caution": "La coppia non dispone per questo di una linea frontale; il farm iniziale resta contestabile.",
+      "caution": "The duo still lacks a frontline. Enemies can contest early farm.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/twitch/",
@@ -4439,12 +4439,12 @@
         "Vayne W/Q",
         "Lulu W/E"
       ],
-      "text": "Il potenziamento facilita gli attacchi ripetuti sullo stesso bersaglio.",
+      "text": "The buff helps Vayne repeatedly attack the same target.",
       "conditions": [
-        "Bersaglio raggiungibile",
-        "W difensiva valutata"
+        "Target reachable",
+        "Defensive W option considered"
       ],
-      "caution": "La portata ridotta di Vayne rimane un limite contro poke e wave clear.",
+      "caution": "Vayne’s short range remains a disadvantage into poke and wave clear.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/vayne/",
@@ -4469,12 +4469,12 @@
         "Vayne E",
         "Poppy E/W"
       ],
-      "text": "I due campioni possono presidiare gli angoli al muro e difendere l’area dagli ingressi.",
+      "text": "Both champions can threaten wall angles and defend the area against engages.",
       "conditions": [
-        "Posizione del muro",
-        "Controlli coordinati"
+        "Wall positioning",
+        "Coordinated crowd control"
       ],
-      "caution": "Le spinte possono ostacolarsi; non sommare automaticamente due stun.",
+      "caution": "Displacements can get in each other’s way and may prevent the second stun.",
       "coordination": 5,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/vayne/",
@@ -4499,12 +4499,12 @@
         "Vayne Q/W",
         "Braum P"
       ],
-      "text": "Il piano di attacchi sullo stesso bersaglio aiuta a completare la passiva già applicata da Braum.",
+      "text": "Focusing attacks on the same target helps stack Braum’s previously applied passive.",
       "conditions": [
-        "Prima carica di Braum",
-        "Bersaglio attaccabile"
+        "Braum’s first stack applied",
+        "Target can be attacked"
       ],
-      "caution": "Inseguire le cariche fuori posizione può esporre entrambi.",
+      "caution": "Chasing stacks out of position can expose both champions.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/vayne/",
@@ -4526,15 +4526,15 @@
       "family": "protect",
       "phase": "lane_and_fights",
       "abilities": [
-        "Aphelios armi",
+        "Aphelios weapons",
         "Thresh W/E"
       ],
-      "text": "Lanterna e spinta possono dare spazio a un carry senza dash.",
+      "text": "Lantern and displacement can give a carry without a dash room to move.",
       "conditions": [
-        "Lanterna raggiungibile",
-        "Armi adatte allo scontro"
+        "Lantern within reach",
+        "Weapons suited to the fight"
       ],
-      "caution": "La disponibilità delle armi modifica molto il seguito possibile.",
+      "caution": "Available weapons greatly influence which follow-up is possible.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/aphelios/",
@@ -4556,15 +4556,15 @@
       "family": "protect",
       "phase": "post6",
       "abilities": [
-        "Aphelios armi",
+        "Aphelios weapons",
         "Tahm Kench R"
       ],
-      "text": "Devour offre un salvataggio mentre Aphelios prepara una nuova posizione.",
+      "text": "Devour can save Aphelios and give him time to reposition.",
       "conditions": [
-        "Livello 6",
-        "Tahm in raggio"
+        "Level 6",
+        "Tahm in range"
       ],
-      "caution": "Il salvataggio sospende il danno; non elimina la gestione di armi e munizioni.",
+      "caution": "Devour pauses damage. Weapon and ammo management still matter.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/aphelios/",
@@ -4586,15 +4586,15 @@
       "family": "protect",
       "phase": "lane_and_fights",
       "abilities": [
-        "Aphelios attacchi",
+        "Aphelios attacks",
         "Lulu W/E/R"
       ],
-      "text": "Potenziamenti e difese sostengono le finestre di attacchi di Aphelios.",
+      "text": "Buffs and defensive tools support Aphelios’s attack windows.",
       "conditions": [
-        "Armi appropriate",
-        "Lulu vicino"
+        "Suitable weapons",
+        "Lulu nearby"
       ],
-      "caution": "Le combinazioni d’armi possono richiedere tempi diversi da un semplice all-in.",
+      "caution": "Weapon combinations can require different timings from a simple all-in.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/aphelios/",
@@ -4619,12 +4619,12 @@
         "Ezreal Q",
         "Karma Q/E"
       ],
-      "text": "Il danno a distanza e lo scudo con velocità accompagnano scambi brevi.",
+      "text": "Ranged damage and a shield with movement speed support short trades.",
       "conditions": [
-        "Linea delle Q libera",
-        "Mana disponibile"
+        "Clear Q lines",
+        "Mana available"
       ],
-      "caution": "I minion possono assorbire le Q; la pressione non è garantita dalla portata.",
+      "caution": "Minions can absorb the Qs even when the enemy is in range.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/ezreal/",
@@ -4649,12 +4649,12 @@
         "Ezreal Q/E",
         "Bard W/E"
       ],
-      "text": "Farm a distanza e teletrasporto possono rendere praticabili alcune uscite di Bard.",
+      "text": "Ranged farming and a blink can make some Bard roams practical.",
       "conditions": [
-        "Wave sicura",
+        "Safe wave",
         "Ezreal conserva E"
       ],
-      "caution": "Il roam rimane una scelta di wave e visione; Ezreal non è immune ai dive.",
+      "caution": "A roam still depends on wave and vision. Ezreal remains vulnerable to dives.",
       "coordination": 5,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/ezreal/",
@@ -4679,12 +4679,12 @@
         "Ezreal Q/W",
         "Nami E/W"
       ],
-      "text": "Il potenziamento alleato accompagna uno scambio di abilità e il rientro.",
+      "text": "The allied buff supports a spell trade and retreat.",
       "conditions": [
-        "Abilità a segno",
-        "Buff al momento dello scambio"
+        "Abilities land",
+        "Buff timed with the trade"
       ],
-      "caution": "Sbagliare i colpi consuma il piano senza ottenere pressione.",
+      "caution": "Missing skillshots spends resources without creating pressure.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/ezreal/",
@@ -4709,12 +4709,12 @@
         "Kog’Maw W",
         "Lulu W/E/R"
       ],
-      "text": "Potenziamento degli attacchi e difesa sostengono la finestra di W.",
+      "text": "Attack buffs and protection support the W window.",
       "conditions": [
-        "W attiva",
-        "Spazio per attaccare"
+        "W active",
+        "Room to attack"
       ],
-      "caution": "Prima di poter attaccare liberamente la coppia resta punibile.",
+      "caution": "The duo is still vulnerable before it can attack freely.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/kogmaw/",
@@ -4739,12 +4739,12 @@
         "Kog’Maw W",
         "Milio W/E"
       ],
-      "text": "Portata, scudo e cure aiutano a sfruttare la finestra di attacchi potenziati.",
+      "text": "Range, shields and healing help make use of the empowered attack window.",
       "conditions": [
-        "Finestre W coordinate",
-        "Posizione nell’area"
+        "Coordinated W windows",
+        "Position within the zone"
       ],
-      "caution": "Il nemico può aspettare la fine dei potenziamenti o aggirare il fronte.",
+      "caution": "The enemy can wait out the buffs or get around the frontline.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/kogmaw/",
@@ -4769,12 +4769,12 @@
         "Sivir Q/W",
         "Karma Q/E"
       ],
-      "text": "Pressione sulla wave e scudo con velocità aiutano a gestire scambi e riposizionamento.",
+      "text": "Wave pressure and a shield with movement speed help with trades and repositioning.",
       "conditions": [
-        "Mana sufficiente",
-        "Wave che si vuole spingere"
+        "Enough mana",
+        "Wave you intend to push"
       ],
-      "caution": "Spingere senza visione può offrire un bersaglio facile ai gank.",
+      "caution": "Pushing without vision can invite a gank.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/sivir/",
@@ -4799,12 +4799,12 @@
         "Sivir R",
         "Rell W/E"
       ],
-      "text": "La velocità della R aiuta Rell a trovare una distanza d’ingresso utile.",
+      "text": "R’s speed boost helps Rell get into engage range.",
       "conditions": [
-        "Livello 6",
-        "Squadra pronta al seguito"
+        "Level 6",
+        "Team ready to follow up"
       ],
-      "caution": "Velocità non significa immunità ai controlli e non garantisce l’aggancio.",
+      "caution": "Crowd control can still stop the engage, even with the speed boost.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/sivir/",
@@ -4829,12 +4829,12 @@
         "Veigar W/E",
         "Leona E/Q"
       ],
-      "text": "I controlli di Leona preparano l’impatto ritardato della W.",
+      "text": "Leona’s crowd control sets up W’s delayed impact.",
       "conditions": [
-        "Veigar in distanza",
-        "W pronta"
+        "Veigar in range",
+        "W ready"
       ],
-      "caution": "La gabbia e lo stun vanno disposti senza sovrapporre tutta la durata.",
+      "caution": "Stagger the cage and the stun to extend the lockdown.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/veigar/",
@@ -4859,12 +4859,12 @@
         "Veigar E/W",
         "Poppy E"
       ],
-      "text": "Poppy può sfruttare un bersaglio già fermato per preparare il danno ritardato.",
+      "text": "Poppy can use an already immobilized target to set up delayed damage.",
       "conditions": [
-        "Controllo a segno",
+        "Crowd control lands",
         "Muro reale per E"
       ],
-      "caution": "La gabbia di Veigar non va trattata come terreno per garantire lo stun di Poppy.",
+      "caution": "Veigar’s cage should not be treated as terrain for Poppy’s wall stun.",
       "coordination": 5,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/veigar/",
@@ -4889,12 +4889,12 @@
         "Veigar W/E",
         "Nautilus Q/P"
       ],
-      "text": "Gancio e radice aiutano a far atterrare W e delimitare l’uscita con la gabbia.",
+      "text": "Hook and root help land W and block the exit with the cage.",
       "conditions": [
-        "Abilità disponibili",
-        "Distanza per il seguito"
+        "Abilities available",
+        "Within follow-up range"
       ],
-      "caution": "Dopo i cooldown Veigar resta vulnerabile senza mobilità.",
+      "caution": "Veigar is vulnerable without mobility once his abilities are on cooldown.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/veigar/",
@@ -4919,12 +4919,12 @@
         "Samira P/E",
         "Nautilus P/Q/R"
       ],
-      "text": "I controlli facilitano il seguito; il sollevamento può essere prolungato dalla passiva di Samira.",
+      "text": "Crowd control helps follow-up. Samira’s passive can extend a knock-up.",
       "conditions": [
-        "Samira in distanza",
-        "Controlli nemici decisivi valutati"
+        "Samira in range",
+        "Key enemy crowd control accounted for"
       ],
-      "caution": "Una radice non diventa automaticamente un sollevamento.",
+      "caution": "A root alone does not trigger a knock-up.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/samira/",
@@ -4949,12 +4949,12 @@
         "Samira P/E",
         "Rell W/Q"
       ],
-      "text": "Il sollevamento e lo stun aprono una finestra di seguito ravvicinato.",
+      "text": "Knock-up and stun open a close-range follow-up window.",
       "conditions": [
-        "Ingresso raggiungibile",
-        "Risorse di Samira"
+        "Engage within follow-up range",
+        "Samira has resources available"
       ],
-      "caution": "Entrare su una wave sfavorevole può annullare la combo teorica.",
+      "caution": "Engaging into an unfavorable wave can undo the combo’s advantage.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/samira/",
@@ -4979,12 +4979,12 @@
         "Samira P",
         "Alistar Q/W"
       ],
-      "text": "Il sollevamento prepara il seguito della passiva.",
+      "text": "The knock-up sets up passive follow-up.",
       "conditions": [
-        "Combo di Alistar completata",
-        "Samira in distanza"
+        "Alistar completes the combo",
+        "Samira in range"
       ],
-      "caution": "Una spinta non concatenata può allontanare il bersaglio.",
+      "caution": "An unchained knockback can push the target out of reach.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/samira/",
@@ -5009,12 +5009,12 @@
         "Lucian P",
         "Nami W/E"
       ],
-      "text": "Cura e potenziamento accompagnano lo scambio di abilità e attacchi di Lucian.",
+      "text": "Healing and buffs support Lucian’s spell and attack trade.",
       "conditions": [
-        "Buff nel tempo dello scambio",
-        "Distanza utile"
+        "Buff timed with the trade",
+        "In effective range"
       ],
-      "caution": "La sinergia richiede risorse e coordinazione; non garantisce di vincere la corsia.",
+      "caution": "The lane advantage depends on resources and coordination.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/lucian/",
@@ -5039,12 +5039,12 @@
         "Lucian P",
         "Braum P"
       ],
-      "text": "Il doppio colpo può accelerare le cariche dopo la prima applicazione di Braum.",
+      "text": "The double shot can accelerate stacking after Braum applies the first stack.",
       "conditions": [
-        "Prima carica presente",
-        "Bersaglio attaccabile"
+        "First stack applied",
+        "Target can be attacked"
       ],
-      "caution": "Senza accesso agli attacchi la passiva rimane incompleta.",
+      "caution": "The passive needs follow-up attacks to finish stacking.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/lucian/",
@@ -5069,12 +5069,12 @@
         "Lucian P",
         "Milio E/W"
       ],
-      "text": "Scudi e cure attivano il contesto della passiva mentre la portata aiuta lo scambio.",
+      "text": "Shields and healing set up Lucian’s passive, and bonus range helps him trade.",
       "conditions": [
-        "Buff in tempo",
-        "Lucian dentro l’area"
+        "Buff applied in time",
+        "Lucian inside the zone"
       ],
-      "caution": "Il dash offensivo può lasciare Lucian senza uscita dopo i potenziamenti.",
+      "caution": "An offensive dash can leave Lucian with no exit once the buffs end.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/lucian/",
@@ -5099,12 +5099,12 @@
         "Kai’Sa P/R",
         "Nautilus P/Q"
       ],
-      "text": "Le immobilizzazioni alleate contribuiscono al Plasma e preparano il seguito.",
+      "text": "Allied immobilizing effects apply Plasma and set up follow-up.",
       "conditions": [
-        "Kai’Sa può colpire",
-        "Arrivo della R sicuro"
+        "Kai’Sa can land hits",
+        "Safe R landing"
       ],
-      "caution": "La R non obbliga a entrare dentro tutta la squadra avversaria.",
+      "caution": "Choose an R landing position that avoids committing into the entire enemy team.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/kaisa/",
@@ -5129,12 +5129,12 @@
         "Kai’Sa P",
         "Leona E/Q"
       ],
-      "text": "I controlli preparano Plasma e attacchi ravvicinati.",
+      "text": "Crowd control sets up Plasma and close-range attacks.",
       "conditions": [
-        "Distanza per il seguito",
-        "Q non dispersa senza motivo"
+        "Within follow-up range",
+        "Q damage is concentrated when useful"
       ],
-      "caution": "Una wave densa può ridurre il danno concentrato della Q.",
+      "caution": "A crowded wave can dilute Q damage.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/kaisa/",
@@ -5159,12 +5159,12 @@
         "Kai’Sa P/R",
         "Rell W/Q"
       ],
-      "text": "L’immobilizzazione ad area apre bersagli per il seguito di Kai’Sa.",
+      "text": "Area immobilization opens targets for Kai’Sa to follow up on.",
       "conditions": [
-        "Ingresso di Rell raggiungibile",
-        "Abilità disponibili"
+        "Rell’s engage within follow-up range",
+        "Abilities available"
       ],
-      "caution": "Separarsi dal resto della squadra può lasciare Kai’Sa isolata.",
+      "caution": "Moving away from the rest of the team can leave Kai’Sa isolated.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/kaisa/",
@@ -5189,12 +5189,12 @@
         "Kalista R",
         "Renata W"
       ],
-      "text": "Il richiamo del compagno e la W offrono scelte coordinate fra ingresso e salvataggio.",
+      "text": "Pulling the bound ally back and using W offer coordinated options to engage or save them.",
       "conditions": [
-        "Compagno legato corretto",
-        "Risorse concordate"
+        "Correct bound ally",
+        "Coordinated cooldown use"
       ],
-      "caution": "Richiamare Renata cambia la sua posizione e può interrompere un piano difensivo.",
+      "caution": "Pulling Renata back changes her position and can interrupt a defensive plan.",
       "coordination": 5,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/kalista/",
@@ -5219,12 +5219,12 @@
         "Kalista W/R",
         "Thresh Q/E"
       ],
-      "text": "Il compagno legato può iniziare o essere richiamato mentre la coppia concentra gli attacchi.",
+      "text": "The bound ally can start the fight or be pulled back while the duo focuses its attacks.",
       "conditions": [
-        "Legame con Thresh",
-        "Bersaglio comune"
+        "Bound to Thresh",
+        "Shared target"
       ],
-      "caution": "Lancio e gancio devono essere coordinati; non sono due ingressi indipendenti gratuiti.",
+      "caution": "Coordinate the throw and hook to avoid wasting either engage.",
       "coordination": 5,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/kalista/",
@@ -5249,12 +5249,12 @@
         "Kalista R",
         "Taric W/E/R"
       ],
-      "text": "Il legame e il riposizionamento possono aiutare Taric ad accompagnare gli scambi ravvicinati.",
+      "text": "The bond and repositioning can help Taric support close-range trades.",
       "conditions": [
-        "Distanza del Bastione",
-        "Tempi di R ed E coordinati"
+        "Within Bastion range",
+        "Coordinated R and E timing"
       ],
-      "caution": "Il ritardo dell’invulnerabilità lascia una finestra di vulnerabilità reale.",
+      "caution": "The delay before invulnerability leaves a real window for enemies to deal damage.",
       "coordination": 5,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/kalista/",
@@ -5279,12 +5279,12 @@
         "Nilah P/E",
         "Taric Q/W/E"
       ],
-      "text": "La passiva di Nilah interagisce con cure e scudi; il combattimento ravvicinato permette il seguito dello stun.",
+      "text": "Nilah’s passive interacts with healing and shields, and a close-range fight makes stun follow-up possible.",
       "conditions": [
-        "Cure e scudi disponibili",
-        "Distanza del Bastione"
+        "Healing and shields available",
+        "Within Bastion range"
       ],
-      "caution": "La coppia può perdere risorse prima di raggiungere il bersaglio.",
+      "caution": "The duo can lose resources before reaching the target.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/nilah/",
@@ -5309,12 +5309,12 @@
         "Nilah P",
         "Sona W"
       ],
-      "text": "Cure e scudi possono sfruttare la condivisione prevista dalla passiva di Nilah.",
+      "text": "Healing and shielding can benefit from Nilah’s passive sharing.",
       "conditions": [
-        "Alleate vicine",
-        "Mana e salute sufficienti"
+        "Allies nearby",
+        "Enough mana and health"
       ],
-      "caution": "La portata iniziale e la fragilità di Sona rendono costoso un ingresso sbagliato.",
+      "caution": "Short early range and Sona’s fragility make a bad engage costly.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/nilah/",
@@ -5339,12 +5339,12 @@
         "Smolder Q",
         "Soraka W/E"
       ],
-      "text": "Cure e zona di silenzio aiutano a cercare farm e accumuli sotto pressione.",
+      "text": "Healing and the silence zone help secure farm and stacks under pressure.",
       "conditions": [
-        "Soraka non esposta",
-        "Risorse per curare"
+        "Soraka safely positioned",
+        "Resources to heal"
       ],
-      "caution": "Curare richiede salute: subire poke senza risposta non è sostenibile all’infinito.",
+      "caution": "Healing costs health. The duo cannot absorb unanswered poke indefinitely.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/smolder/",
@@ -5369,12 +5369,12 @@
         "Smolder Q/E",
         "Tahm Kench R"
       ],
-      "text": "Il salvataggio può difendere un carry che cerca tempo per crescere.",
+      "text": "Devour can protect a carry who needs time to scale.",
       "conditions": [
-        "Livello 6",
-        "Tahm in raggio"
+        "Level 6",
+        "Tahm in range"
       ],
-      "caution": "Prima del livello 6 il piano richiede comunque gestione della wave e degli scambi.",
+      "caution": "Before level 6, the plan still depends on wave control and trading.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/smolder/",
@@ -5399,12 +5399,12 @@
         "Varus Q/E",
         "Karma Q/E"
       ],
-      "text": "Rallentamento e pressione a distanza aiutano a preparare i colpi caricati.",
+      "text": "Slows and ranged pressure help set up charged shots.",
       "conditions": [
-        "Mana e linea disponibili",
-        "Build coerente con il piano"
+        "Mana and a clear line available",
+        "Build supports the plan"
       ],
-      "caution": "Il punteggio non assume una build specifica e non misura la forza della patch.",
+      "caution": "The score is independent of a particular build and does not measure patch strength.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/varus/",
@@ -5429,12 +5429,12 @@
         "Varus R/W",
         "Nautilus Q/P"
       ],
-      "text": "I controlli preparano gli attacchi e le abilità sullo stesso bersaglio.",
+      "text": "Crowd control sets up attacks and abilities on the same target.",
       "conditions": [
-        "Varus in distanza",
-        "Cooldown pronti"
+        "Varus in range",
+        "Cooldowns available"
       ],
-      "caution": "Varus rimane senza dash se il contrattacco supera Nautilus.",
+      "caution": "Varus has no dash if the counter-engage gets past Nautilus.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/varus/",
@@ -5459,12 +5459,12 @@
         "Xayah E",
         "Rakan W/R"
       ],
-      "text": "Il controllo di Rakan offre tempo per disporre e richiamare le piume.",
+      "text": "Rakan’s crowd control gives time to place and recall feathers.",
       "conditions": [
-        "Geometria delle piume",
-        "Percorso di rientro di Rakan"
+        "Feather alignment",
+        "Rakan has a return path"
       ],
-      "caution": "La coppia richiede sincronizzazione; non si assume che ogni ingresso produca una radice.",
+      "caution": "Root follow-up depends on the duo coordinating their timing.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/xayah/",
@@ -5489,12 +5489,12 @@
         "Zeri Q/R",
         "Lulu W/E"
       ],
-      "text": "Scudo e velocità aiutano Zeri a mantenere una finestra di danno mentre si muove.",
+      "text": "Shield and speed help Zeri keep dealing damage on the move.",
       "conditions": [
-        "Zeri raggiungibile da Lulu",
-        "Q a segno"
+        "Zeri within Lulu’s range",
+        "Q lands"
       ],
-      "caution": "Allontanarsi oltre il raggio di protezione annulla il piano.",
+      "caution": "Moving beyond protection range breaks the plan.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/zeri/",
@@ -5519,12 +5519,12 @@
         "Zeri E/R",
         "Yuumi E/R"
       ],
-      "text": "La protezione può seguire il movimento di Zeri durante un combattimento prolungato.",
+      "text": "Protection can follow Zeri as she moves during an extended fight.",
       "conditions": [
-        "Risorse disponibili",
-        "Percorso non isolato"
+        "Resources available",
+        "Route keeps Zeri near allies"
       ],
-      "caution": "Seguire la mobilità non crea una linea frontale e non risolve una corsia sfavorevole.",
+      "caution": "Keeping up with Zeri still leaves the duo without a frontline and cannot fix a bad lane.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/zeri/",
@@ -5549,12 +5549,12 @@
         "Yunara Q/R",
         "Lulu W/E"
       ],
-      "text": "Potenziamenti e protezione accompagnano la finestra di attacchi di Yunara.",
+      "text": "Buffs and protection support Yunara’s attack window.",
       "conditions": [
-        "Q o R pronte",
-        "Yunara in distanza"
+        "Q or R ready",
+        "Yunara in range"
       ],
-      "caution": "Il vantaggio dipende dalla possibilità concreta di attaccare.",
+      "caution": "The advantage depends on whether Yunara can keep attacking.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/yunara/",
@@ -5579,12 +5579,12 @@
         "Corki Q/R",
         "Nami E/W"
       ],
-      "text": "Il potenziamento può accompagnare gli scambi di abilità e attacchi.",
+      "text": "The buff supports trades that mix abilities and attacks.",
       "conditions": [
-        "Mana e abilità disponibili",
-        "Buff coordinato"
+        "Mana and abilities available",
+        "Coordinated buff"
       ],
-      "caution": "Colpi sbagliati o un uso anticipato della fuga riducono la pressione.",
+      "caution": "Missed skillshots or spending an escape too early reduces pressure.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/corki/",
@@ -5609,12 +5609,12 @@
         "Karthus Q",
         "Nautilus Q/P"
       ],
-      "text": "Il controllo aiuta a far atterrare la Q ritardata.",
+      "text": "Crowd control helps land the delayed Q.",
       "conditions": [
-        "Karthus in distanza",
-        "Bersaglio possibilmente isolato"
+        "Karthus in range",
+        "Target potentially isolated"
       ],
-      "caution": "I minion vicini possono cambiare il valore della Q; il gancio non garantisce isolamento.",
+      "caution": "Nearby minions can change Q damage. A hook alone may leave the target beside other units.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/karthus/",
@@ -5639,12 +5639,12 @@
         "Seraphine W",
         "Sona W"
       ],
-      "text": "Uno scudo alleato può preparare il requisito della cura della W di Seraphine.",
+      "text": "An allied shield can fulfill the condition for Seraphine’s W heal.",
       "conditions": [
-        "Scudo ancora presente",
-        "Risorse di entrambe"
+        "Shield still active",
+        "Both allies have resources available"
       ],
-      "caution": "La coppia può cedere priorità o subire ingaggi prima di sfruttare cure ripetute.",
+      "caution": "The duo can lose priority or be engaged on before repeated healing pays off.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/seraphine/",
@@ -5669,12 +5669,12 @@
         "Seraphine E/R",
         "Senna W/Q"
       ],
-      "text": "Danno a distanza e controllo ritardato possono preparare una sequenza di abilità in linea.",
+      "text": "Ranged damage and delayed crowd control can set up a chain of line skillshots.",
       "conditions": [
-        "Skillshot a segno",
-        "Corretti tempi della radice"
+        "Skillshot lands",
+        "Root timed correctly"
       ],
-      "caution": "La distribuzione del farm va concordata; il motore non assume una strategia fasting.",
+      "caution": "Agree on farm allocation. The engine does not assume a fasting strategy.",
       "coordination": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/seraphine/",
@@ -5699,12 +5699,12 @@
         "Seraphine E/W",
         "Lux Q/W"
       ],
-      "text": "Radice e scudo offrono preparazione per le abilità di Seraphine.",
+      "text": "Root and shield help set up Seraphine’s abilities.",
       "conditions": [
-        "Q a segno o scudo presente",
-        "Mana disponibile"
+        "Q lands or a shield is active",
+        "Mana available"
       ],
-      "caution": "La doppia pressione non elimina la vulnerabilità agli ingressi.",
+      "caution": "Double ranged pressure still leaves the duo vulnerable to engages.",
       "coordination": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/seraphine/",
@@ -5731,12 +5731,12 @@
         "Poppy W",
         "Kalista P"
       ],
-      "text": "La zona della W può interrompere il dash che la attraversa.",
+      "text": "The W zone can interrupt a dash crossing it.",
       "conditions": [
-        "W pronta",
-        "Percorso del dash nell’area"
+        "W ready",
+        "Dash path crosses the zone"
       ],
-      "caution": "Non copre ogni direzione e non ferma i teletrasporti istantanei; il resto del kit rimane attivo.",
+      "caution": "Some routes are outside the zone, blinks bypass it, and the enemy’s other abilities remain available.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/poppy/",
@@ -5761,12 +5761,12 @@
         "Poppy W",
         "Rakan W/E"
       ],
-      "text": "La zona della W può interrompere il dash che la attraversa.",
+      "text": "The W zone can interrupt a dash crossing it.",
       "conditions": [
-        "W pronta",
-        "Percorso del dash nell’area"
+        "W ready",
+        "Dash path crosses the zone"
       ],
-      "caution": "Non copre ogni direzione e non ferma i teletrasporti istantanei; il resto del kit rimane attivo.",
+      "caution": "Some routes are outside the zone, blinks bypass it, and the enemy’s other abilities remain available.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/poppy/",
@@ -5791,12 +5791,12 @@
         "Poppy W",
         "Samira E"
       ],
-      "text": "La zona della W può interrompere il dash che la attraversa.",
+      "text": "The W zone can interrupt a dash crossing it.",
       "conditions": [
-        "W pronta",
-        "Percorso del dash nell’area"
+        "W ready",
+        "Dash path crosses the zone"
       ],
-      "caution": "Non copre ogni direzione e non ferma i teletrasporti istantanei; il resto del kit rimane attivo.",
+      "caution": "Some routes are outside the zone, blinks bypass it, and the enemy’s other abilities remain available.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/poppy/",
@@ -5821,12 +5821,12 @@
         "Poppy W",
         "Tristana W"
       ],
-      "text": "La zona della W può interrompere il dash che la attraversa.",
+      "text": "The W zone can interrupt a dash crossing it.",
       "conditions": [
-        "W pronta",
-        "Percorso del dash nell’area"
+        "W ready",
+        "Dash path crosses the zone"
       ],
-      "caution": "Non copre ogni direzione e non ferma i teletrasporti istantanei; il resto del kit rimane attivo.",
+      "caution": "Some routes are outside the zone, blinks bypass it, and the enemy’s other abilities remain available.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/poppy/",
@@ -5851,12 +5851,12 @@
         "Poppy W",
         "Lucian E"
       ],
-      "text": "La zona della W può interrompere il dash che la attraversa.",
+      "text": "The W zone can interrupt a dash crossing it.",
       "conditions": [
-        "W pronta",
-        "Percorso del dash nell’area"
+        "W ready",
+        "Dash path crosses the zone"
       ],
-      "caution": "Non copre ogni direzione e non ferma i teletrasporti istantanei; il resto del kit rimane attivo.",
+      "caution": "Some routes are outside the zone, blinks bypass it, and the enemy’s other abilities remain available.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/poppy/",
@@ -5881,12 +5881,12 @@
         "Poppy W",
         "Vayne Q"
       ],
-      "text": "La zona della W può interrompere il dash che la attraversa.",
+      "text": "The W zone can interrupt a dash crossing it.",
       "conditions": [
-        "W pronta",
-        "Percorso del dash nell’area"
+        "W ready",
+        "Dash path crosses the zone"
       ],
-      "caution": "Non copre ogni direzione e non ferma i teletrasporti istantanei; il resto del kit rimane attivo.",
+      "caution": "Some routes are outside the zone, blinks bypass it, and the enemy’s other abilities remain available.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/poppy/",
@@ -5911,12 +5911,12 @@
         "Poppy W",
         "Rell W"
       ],
-      "text": "La zona della W può interrompere il dash che la attraversa.",
+      "text": "The W zone can interrupt a dash crossing it.",
       "conditions": [
-        "W pronta",
-        "Percorso del dash nell’area"
+        "W ready",
+        "Dash path crosses the zone"
       ],
-      "caution": "Non copre ogni direzione e non ferma i teletrasporti istantanei; il resto del kit rimane attivo.",
+      "caution": "Some routes are outside the zone, blinks bypass it, and the enemy’s other abilities remain available.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/poppy/",
@@ -5941,12 +5941,12 @@
         "Poppy W",
         "Alistar W"
       ],
-      "text": "La zona della W può interrompere il dash che la attraversa.",
+      "text": "The W zone can interrupt a dash crossing it.",
       "conditions": [
-        "W pronta",
-        "Percorso del dash nell’area"
+        "W ready",
+        "Dash path crosses the zone"
       ],
-      "caution": "Non copre ogni direzione e non ferma i teletrasporti istantanei; il resto del kit rimane attivo.",
+      "caution": "Some routes are outside the zone, blinks bypass it, and the enemy’s other abilities remain available.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/poppy/",
@@ -5971,12 +5971,12 @@
         "Poppy W",
         "Pantheon W"
       ],
-      "text": "La zona della W può interrompere il dash che la attraversa.",
+      "text": "The W zone can interrupt a dash crossing it.",
       "conditions": [
-        "W pronta",
-        "Percorso del dash nell’area"
+        "W ready",
+        "Dash path crosses the zone"
       ],
-      "caution": "Non copre ogni direzione e non ferma i teletrasporti istantanei; il resto del kit rimane attivo.",
+      "caution": "Some routes are outside the zone, blinks bypass it, and the enemy’s other abilities remain available.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/poppy/",
@@ -6001,12 +6001,12 @@
         "Poppy W",
         "Pyke E"
       ],
-      "text": "La zona della W può interrompere il dash che la attraversa.",
+      "text": "The W zone can interrupt a dash crossing it.",
       "conditions": [
-        "W pronta",
-        "Percorso del dash nell’area"
+        "W ready",
+        "Dash path crosses the zone"
       ],
-      "caution": "Non copre ogni direzione e non ferma i teletrasporti istantanei; il resto del kit rimane attivo.",
+      "caution": "Some routes are outside the zone, blinks bypass it, and the enemy’s other abilities remain available.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/poppy/",
@@ -6031,12 +6031,12 @@
         "Poppy W",
         "Kaisa R"
       ],
-      "text": "La zona della W può interrompere il dash che la attraversa.",
+      "text": "The W zone can interrupt a dash crossing it.",
       "conditions": [
-        "W pronta",
-        "Percorso del dash nell’area"
+        "W ready",
+        "Dash path crosses the zone"
       ],
-      "caution": "Non copre ogni direzione e non ferma i teletrasporti istantanei; il resto del kit rimane attivo.",
+      "caution": "Some routes are outside the zone, blinks bypass it, and the enemy’s other abilities remain available.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/poppy/",
@@ -6061,12 +6061,12 @@
         "Poppy W",
         "Nilah E"
       ],
-      "text": "La zona della W può interrompere il dash che la attraversa.",
+      "text": "The W zone can interrupt a dash crossing it.",
       "conditions": [
-        "W pronta",
-        "Percorso del dash nell’area"
+        "W ready",
+        "Dash path crosses the zone"
       ],
-      "caution": "Non copre ogni direzione e non ferma i teletrasporti istantanei; il resto del kit rimane attivo.",
+      "caution": "Some routes are outside the zone, blinks bypass it, and the enemy’s other abilities remain available.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/poppy/",
@@ -6091,12 +6091,12 @@
         "Poppy W",
         "Zeri E"
       ],
-      "text": "La zona della W può interrompere il dash che la attraversa.",
+      "text": "The W zone can interrupt a dash crossing it.",
       "conditions": [
-        "W pronta",
-        "Percorso del dash nell’area"
+        "W ready",
+        "Dash path crosses the zone"
       ],
-      "caution": "Non copre ogni direzione e non ferma i teletrasporti istantanei; il resto del kit rimane attivo.",
+      "caution": "Some routes are outside the zone, blinks bypass it, and the enemy’s other abilities remain available.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/poppy/",
@@ -6121,12 +6121,12 @@
         "Morgana E",
         "Blitzcrank Q/E"
       ],
-      "text": "Black Shield può proteggere il bersaglio dal controllo nella finestra di ingaggio.",
+      "text": "Black Shield can protect the target from crowd control during the engage window.",
       "conditions": [
-        "Scudo applicato in tempo",
-        "Scudo ancora integro"
+        "Shield applied in time",
+        "Shield still intact"
       ],
-      "caution": "Il danno magico può romperlo; lo scudo non protegge da ogni tipo di danno.",
+      "caution": "Magic damage can break the shield. Other damage types can still hurt the target.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/morgana/",
@@ -6151,12 +6151,12 @@
         "Morgana E",
         "Leona E/Q"
       ],
-      "text": "Black Shield può proteggere il bersaglio dal controllo nella finestra di ingaggio.",
+      "text": "Black Shield can protect the target from crowd control during the engage window.",
       "conditions": [
-        "Scudo applicato in tempo",
-        "Scudo ancora integro"
+        "Shield applied in time",
+        "Shield still intact"
       ],
-      "caution": "Il danno magico può romperlo; lo scudo non protegge da ogni tipo di danno.",
+      "caution": "Magic damage can break the shield. Other damage types can still hurt the target.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/morgana/",
@@ -6181,12 +6181,12 @@
         "Morgana E",
         "Nautilus Q/P"
       ],
-      "text": "Black Shield può proteggere il bersaglio dal controllo nella finestra di ingaggio.",
+      "text": "Black Shield can protect the target from crowd control during the engage window.",
       "conditions": [
-        "Scudo applicato in tempo",
-        "Scudo ancora integro"
+        "Shield applied in time",
+        "Shield still intact"
       ],
-      "caution": "Il danno magico può romperlo; lo scudo non protegge da ogni tipo di danno.",
+      "caution": "Magic damage can break the shield. Other damage types can still hurt the target.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/morgana/",
@@ -6211,12 +6211,12 @@
         "Morgana E",
         "Thresh Q/E"
       ],
-      "text": "Black Shield può proteggere il bersaglio dal controllo nella finestra di ingaggio.",
+      "text": "Black Shield can protect the target from crowd control during the engage window.",
       "conditions": [
-        "Scudo applicato in tempo",
-        "Scudo ancora integro"
+        "Shield applied in time",
+        "Shield still intact"
       ],
-      "caution": "Il danno magico può romperlo; lo scudo non protegge da ogni tipo di danno.",
+      "caution": "Magic damage can break the shield. Other damage types can still hurt the target.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/morgana/",
@@ -6241,12 +6241,12 @@
         "Morgana E",
         "Lux Q"
       ],
-      "text": "Black Shield può proteggere il bersaglio dal controllo nella finestra di ingaggio.",
+      "text": "Black Shield can protect the target from crowd control during the engage window.",
       "conditions": [
-        "Scudo applicato in tempo",
-        "Scudo ancora integro"
+        "Shield applied in time",
+        "Shield still intact"
       ],
-      "caution": "Il danno magico può romperlo; lo scudo non protegge da ogni tipo di danno.",
+      "caution": "Magic damage can break the shield. Other damage types can still hurt the target.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/morgana/",
@@ -6271,12 +6271,12 @@
         "Morgana E",
         "Ashe R"
       ],
-      "text": "Black Shield può proteggere il bersaglio dal controllo nella finestra di ingaggio.",
+      "text": "Black Shield can protect the target from crowd control during the engage window.",
       "conditions": [
-        "Scudo applicato in tempo",
-        "Scudo ancora integro"
+        "Shield applied in time",
+        "Shield still intact"
       ],
-      "caution": "Il danno magico può romperlo; lo scudo non protegge da ogni tipo di danno.",
+      "caution": "Magic damage can break the shield. Other damage types can still hurt the target.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/morgana/",
@@ -6301,12 +6301,12 @@
         "Morgana E",
         "Varus R"
       ],
-      "text": "Black Shield può proteggere il bersaglio dal controllo nella finestra di ingaggio.",
+      "text": "Black Shield can protect the target from crowd control during the engage window.",
       "conditions": [
-        "Scudo applicato in tempo",
-        "Scudo ancora integro"
+        "Shield applied in time",
+        "Shield still intact"
       ],
-      "caution": "Il danno magico può romperlo; lo scudo non protegge da ogni tipo di danno.",
+      "caution": "Magic damage can break the shield. Other damage types can still hurt the target.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/morgana/",
@@ -6331,12 +6331,12 @@
         "Morgana E",
         "Pyke Q/E"
       ],
-      "text": "Black Shield può proteggere il bersaglio dal controllo nella finestra di ingaggio.",
+      "text": "Black Shield can protect the target from crowd control during the engage window.",
       "conditions": [
-        "Scudo applicato in tempo",
-        "Scudo ancora integro"
+        "Shield applied in time",
+        "Shield still intact"
       ],
-      "caution": "Il danno magico può romperlo; lo scudo non protegge da ogni tipo di danno.",
+      "caution": "Magic damage can break the shield. Other damage types can still hurt the target.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/morgana/",
@@ -6361,12 +6361,12 @@
         "Sivir E",
         "Blitzcrank Q"
       ],
-      "text": "Lo scudo può assorbire l’abilità chiave diretta a Sivir.",
+      "text": "The shield can absorb the key ability aimed at Sivir.",
       "conditions": [
-        "E attiva al contatto",
-        "Nessun’altra abilità ha consumato lo scudo"
+        "E active on contact",
+        "No other ability has consumed the shield"
       ],
-      "caution": "La protezione vale per una singola abilità e solo per Sivir.",
+      "caution": "The shield absorbs one ability and protects Sivir only.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/sivir/",
@@ -6391,12 +6391,12 @@
         "Sivir E",
         "Lux Q"
       ],
-      "text": "Lo scudo può assorbire l’abilità chiave diretta a Sivir.",
+      "text": "The shield can absorb the key ability aimed at Sivir.",
       "conditions": [
-        "E attiva al contatto",
-        "Nessun’altra abilità ha consumato lo scudo"
+        "E active on contact",
+        "No other ability has consumed the shield"
       ],
-      "caution": "La protezione vale per una singola abilità e solo per Sivir.",
+      "caution": "The shield absorbs one ability and protects Sivir only.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/sivir/",
@@ -6421,12 +6421,12 @@
         "Sivir E",
         "Morgana Q"
       ],
-      "text": "Lo scudo può assorbire l’abilità chiave diretta a Sivir.",
+      "text": "The shield can absorb the key ability aimed at Sivir.",
       "conditions": [
-        "E attiva al contatto",
-        "Nessun’altra abilità ha consumato lo scudo"
+        "E active on contact",
+        "No other ability has consumed the shield"
       ],
-      "caution": "La protezione vale per una singola abilità e solo per Sivir.",
+      "caution": "The shield absorbs one ability and protects Sivir only.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/sivir/",
@@ -6451,12 +6451,12 @@
         "Sivir E",
         "Ashe R"
       ],
-      "text": "Lo scudo può assorbire l’abilità chiave diretta a Sivir.",
+      "text": "The shield can absorb the key ability aimed at Sivir.",
       "conditions": [
-        "E attiva al contatto",
-        "Nessun’altra abilità ha consumato lo scudo"
+        "E active on contact",
+        "No other ability has consumed the shield"
       ],
-      "caution": "La protezione vale per una singola abilità e solo per Sivir.",
+      "caution": "The shield absorbs one ability and protects Sivir only.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/sivir/",
@@ -6481,12 +6481,12 @@
         "Sivir E",
         "Varus R"
       ],
-      "text": "Lo scudo può assorbire l’abilità chiave diretta a Sivir.",
+      "text": "The shield can absorb the key ability aimed at Sivir.",
       "conditions": [
-        "E attiva al contatto",
-        "Nessun’altra abilità ha consumato lo scudo"
+        "E active on contact",
+        "No other ability has consumed the shield"
       ],
-      "caution": "La protezione vale per una singola abilità e solo per Sivir.",
+      "caution": "The shield absorbs one ability and protects Sivir only.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/sivir/",
@@ -6511,12 +6511,12 @@
         "Sivir E",
         "Pyke Q"
       ],
-      "text": "Lo scudo può assorbire l’abilità chiave diretta a Sivir.",
+      "text": "The shield can absorb the key ability aimed at Sivir.",
       "conditions": [
-        "E attiva al contatto",
-        "Nessun’altra abilità ha consumato lo scudo"
+        "E active on contact",
+        "No other ability has consumed the shield"
       ],
-      "caution": "La protezione vale per una singola abilità e solo per Sivir.",
+      "caution": "The shield absorbs one ability and protects Sivir only.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/sivir/",
@@ -6541,12 +6541,12 @@
         "Sivir E",
         "Thresh Q"
       ],
-      "text": "Lo scudo può assorbire l’abilità chiave diretta a Sivir.",
+      "text": "The shield can absorb the key ability aimed at Sivir.",
       "conditions": [
-        "E attiva al contatto",
-        "Nessun’altra abilità ha consumato lo scudo"
+        "E active on contact",
+        "No other ability has consumed the shield"
       ],
-      "caution": "La protezione vale per una singola abilità e solo per Sivir.",
+      "caution": "The shield absorbs one ability and protects Sivir only.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/sivir/",
@@ -6571,12 +6571,12 @@
         "Sivir E",
         "Nautilus Q"
       ],
-      "text": "Lo scudo può assorbire l’abilità chiave diretta a Sivir.",
+      "text": "The shield can absorb the key ability aimed at Sivir.",
       "conditions": [
-        "E attiva al contatto",
-        "Nessun’altra abilità ha consumato lo scudo"
+        "E active on contact",
+        "No other ability has consumed the shield"
       ],
-      "caution": "La protezione vale per una singola abilità e solo per Sivir.",
+      "caution": "The shield absorbs one ability and protects Sivir only.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/sivir/",
@@ -6601,12 +6601,12 @@
         "Samira W",
         "Ashe R"
       ],
-      "text": "Blade Whirl può distruggere il proiettile quando entra nell’area.",
+      "text": "Blade Whirl can destroy a projectile that enters its area.",
       "conditions": [
-        "W disponibile",
-        "Proiettile intercettato durante l’effetto"
+        "W available",
+        "Projectile intercepted while the effect is active"
       ],
-      "caution": "Non blocca raggi o danni a terra; contro raffiche protegge soltanto durante la propria durata.",
+      "caution": "Beams and ground effects bypass it. A projectile barrage can continue after the effect ends.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/samira/",
@@ -6631,12 +6631,12 @@
         "Samira W",
         "Lux Q"
       ],
-      "text": "Blade Whirl può distruggere il proiettile quando entra nell’area.",
+      "text": "Blade Whirl can destroy a projectile that enters its area.",
       "conditions": [
-        "W disponibile",
-        "Proiettile intercettato durante l’effetto"
+        "W available",
+        "Projectile intercepted while the effect is active"
       ],
-      "caution": "Non blocca raggi o danni a terra; contro raffiche protegge soltanto durante la propria durata.",
+      "caution": "Beams and ground effects bypass it. A projectile barrage can continue after the effect ends.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/samira/",
@@ -6661,12 +6661,12 @@
         "Samira W",
         "Morgana Q"
       ],
-      "text": "Blade Whirl può distruggere il proiettile quando entra nell’area.",
+      "text": "Blade Whirl can destroy a projectile that enters its area.",
       "conditions": [
-        "W disponibile",
-        "Proiettile intercettato durante l’effetto"
+        "W available",
+        "Projectile intercepted while the effect is active"
       ],
-      "caution": "Non blocca raggi o danni a terra; contro raffiche protegge soltanto durante la propria durata.",
+      "caution": "Beams and ground effects bypass it. A projectile barrage can continue after the effect ends.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/samira/",
@@ -6691,12 +6691,12 @@
         "Samira W",
         "Blitzcrank Q"
       ],
-      "text": "Blade Whirl può distruggere il proiettile quando entra nell’area.",
+      "text": "Blade Whirl can destroy a projectile that enters its area.",
       "conditions": [
-        "W disponibile",
-        "Proiettile intercettato durante l’effetto"
+        "W available",
+        "Projectile intercepted while the effect is active"
       ],
-      "caution": "Non blocca raggi o danni a terra; contro raffiche protegge soltanto durante la propria durata.",
+      "caution": "Beams and ground effects bypass it. A projectile barrage can continue after the effect ends.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/samira/",
@@ -6721,12 +6721,12 @@
         "Samira W",
         "Pyke Q"
       ],
-      "text": "Blade Whirl può distruggere il proiettile quando entra nell’area.",
+      "text": "Blade Whirl can destroy a projectile that enters its area.",
       "conditions": [
-        "W disponibile",
-        "Proiettile intercettato durante l’effetto"
+        "W available",
+        "Projectile intercepted while the effect is active"
       ],
-      "caution": "Non blocca raggi o danni a terra; contro raffiche protegge soltanto durante la propria durata.",
+      "caution": "Beams and ground effects bypass it. A projectile barrage can continue after the effect ends.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/samira/",
@@ -6751,12 +6751,12 @@
         "Samira W",
         "Caitlyn R"
       ],
-      "text": "Blade Whirl può distruggere il proiettile quando entra nell’area.",
+      "text": "Blade Whirl can destroy a projectile that enters its area.",
       "conditions": [
-        "W disponibile",
-        "Proiettile intercettato durante l’effetto"
+        "W available",
+        "Projectile intercepted while the effect is active"
       ],
-      "caution": "Non blocca raggi o danni a terra; contro raffiche protegge soltanto durante la propria durata.",
+      "caution": "Beams and ground effects bypass it. A projectile barrage can continue after the effect ends.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/samira/",
@@ -6781,12 +6781,12 @@
         "Samira W",
         "Varus R"
       ],
-      "text": "Blade Whirl può distruggere il proiettile quando entra nell’area.",
+      "text": "Blade Whirl can destroy a projectile that enters its area.",
       "conditions": [
-        "W disponibile",
-        "Proiettile intercettato durante l’effetto"
+        "W available",
+        "Projectile intercepted while the effect is active"
       ],
-      "caution": "Non blocca raggi o danni a terra; contro raffiche protegge soltanto durante la propria durata.",
+      "caution": "Beams and ground effects bypass it. A projectile barrage can continue after the effect ends.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/samira/",
@@ -6811,12 +6811,12 @@
         "Samira W",
         "Ezreal Q"
       ],
-      "text": "Blade Whirl può distruggere il proiettile quando entra nell’area.",
+      "text": "Blade Whirl can destroy a projectile that enters its area.",
       "conditions": [
-        "W disponibile",
-        "Proiettile intercettato durante l’effetto"
+        "W available",
+        "Projectile intercepted while the effect is active"
       ],
-      "caution": "Non blocca raggi o danni a terra; contro raffiche protegge soltanto durante la propria durata.",
+      "caution": "Beams and ground effects bypass it. A projectile barrage can continue after the effect ends.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/samira/",
@@ -6841,12 +6841,12 @@
         "Samira W",
         "MissFortune R"
       ],
-      "text": "Blade Whirl può distruggere il proiettile quando entra nell’area.",
+      "text": "Blade Whirl can destroy a projectile that enters its area.",
       "conditions": [
-        "W disponibile",
-        "Proiettile intercettato durante l’effetto"
+        "W available",
+        "Projectile intercepted while the effect is active"
       ],
-      "caution": "Non blocca raggi o danni a terra; contro raffiche protegge soltanto durante la propria durata.",
+      "caution": "Beams and ground effects bypass it. A projectile barrage can continue after the effect ends.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/samira/",
@@ -6871,12 +6871,12 @@
         "Braum E",
         "MissFortune R"
       ],
-      "text": "Lo scudo orientato verso i proiettili può intercettarli e proteggere chi sta dietro.",
+      "text": "Facing the shield toward projectiles can intercept them and protect those behind Braum.",
       "conditions": [
-        "Braum davanti all’alleato",
-        "Scudo orientato correttamente"
+        "Braum in front of his ally",
+        "Shield facing the right way"
       ],
-      "caution": "Braum resta esposto: intercettare non equivale a immunità a controlli o a tutta la raffica.",
+      "caution": "Braum remains exposed to crowd control and can still take damage from the barrage.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/braum/",
@@ -6901,12 +6901,12 @@
         "Braum E",
         "Lucian R"
       ],
-      "text": "Lo scudo orientato verso i proiettili può intercettarli e proteggere chi sta dietro.",
+      "text": "Facing the shield toward projectiles can intercept them and protect those behind Braum.",
       "conditions": [
-        "Braum davanti all’alleato",
-        "Scudo orientato correttamente"
+        "Braum in front of his ally",
+        "Shield facing the right way"
       ],
-      "caution": "Braum resta esposto: intercettare non equivale a immunità a controlli o a tutta la raffica.",
+      "caution": "Braum remains exposed to crowd control and can still take damage from the barrage.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/braum/",
@@ -6931,12 +6931,12 @@
         "Braum E",
         "Ashe R"
       ],
-      "text": "Lo scudo orientato verso i proiettili può intercettarli e proteggere chi sta dietro.",
+      "text": "Facing the shield toward projectiles can intercept them and protect those behind Braum.",
       "conditions": [
-        "Braum davanti all’alleato",
-        "Scudo orientato correttamente"
+        "Braum in front of his ally",
+        "Shield facing the right way"
       ],
-      "caution": "Braum resta esposto: intercettare non equivale a immunità a controlli o a tutta la raffica.",
+      "caution": "Braum remains exposed to crowd control and can still take damage from the barrage.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/braum/",
@@ -6961,12 +6961,12 @@
         "Braum E",
         "Ezreal Q"
       ],
-      "text": "Lo scudo orientato verso i proiettili può intercettarli e proteggere chi sta dietro.",
+      "text": "Facing the shield toward projectiles can intercept them and protect those behind Braum.",
       "conditions": [
-        "Braum davanti all’alleato",
-        "Scudo orientato correttamente"
+        "Braum in front of his ally",
+        "Shield facing the right way"
       ],
-      "caution": "Braum resta esposto: intercettare non equivale a immunità a controlli o a tutta la raffica.",
+      "caution": "Braum remains exposed to crowd control and can still take damage from the barrage.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/braum/",
@@ -6991,12 +6991,12 @@
         "Braum E",
         "Caitlyn R"
       ],
-      "text": "Lo scudo orientato verso i proiettili può intercettarli e proteggere chi sta dietro.",
+      "text": "Facing the shield toward projectiles can intercept them and protect those behind Braum.",
       "conditions": [
-        "Braum davanti all’alleato",
-        "Scudo orientato correttamente"
+        "Braum in front of his ally",
+        "Shield facing the right way"
       ],
-      "caution": "Braum resta esposto: intercettare non equivale a immunità a controlli o a tutta la raffica.",
+      "caution": "Braum remains exposed to crowd control and can still take damage from the barrage.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/braum/",
@@ -7021,12 +7021,12 @@
         "Braum E",
         "Jhin R"
       ],
-      "text": "Lo scudo orientato verso i proiettili può intercettarli e proteggere chi sta dietro.",
+      "text": "Facing the shield toward projectiles can intercept them and protect those behind Braum.",
       "conditions": [
-        "Braum davanti all’alleato",
-        "Scudo orientato correttamente"
+        "Braum in front of his ally",
+        "Shield facing the right way"
       ],
-      "caution": "Braum resta esposto: intercettare non equivale a immunità a controlli o a tutta la raffica.",
+      "caution": "Braum remains exposed to crowd control and can still take damage from the barrage.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/braum/",
@@ -7051,12 +7051,12 @@
         "Braum E",
         "Varus R"
       ],
-      "text": "Lo scudo orientato verso i proiettili può intercettarli e proteggere chi sta dietro.",
+      "text": "Facing the shield toward projectiles can intercept them and protect those behind Braum.",
       "conditions": [
-        "Braum davanti all’alleato",
-        "Scudo orientato correttamente"
+        "Braum in front of his ally",
+        "Shield facing the right way"
       ],
-      "caution": "Braum resta esposto: intercettare non equivale a immunità a controlli o a tutta la raffica.",
+      "caution": "Braum remains exposed to crowd control and can still take damage from the barrage.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/braum/",
@@ -7081,12 +7081,12 @@
         "Braum E",
         "Aphelios R"
       ],
-      "text": "Lo scudo orientato verso i proiettili può intercettarli e proteggere chi sta dietro.",
+      "text": "Facing the shield toward projectiles can intercept them and protect those behind Braum.",
       "conditions": [
-        "Braum davanti all’alleato",
-        "Scudo orientato correttamente"
+        "Braum in front of his ally",
+        "Shield facing the right way"
       ],
-      "caution": "Braum resta esposto: intercettare non equivale a immunità a controlli o a tutta la raffica.",
+      "caution": "Braum remains exposed to crowd control and can still take damage from the barrage.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/braum/",
@@ -7111,12 +7111,12 @@
         "Janna Q/R",
         "Leona E"
       ],
-      "text": "Sollevamento o respinta possono interrompere la continuità dell’ingaggio.",
+      "text": "A knock-up or knockback can interrupt the engage sequence.",
       "conditions": [
-        "Abilità difensiva pronta",
-        "Nemico sulla traiettoria o nel raggio"
+        "Defensive ability ready",
+        "Enemy in range or on the ability’s path"
       ],
-      "caution": "Il tempismo è decisivo; una risposta tardiva non annulla il controllo già applicato.",
+      "caution": "A late response cannot undo crowd control that has already landed.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/janna/",
@@ -7141,12 +7141,12 @@
         "Janna Q/R",
         "Alistar W/Q"
       ],
-      "text": "Sollevamento o respinta possono interrompere la continuità dell’ingaggio.",
+      "text": "A knock-up or knockback can interrupt the engage sequence.",
       "conditions": [
-        "Abilità difensiva pronta",
-        "Nemico sulla traiettoria o nel raggio"
+        "Defensive ability ready",
+        "Enemy in range or on the ability’s path"
       ],
-      "caution": "Il tempismo è decisivo; una risposta tardiva non annulla il controllo già applicato.",
+      "caution": "A late response cannot undo crowd control that has already landed.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/janna/",
@@ -7171,12 +7171,12 @@
         "Janna Q/R",
         "Rell W"
       ],
-      "text": "Sollevamento o respinta possono interrompere la continuità dell’ingaggio.",
+      "text": "A knock-up or knockback can interrupt the engage sequence.",
       "conditions": [
-        "Abilità difensiva pronta",
-        "Nemico sulla traiettoria o nel raggio"
+        "Defensive ability ready",
+        "Enemy in range or on the ability’s path"
       ],
-      "caution": "Il tempismo è decisivo; una risposta tardiva non annulla il controllo già applicato.",
+      "caution": "A late response cannot undo crowd control that has already landed.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/janna/",
@@ -7201,12 +7201,12 @@
         "Janna Q/R",
         "Rakan W"
       ],
-      "text": "Sollevamento o respinta possono interrompere la continuità dell’ingaggio.",
+      "text": "A knock-up or knockback can interrupt the engage sequence.",
       "conditions": [
-        "Abilità difensiva pronta",
-        "Nemico sulla traiettoria o nel raggio"
+        "Defensive ability ready",
+        "Enemy in range or on the ability’s path"
       ],
-      "caution": "Il tempismo è decisivo; una risposta tardiva non annulla il controllo già applicato.",
+      "caution": "A late response cannot undo crowd control that has already landed.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/janna/",
@@ -7229,14 +7229,14 @@
       "phase": "lane_and_fights",
       "abilities": [
         "Lulu W",
-        "Samira attacchi e abilità"
+        "Samira attacks and abilities"
       ],
-      "text": "La trasformazione può togliere una parte della finestra offensiva ravvicinata.",
+      "text": "Polymorph can deny part of a close-range offensive window.",
       "conditions": [
-        "Lulu in portata",
-        "W riservata al nemico"
+        "Lulu in range",
+        "W held for the enemy"
       ],
-      "caution": "Usare W per potenziare l’alleato lascia aperta questa finestra; il bersaglio può attendere il cooldown.",
+      "caution": "Using W to buff an ally spends the defensive option. The enemy can wait for that cooldown.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/lulu/",
@@ -7259,14 +7259,14 @@
       "phase": "lane_and_fights",
       "abilities": [
         "Lulu W",
-        "Tristana attacchi e abilità"
+        "Tristana attacks and abilities"
       ],
-      "text": "La trasformazione può togliere una parte della finestra offensiva ravvicinata.",
+      "text": "Polymorph can deny part of a close-range offensive window.",
       "conditions": [
-        "Lulu in portata",
-        "W riservata al nemico"
+        "Lulu in range",
+        "W held for the enemy"
       ],
-      "caution": "Usare W per potenziare l’alleato lascia aperta questa finestra; il bersaglio può attendere il cooldown.",
+      "caution": "Using W to buff an ally spends the defensive option. The enemy can wait for that cooldown.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/lulu/",
@@ -7289,14 +7289,14 @@
       "phase": "lane_and_fights",
       "abilities": [
         "Lulu W",
-        "Nilah attacchi e abilità"
+        "Nilah attacks and abilities"
       ],
-      "text": "La trasformazione può togliere una parte della finestra offensiva ravvicinata.",
+      "text": "Polymorph can deny part of a close-range offensive window.",
       "conditions": [
-        "Lulu in portata",
-        "W riservata al nemico"
+        "Lulu in range",
+        "W held for the enemy"
       ],
-      "caution": "Usare W per potenziare l’alleato lascia aperta questa finestra; il bersaglio può attendere il cooldown.",
+      "caution": "Using W to buff an ally spends the defensive option. The enemy can wait for that cooldown.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/lulu/",
@@ -7321,12 +7321,12 @@
         "Soraka E",
         "Samira R"
       ],
-      "text": "Il silenzio può interrompere un canale se il bersaglio entra nella zona.",
+      "text": "Silence can interrupt a channel if the target enters the zone.",
       "conditions": [
-        "E disponibile",
-        "Bersaglio in portata e nella zona"
+        "E available",
+        "Target in range and inside the zone"
       ],
-      "caution": "Soraka deve raggiungere la distanza senza esporsi; la zona non è un controllo inevitabile.",
+      "caution": "Soraka has to get into range safely, and the target can avoid the zone.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/soraka/",
@@ -7351,12 +7351,12 @@
         "Soraka E",
         "MissFortune R"
       ],
-      "text": "Il silenzio può interrompere un canale se il bersaglio entra nella zona.",
+      "text": "Silence can interrupt a channel if the target enters the zone.",
       "conditions": [
-        "E disponibile",
-        "Bersaglio in portata e nella zona"
+        "E available",
+        "Target in range and inside the zone"
       ],
-      "caution": "Soraka deve raggiungere la distanza senza esporsi; la zona non è un controllo inevitabile.",
+      "caution": "Soraka has to get into range safely, and the target can avoid the zone.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/soraka/",
@@ -7381,12 +7381,12 @@
         "Soraka E",
         "Velkoz R"
       ],
-      "text": "Il silenzio può interrompere un canale se il bersaglio entra nella zona.",
+      "text": "Silence can interrupt a channel if the target enters the zone.",
       "conditions": [
-        "E disponibile",
-        "Bersaglio in portata e nella zona"
+        "E available",
+        "Target in range and inside the zone"
       ],
-      "caution": "Soraka deve raggiungere la distanza senza esporsi; la zona non è un controllo inevitabile.",
+      "caution": "Soraka has to get into range safely, and the target can avoid the zone.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/soraka/",
@@ -7411,12 +7411,12 @@
         "Rell Q",
         "Morgana E"
       ],
-      "text": "La rimozione dello scudo può aprire una finestra dopo la protezione avversaria.",
+      "text": "Shield removal can reopen a damage window after the enemy uses protection.",
       "conditions": [
-        "Abilità in portata",
-        "Scudo già attivo"
+        "Ability within range",
+        "Shield already active"
       ],
-      "caution": "Raggiungere il bersaglio rimane necessario; rompere lo scudo non elimina il resto delle difese.",
+      "caution": "You still have to reach the target and account for its remaining defenses.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/rell/",
@@ -7441,12 +7441,12 @@
         "Rell Q",
         "Lulu E"
       ],
-      "text": "La rimozione dello scudo può aprire una finestra dopo la protezione avversaria.",
+      "text": "Shield removal can reopen a damage window after the enemy uses protection.",
       "conditions": [
-        "Abilità in portata",
-        "Scudo già attivo"
+        "Ability within range",
+        "Shield already active"
       ],
-      "caution": "Raggiungere il bersaglio rimane necessario; rompere lo scudo non elimina il resto delle difese.",
+      "caution": "You still have to reach the target and account for its remaining defenses.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/rell/",
@@ -7471,12 +7471,12 @@
         "Rell Q",
         "Karma E"
       ],
-      "text": "La rimozione dello scudo può aprire una finestra dopo la protezione avversaria.",
+      "text": "Shield removal can reopen a damage window after the enemy uses protection.",
       "conditions": [
-        "Abilità in portata",
-        "Scudo già attivo"
+        "Ability within range",
+        "Shield already active"
       ],
-      "caution": "Raggiungere il bersaglio rimane necessario; rompere lo scudo non elimina il resto delle difese.",
+      "caution": "You still have to reach the target and account for its remaining defenses.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/rell/",
@@ -7501,12 +7501,12 @@
         "Rell Q",
         "TahmKench E"
       ],
-      "text": "La rimozione dello scudo può aprire una finestra dopo la protezione avversaria.",
+      "text": "Shield removal can reopen a damage window after the enemy uses protection.",
       "conditions": [
-        "Abilità in portata",
-        "Scudo già attivo"
+        "Ability within range",
+        "Shield already active"
       ],
-      "caution": "Raggiungere il bersaglio rimane necessario; rompere lo scudo non elimina il resto delle difese.",
+      "caution": "You still have to reach the target and account for its remaining defenses.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/rell/",
@@ -7531,12 +7531,12 @@
         "Blitzcrank R",
         "Morgana E"
       ],
-      "text": "La rimozione dello scudo può aprire una finestra dopo la protezione avversaria.",
+      "text": "Shield removal can reopen a damage window after the enemy uses protection.",
       "conditions": [
-        "Abilità in portata",
-        "Scudo già attivo"
+        "Ability within range",
+        "Shield already active"
       ],
-      "caution": "Raggiungere il bersaglio rimane necessario; rompere lo scudo non elimina il resto delle difese.",
+      "caution": "You still have to reach the target and account for its remaining defenses.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/blitzcrank/",
@@ -7561,12 +7561,12 @@
         "Blitzcrank R",
         "Lulu E"
       ],
-      "text": "La rimozione dello scudo può aprire una finestra dopo la protezione avversaria.",
+      "text": "Shield removal can reopen a damage window after the enemy uses protection.",
       "conditions": [
-        "Abilità in portata",
-        "Scudo già attivo"
+        "Ability within range",
+        "Shield already active"
       ],
-      "caution": "Raggiungere il bersaglio rimane necessario; rompere lo scudo non elimina il resto delle difese.",
+      "caution": "You still have to reach the target and account for its remaining defenses.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/blitzcrank/",
@@ -7591,12 +7591,12 @@
         "Blitzcrank R",
         "Karma E"
       ],
-      "text": "La rimozione dello scudo può aprire una finestra dopo la protezione avversaria.",
+      "text": "Shield removal can reopen a damage window after the enemy uses protection.",
       "conditions": [
-        "Abilità in portata",
-        "Scudo già attivo"
+        "Ability within range",
+        "Shield already active"
       ],
-      "caution": "Raggiungere il bersaglio rimane necessario; rompere lo scudo non elimina il resto delle difese.",
+      "caution": "You still have to reach the target and account for its remaining defenses.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/blitzcrank/",
@@ -7621,12 +7621,12 @@
         "Blitzcrank R",
         "TahmKench E"
       ],
-      "text": "La rimozione dello scudo può aprire una finestra dopo la protezione avversaria.",
+      "text": "Shield removal can reopen a damage window after the enemy uses protection.",
       "conditions": [
-        "Abilità in portata",
-        "Scudo già attivo"
+        "Ability within range",
+        "Shield already active"
       ],
-      "caution": "Raggiungere il bersaglio rimane necessario; rompere lo scudo non elimina il resto delle difese.",
+      "caution": "You still have to reach the target and account for its remaining defenses.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/blitzcrank/",
@@ -7651,12 +7651,12 @@
         "Taric R",
         "Samira R"
       ],
-      "text": "L’invulnerabilità può coprire una parte della finestra di danno concentrato.",
+      "text": "Invulnerability can cover part of the burst damage window.",
       "conditions": [
-        "R lanciata in anticipo",
-        "Alleati nell’area quando si attiva"
+        "R cast early",
+        "Allies in the area when it activates"
       ],
-      "caution": "Il ritardo lascia tempo al danno letale e l’avversario può aspettare la fine dell’effetto.",
+      "caution": "Lethal damage can land before activation, and the enemy can wait out the effect.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/taric/",
@@ -7681,12 +7681,12 @@
         "Taric R",
         "MissFortune R"
       ],
-      "text": "L’invulnerabilità può coprire una parte della finestra di danno concentrato.",
+      "text": "Invulnerability can cover part of the burst damage window.",
       "conditions": [
-        "R lanciata in anticipo",
-        "Alleati nell’area quando si attiva"
+        "R cast early",
+        "Allies in the area when it activates"
       ],
-      "caution": "Il ritardo lascia tempo al danno letale e l’avversario può aspettare la fine dell’effetto.",
+      "caution": "Lethal damage can land before activation, and the enemy can wait out the effect.",
       "execution": 4,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/taric/",
@@ -7709,14 +7709,14 @@
       "phase": "lane_and_fights",
       "abilities": [
         "Nilah W",
-        "Draven attacchi"
+        "Draven attacks"
       ],
-      "text": "La schivata temporanea può negare alcuni attacchi nel combattimento ravvicinato.",
+      "text": "The temporary dodge can negate some attacks at close range.",
       "conditions": [
-        "W attiva",
-        "Attacchi concentrati nella stessa finestra"
+        "W active",
+        "Attacks concentrated in the same window"
       ],
-      "caution": "La W non nega tutte le abilità; consumarla troppo presto lascia Nilah esposta.",
+      "caution": "W does not block all abilities. Spending it early leaves Nilah exposed.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/nilah/",
@@ -7739,14 +7739,14 @@
       "phase": "lane_and_fights",
       "abilities": [
         "Nilah W",
-        "Vayne attacchi"
+        "Vayne attacks"
       ],
-      "text": "La schivata temporanea può negare alcuni attacchi nel combattimento ravvicinato.",
+      "text": "The temporary dodge can negate some attacks at close range.",
       "conditions": [
-        "W attiva",
-        "Attacchi concentrati nella stessa finestra"
+        "W active",
+        "Attacks concentrated in the same window"
       ],
-      "caution": "La W non nega tutte le abilità; consumarla troppo presto lascia Nilah esposta.",
+      "caution": "W does not block all abilities. Spending it early leaves Nilah exposed.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/nilah/",
@@ -7769,14 +7769,14 @@
       "phase": "lane_and_fights",
       "abilities": [
         "Nilah W",
-        "Kalista attacchi"
+        "Kalista attacks"
       ],
-      "text": "La schivata temporanea può negare alcuni attacchi nel combattimento ravvicinato.",
+      "text": "The temporary dodge can negate some attacks at close range.",
       "conditions": [
-        "W attiva",
-        "Attacchi concentrati nella stessa finestra"
+        "W active",
+        "Attacks concentrated in the same window"
       ],
-      "caution": "La W non nega tutte le abilità; consumarla troppo presto lascia Nilah esposta.",
+      "caution": "W does not block all abilities. Spending it early leaves Nilah exposed.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/nilah/",
@@ -7801,12 +7801,12 @@
         "Zyra W/Q/E",
         "Blitzcrank Q"
       ],
-      "text": "Una pianta già sul percorso può assorbire un gancio diretto al carry.",
+      "text": "A plant already in the hook’s path can intercept it before it reaches the carry.",
       "conditions": [
-        "Pianta attiva sulla linea",
-        "Spazio per prepararla"
+        "Active plant on the hook line",
+        "Room to prepare the plant"
       ],
-      "caution": "Non è uno scudo reattivo garantito: la pianta può essere distrutta o aggirata.",
+      "caution": "The enemy can destroy or aim around a plant, so it cannot reliably serve as a reactive shield.",
       "execution": 5,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/zyra/",
@@ -7831,12 +7831,12 @@
         "Zyra W/Q/E",
         "Thresh Q"
       ],
-      "text": "Una pianta già sul percorso può assorbire un gancio diretto al carry.",
+      "text": "A plant already in the hook’s path can intercept it before it reaches the carry.",
       "conditions": [
-        "Pianta attiva sulla linea",
-        "Spazio per prepararla"
+        "Active plant on the hook line",
+        "Room to prepare the plant"
       ],
-      "caution": "Non è uno scudo reattivo garantito: la pianta può essere distrutta o aggirata.",
+      "caution": "The enemy can destroy or aim around a plant, so it cannot reliably serve as a reactive shield.",
       "execution": 5,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/zyra/",
@@ -7861,12 +7861,12 @@
         "Pantheon E",
         "MissFortune R"
       ],
-      "text": "L’invulnerabilità frontale può proteggere Pantheon durante una parte della raffica.",
+      "text": "Frontal damage immunity can protect Pantheon during part of the burst.",
       "conditions": [
-        "E orientata verso la fonte",
-        "Durata sovrapposta al danno"
+        "E facing the damage source",
+        "Effect duration overlaps the damage"
       ],
-      "caution": "Non è una protezione universale degli alleati e non copre il fianco o il danno dopo E.",
+      "caution": "Flanks and damage after E remain threats. Allies are not universally covered.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/pantheon/",
@@ -7891,12 +7891,12 @@
         "Pantheon E",
         "Jhin R"
       ],
-      "text": "L’invulnerabilità frontale può proteggere Pantheon durante una parte della raffica.",
+      "text": "Frontal damage immunity can protect Pantheon during part of the burst.",
       "conditions": [
-        "E orientata verso la fonte",
-        "Durata sovrapposta al danno"
+        "E facing the damage source",
+        "Effect duration overlaps the damage"
       ],
-      "caution": "Non è una protezione universale degli alleati e non copre il fianco o il danno dopo E.",
+      "caution": "Flanks and damage after E remain threats. Allies are not universally covered.",
       "execution": 3,
       "sources": [
         "https://www.leagueoflegends.com/en-us/champions/pantheon/",

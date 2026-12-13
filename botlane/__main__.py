@@ -7,7 +7,7 @@ from pathlib import Path
 from .app_service import AppService
 
 def main():
-    parser=argparse.ArgumentParser(description="BotLane IQ 0.5 · profili automatici, partite condivise e draft")
+    parser=argparse.ArgumentParser(description="BotLane IQ 0.5 · automatic profiles, shared games and draft")
     parser.add_argument("--data-dir",type=Path)
     sub=parser.add_subparsers(dest="command",required=True)
     sub.add_parser("players")
@@ -44,7 +44,7 @@ def main():
         elif args.command=="reference-fit":out=service.train_reference(args.platform,args.patch)
         elif args.command=="sync":
             from .riot_client import sync_player
-            key=os.environ.get("RIOT_API_KEY") or getpass.getpass("Chiave API Riot (non viene salvata): ")
+            key=os.environ.get("RIOT_API_KEY") or getpass.getpass("Riot API key (used for this operation only): ")
             with service.store() as db:
                 cursor=db.get_setting("sync_cursor:"+args.player_id,{})
                 end=args.end_time or (cursor.get("end_time") if args.start and cursor.get("next_start")==args.start else None)

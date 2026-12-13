@@ -39,16 +39,16 @@ def collect_ladder(app,api,platform,tier,division,page,*,offset=0,seeds=30,per_s
     """
     from .riot_client import _check_cancel
     if not 0<=offset<=10000 or not 1<=seeds<=50 or not 1<=per_seed<=50 or not 1<=max_matches<=1000 or not 1<=days<=90:
-        raise ValueError('Limiti del lotto non validi.')
+        raise ValueError('Invalid batch limits.')
     platform=canonical_platform(platform)
     counts=Counter();seen=set();end=int(time.time());next_offset=offset
-    result={'status':'completed','selection':{'platform':platform,'tier_at_selection':tier,'division_at_selection':division,'page':page,'offset':offset,'seed_limit':seeds,'days':days},'seed_pages':1,'next_offset':offset,'next_page':page,'scanned_unique':0,'counts':{},'notice':'Rank dei giocatori selezionati al momento della raccolta, non rank storico delle partite. Campione non rappresentativo automaticamente.'}
+    result={'status':'completed','selection':{'platform':platform,'tier_at_selection':tier,'division_at_selection':division,'page':page,'offset':offset,'seed_limit':seeds,'days':days},'seed_pages':1,'next_offset':offset,'next_page':page,'scanned_unique':0,'counts':{},'notice':'Player rank is recorded at collection time. Historical match ranks are unknown, and the sample may not be representative.'}
     try:
         entries=api.ranked_entries(platform,tier,division,page)
         # Do not silently call deprecated identity endpoints if schema differs.
         puuids=list(dict.fromkeys(x['puuid'] for x in entries if isinstance(x.get('puuid'),str) and x['puuid'] and not x.get('inactive')))
         if entries and not puuids:
-            result.update(status='schema_unavailable',notice='Nessun PUUID utilizzabile nella pagina; verifica la risposta League-V4 e i permessi. Nessun dato inventato.')
+            result.update(status='schema_unavailable',notice='No usable PUUID in this page. Check the League-V4 response and your permissions.')
         selected=puuids[offset:offset+seeds]
         for i,puuid in enumerate(selected):
             if len(seen)>=max_matches:break
@@ -81,26 +81,26 @@ def collect_ladder(app,api,platform,tier,division,page,*,offset=0,seeds=30,per_s
         try:
             if not log.exists() or log.stat().st_size<5_000_000:
                 with log.open('a',encoding='utf-8') as f:f.write(json.dumps({**result,'at_ms':int(time.time()*1000)},ensure_ascii=False)+'\n')
-        except OSError:result['log_warning']='Rapporto del lotto non archiviato.'
+        except OSError:result['log_warning']='Batch report was not archived.'
     return result
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--data-dir',type=Path);p.add_argument('--seeds',type=Path,required=True,help='File locale di Riot ID noti e autorizzati, uno per riga');p.add_argument('--platform',default='EUW1');p.add_argument('--per-seed',type=int,default=30);p.add_argument('--max-matches',type=int,default=100);p.add_argument('--days',type=int,default=30);p.add_argument('--confirm-private-research',action='store_true')
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--data-dir',type=Path);p.add_argument('--seeds',type=Path,required=True,help='Local file containing known, authorized Riot IDs, one per line');p.add_argument('--platform',default='EUW1');p.add_argument('--per-seed',type=int,default=30);p.add_argument('--max-matches',type=int,default=100);p.add_argument('--days',type=int,default=30);p.add_argument('--confirm-private-research',action='store_true')
     args=p.parse_args()
-    if not args.confirm_private_research:p.error('Conferma ricerca privata autorizzata. Non usare dati di identità nascoste né servizi pubblici con chiavi di sviluppo.')
-    if not 1<=args.per_seed<=100 or not 1<=args.max_matches<=1000 or not 1<=args.days<=365:p.error('Limiti del lotto non validi.')
+    if not args.confirm_private_research:p.error('Confirm authorized private research. Do not use hidden identities or operate public services with development keys.')
+    if not 1<=args.per_seed<=100 or not 1<=args.max_matches<=1000 or not 1<=args.days<=365:p.error('Invalid batch limits.')
     seeds=list(dict.fromkeys(x.strip() for x in args.seeds.read_text(encoding='utf-8-sig').splitlines() if x.strip()))
-    if not 1<=len(seeds)<=50 or any('#' not in x or not all(x.rsplit('#',1)) for x in seeds):p.error('Servono 1–50 Riot ID espliciti Nome#TAG.')
+    if not 1<=len(seeds)<=50 or any('#' not in x or not all(x.rsplit('#',1)) for x in seeds):p.error('Provide 1–50 explicit Riot IDs in Name#TAG format.')
     platform=canonical_platform(args.platform);app=AppService(args.data_dir)
-    key=getpass.getpass('Chiave Riot (non viene salvata): ')
+    key=getpass.getpass('Riot key (used for this operation only): ')
     end=int(time.time())
     # Existing application rate limiter honors method/application windows and retry-after.
     try:
         report=collect(app,RiotClient(key),seeds,platform,args.per_seed,args.max_matches,end-args.days*86400,end)
         print(json.dumps(report,ensure_ascii=False,indent=2))
     except (RiotError,KeyboardInterrupt) as exc:
-        print('Raccolta interrotta; quanto già importato resta salvato. '+str(getattr(exc,'code','interrupted')))
+        print('Collection stopped. Imported data has been retained. '+str(getattr(exc,'code','interrupted')))
         print(json.dumps(app.reference_matchups.summary(),ensure_ascii=False,indent=2))
     finally:
         # Refuse stale model after any reference changes. Even an interrupted

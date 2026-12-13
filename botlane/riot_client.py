@@ -40,21 +40,21 @@ class RiotError(RuntimeError):
 
 class SyncCancelled(RiotError):
     def __init__(self):
-        super().__init__('Sincronizzazione annullata; le partite già importate restano salvate.', code='cancelled')
+        super().__init__('Sync canceled. Previously imported matches remain saved.', code='cancelled')
 
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        raise RiotError('Redirect API rifiutato: le credenziali non vengono inoltrate.', code='redirect')
+        raise RiotError('API redirect rejected. Credentials were not forwarded.', code='redirect')
 
 
 def canonical_platform(value):
     if not isinstance(value, str):
-        raise ValueError('Server Riot non valido.')
+        raise ValueError('Invalid Riot server.')
     p = value.strip().upper()
     p = PLATFORM_ALIASES.get(p, p)
     if p not in PLATFORM_REGIONS:
-        raise ValueError('Server non supportato: seleziona un server presente nella configurazione.')
+        raise ValueError('Unsupported server. Choose a server listed in the configuration.')
     return p
 
 
@@ -166,9 +166,9 @@ def _shared_limiter(api_key):
 
 def _text_segment(value, label, max_length=512):
     if not isinstance(value, str) or not value.strip() or len(value) > max_length:
-        raise ValueError(label+' mancante o non valido.')
+        raise ValueError(label+' is missing or invalid.')
     if any(ord(c) < 32 or ord(c) == 127 for c in value):
-        raise ValueError(label+' contiene caratteri non validi.')
+        raise ValueError(label+' contains invalid characters.')
     return quote(value.strip(), safe='')
 
 
@@ -191,13 +191,13 @@ class RiotClient:
     def __init__(self, api_key, timeout=20, *, opener=None, limiter=None,
                  cancel=None, retries=2, max_retry_wait=120, sleeper=time.sleep):
         if not isinstance(api_key, str) or not api_key.strip() or len(api_key) > 1024:
-            raise ValueError('Chiave API Riot mancante o non valida.')
+            raise ValueError('Riot API key missing or invalid.')
         if any(ord(c) < 33 or ord(c) > 126 for c in api_key.strip()):
-            raise ValueError('Chiave API Riot non valida.')
+            raise ValueError('Invalid Riot API key.')
         if not isinstance(timeout, (int, float)) or not 1 <= timeout <= 120:
-            raise ValueError('Timeout non valido.')
+            raise ValueError('Invalid timeout.')
         if type(retries) is not int or not 0 <= retries <= 5:
-            raise ValueError('Numero di tentativi non valido.')
+            raise ValueError('Invalid retry count.')
         self._api_key = api_key.strip()
         self.timeout, self.cancel, self.retries = timeout, cancel, retries
         self.max_retry_wait, self.sleeper = max_retry_wait, sleeper
@@ -212,7 +212,7 @@ class RiotClient:
         allowed = {p.lower()+'.api.riotgames.com' for p in PLATFORM_REGIONS}
         allowed.update(r+'.api.riotgames.com' for r in PLATFORM_REGIONS.values())
         if host not in allowed or not path.startswith('/') or '://' in path or '\\' in path:
-            raise ValueError('Destinazione API non consentita.')
+            raise ValueError('API destination not allowed.')
         url = 'https://'+host+path
         for attempt in range(self.retries+1):
             self.limiter.before(method, self.cancel)
@@ -224,47 +224,47 @@ class RiotClient:
                 with self.opener.open(req, timeout=self.timeout) as response:
                     final_url = response.geturl() if hasattr(response, 'geturl') else url
                     if final_url != url:
-                        raise RiotError('Redirect API rifiutato.', code='redirect')
+                        raise RiotError('API redirect rejected.', code='redirect')
                     self.limiter.observe(getattr(response, 'headers', {}), method)
                     raw = response.read(MAX_BODY+1)
                     if len(raw) > MAX_BODY:
-                        raise RiotError('Risposta Riot troppo grande.', code='invalid_response')
+                        raise RiotError('Riot response too large.', code='invalid_response')
                 try:
                     value = json.loads(raw)
                 except (ValueError, UnicodeError):
-                    raise RiotError('Risposta Riot non valida.', code='invalid_response') from None
+                    raise RiotError('Invalid Riot response.', code='invalid_response') from None
                 _check_cancel(self.cancel)
                 return value
             except HTTPError as exc:
                 self.limiter.observe(exc.headers, method)
                 status = exc.code
                 if status == 401:
-                    raise RiotError('HTTP 401: autenticazione non accettata. Verifica la chiave corrente nel Developer Portal; il codice da solo non identifica la causa.', code='authorization', status=401) from None
+                    raise RiotError('HTTP 401: authentication failed. Verify the current key in the Developer Portal. The status code alone cannot identify the cause.', code='authorization', status=401) from None
                 if status == 403:
-                    raise RiotError('HTTP 403: accesso alla risorsa rifiutato. Il codice da solo non distingue problemi di chiave, permessi o risorsa richiesta.', code='authorization', status=403) from None
+                    raise RiotError('HTTP 403: access denied. The status code alone cannot distinguish key, permission or resource issues.', code='authorization', status=403) from None
                 if status == 404:
-                    raise RiotError('Risorsa Riot non trovata: verifica account, server o disponibilità dello storico.', code='not_found', status=404) from None
+                    raise RiotError('Riot resource not found. Check the account, server or history availability.', code='not_found', status=404) from None
                 if 300 <= status < 400:
-                    raise RiotError('Redirect API rifiutato.', code='redirect', status=status) from None
+                    raise RiotError('API redirect rejected.', code='redirect', status=status) from None
                 if status == 429:
                     wait = _retry_after(exc.headers, 5)
                     self.limiter.defer(wait)
                     if attempt >= self.retries or wait > self.max_retry_wait:
-                        raise RiotError('Limite Riot raggiunto: attendi la finestra indicata prima di riprovare.', code='rate_limited', status=status, retry_after=wait) from None
+                        raise RiotError('Riot rate limit reached. Wait for the indicated interval before retrying.', code='rate_limited', status=status, retry_after=wait) from None
                     _interruptible_sleep(wait, self.cancel, self.sleeper)
                     continue
                 if status >= 500:
                     if attempt < self.retries:
                         _interruptible_sleep(min(2**attempt*2, 8), self.cancel, self.sleeper)
                         continue
-                    raise RiotError('Servizio Riot temporaneamente indisponibile.', code='unavailable', status=status) from None
-                raise RiotError('Richiesta Riot rifiutata (HTTP '+str(status)+').', status=status) from None
+                    raise RiotError('Riot service temporarily unavailable.', code='unavailable', status=status) from None
+                raise RiotError('Riot request rejected (HTTP '+str(status)+').', status=status) from None
             except (URLError, TimeoutError, OSError):
                 if attempt < self.retries:
                     _interruptible_sleep(min(2**attempt, 4), self.cancel, self.sleeper)
                     continue
-                raise RiotError('Connessione sicura alle API Riot non riuscita.', code='network') from None
-        raise RiotError('Richiesta Riot non completata.')
+                raise RiotError('Unable to establish a secure connection to the Riot API.', code='network') from None
+        raise RiotError('Riot request did not complete.')
 
     @staticmethod
     def _routing(platform):
@@ -275,10 +275,10 @@ class RiotClient:
         """One public ladder page; identifiers used only for match history lookup."""
         platform=canonical_platform(platform)
         if tier not in ('IRON','BRONZE','SILVER','GOLD','PLATINUM','EMERALD','DIAMOND') or division not in ('I','II','III','IV') or type(page) is not int or not 1<=page<=1000:
-            raise ValueError('Fascia, divisione o pagina ranked non valida.')
+            raise ValueError('Invalid ranked tier, division or page.')
         result=self._get(platform.lower()+'.api.riotgames.com', '/lol/league/v4/entries/RANKED_SOLO_5x5/'+tier+'/'+division+'?'+urlencode({'page':page}), 'ranked_entries')
         if not isinstance(result,list) or any(not isinstance(x,dict) for x in result):
-            raise RiotError('Pagina ranked non valida.',code='invalid_response')
+            raise RiotError('Invalid ranked page.',code='invalid_response')
         return result
 
     def resolve_account(self, game_name, tag_line, platform):
@@ -286,40 +286,40 @@ class RiotClient:
         # ACCOUNT-V1 is served on the three account clusters; SEA uses Asia.
         if PLATFORM_REGIONS[platform] == 'sea':
             host = 'asia.api.riotgames.com'
-        name = _text_segment(game_name, 'Nome Riot', 100)
-        tag = _text_segment(tag_line, 'Tag Riot', 50)
+        name = _text_segment(game_name, 'Riot name', 100)
+        tag = _text_segment(tag_line, 'Riot tag', 50)
         result = self._get(host, '/riot/account/v1/accounts/by-riot-id/'+name+'/'+tag, 'account')
         if not isinstance(result, dict) or not isinstance(result.get('puuid'), str) or not result['puuid']:
-            raise RiotError('Identificativo account assente nella risposta Riot.', code='invalid_response')
+            raise RiotError('Riot response is missing the account identifier.', code='invalid_response')
         return result
 
     def match_ids(self, puuid, platform, start=0, count=100, queue=420, start_time=None, end_time=None):
         _, host = self._routing(platform)
         if type(start) is not int or start < 0 or type(count) is not int or not 1 <= count <= 100:
-            raise ValueError('Paginazione non valida: start non negativo e count tra 1 e 100.')
+            raise ValueError('Invalid pagination. Start must be nonnegative and count must be between 1 and 100.')
         if type(queue) is not int or queue < 0:
-            raise ValueError('Coda non valida.')
+            raise ValueError('Invalid queue.')
         params = {'start': start, 'count': count, 'queue': queue}
         for key, value in (('startTime', start_time), ('endTime', end_time)):
             if value is not None:
                 if type(value) is not int or value < 0:
-                    raise ValueError('Intervallo temporale non valido.')
+                    raise ValueError('Invalid time range.')
                 params[key] = value
         if start_time is not None and end_time is not None and start_time > end_time:
-            raise ValueError('Intervallo temporale invertito.')
+            raise ValueError('The time range ends before it starts.')
         value = self._get(host, '/lol/match/v5/matches/by-puuid/'+_text_segment(puuid, 'PUUID')+'/ids?'+urlencode(params), 'match_ids')
         if not isinstance(value, list) or len(value) > count or any(not isinstance(v, str) or not re.fullmatch(r'[A-Z0-9]+_[0-9]+', v) for v in value):
-            raise RiotError('Elenco partite Riot non valido.', code='invalid_response')
+            raise RiotError('Invalid Riot match list.', code='invalid_response')
         return value
 
     def _match_resource(self, match_id, platform, timeline=False):
         _, host = self._routing(platform)
         if not isinstance(match_id, str) or not re.fullmatch(r'[A-Z0-9]+_[0-9]+', match_id):
-            raise ValueError('ID partita non valido.')
+            raise ValueError('Invalid match ID.')
         result = self._get(host, '/lol/match/v5/matches/'+match_id+('/timeline' if timeline else ''), 'timeline' if timeline else 'match')
         if (not isinstance(result, dict) or not isinstance(result.get('metadata'), dict)
                 or result['metadata'].get('matchId') != match_id):
-            raise RiotError('Risposta Riot riferita a una partita diversa o incompleta.', code='invalid_response')
+            raise RiotError('Riot returned an incomplete or different match.', code='invalid_response')
         return result
 
     def match(self, match_id, platform):
@@ -332,7 +332,7 @@ class RiotClient:
         platform = canonical_platform(platform)
         result = self._get(platform.lower()+'.api.riotgames.com', '/lol/champion-mastery/v4/champion-masteries/by-puuid/'+_text_segment(puuid, 'PUUID'), 'mastery')
         if not isinstance(result, list) or any(not isinstance(v, dict) for v in result):
-            raise RiotError('Risposta maestria Riot non valida.', code='invalid_response')
+            raise RiotError('Invalid Riot mastery response.', code='invalid_response')
         return result
 
 
@@ -346,12 +346,12 @@ def sync_player(store, player_id, api_key, max_matches=100, with_timelines=True,
     enrichment. No claim is made that the service exposes lifetime history.
     """
     if type(max_matches) is not int or not 1 <= max_matches <= 10_000:
-        raise ValueError('Il lotto deve contenere da 1 a 10000 partite.')
+        raise ValueError('The batch must contain 1 to 10,000 matches.')
     if type(start) is not int or start < 0 or type(with_timelines) is not bool:
-        raise ValueError('Opzioni di sincronizzazione non valide.')
+        raise ValueError('Invalid sync options.')
     anchor = int(time.time()) if end_time is None else end_time
     if type(anchor) is not int or anchor < 0:
-        raise ValueError('Limite temporale non valido.')
+        raise ValueError('Invalid time cutoff.')
     player = store.get_player(player_id)
     api = client or RiotClient(api_key, cancel=cancel)
     platform = canonical_platform(player.get('platform', 'EUW1'))
@@ -382,7 +382,7 @@ def sync_player(store, player_id, api_key, max_matches=100, with_timelines=True,
                for previous_stage, previous, previous_match in reported_errors):
             return
         item = {'stage': stage, 'code': getattr(exc, 'code', 'invalid_data'),
-                'message': str(exc) if isinstance(exc, RiotError) else 'Dati della partita non validi o non compatibili con il profilo.'}
+                'message': str(exc) if isinstance(exc, RiotError) else 'Match data is invalid or incompatible with the profile.'}
         status = getattr(exc, 'status', None)
         if isinstance(exc, RiotError) and type(status) is int:
             item['http_status'] = status
@@ -402,10 +402,10 @@ def sync_player(store, player_id, api_key, max_matches=100, with_timelines=True,
         counts=report['matchup_archive'];counts[status]=counts.get(status,0)+1
     try:
         _check_cancel(cancel)
-        emit('account', 'Verifica dell’account Riot…')
+        emit('account', 'Verifying Riot account…')
         account = api.resolve_account(player['game_name'], player['tag_line'], platform)
         if player.get('puuid') and player['puuid'] != account['puuid']:
-            raise RiotError('Questo Riot ID identifica un altro account. Crea un profilo separato per non mescolare lo storico.', code='account_changed')
+            raise RiotError('This Riot ID identifies another account. Create a separate profile to keep histories separate.', code='account_changed')
         updated = dict(player, puuid=account['puuid'], platform=platform,
                        game_name=account.get('gameName', player['game_name']),
                        tag_line=account.get('tagLine', player['tag_line']))
@@ -425,7 +425,7 @@ def sync_player(store, player_id, api_key, max_matches=100, with_timelines=True,
             _check_cancel(cancel)
             count = min(100, max_matches-report['scanned'])
             current_stage, current_match_id = 'history', None
-            emit('history', 'Lettura della cronologia disponibile…')
+            emit('history', 'Reading available match history…')
             ids = api.match_ids(account['puuid'], platform, start=cursor, count=count,
                                 queue=queue, end_time=anchor)
             # Until a history request succeeds, pagination coverage is unknown.
@@ -462,7 +462,7 @@ def sync_player(store, player_id, api_key, max_matches=100, with_timelines=True,
                 if old and not recheck_context and (not with_timelines or (old.get('has_timeline') is True and not recheck_lane)):
                     report['duplicates'] += 1
                     archive_record(old,old=True)
-                    emit('import', 'Partita già presente; nessun duplicato creato.')
+                    emit('import', 'Match already present. No duplicate was created.')
                     continue
                 try:
                     current_stage, current_match_id = 'match', match_id
@@ -510,7 +510,7 @@ def sync_player(store, player_id, api_key, max_matches=100, with_timelines=True,
                         auto_checked.add(match_id)
                         if hasattr(store, 'set_setting'):
                             store.set_setting(auto_check_key, sorted(auto_checked))
-                    emit('import', 'Elaborata partita '+str(report['scanned'])+' di '+str(max_matches)+'.')
+                    emit('import', 'Processed match '+str(report['scanned'])+' of '+str(max_matches)+'.')
                 except SyncCancelled:
                     # The request may have been cancelled after the offset was
                     # advanced but before the match was imported.
@@ -530,7 +530,7 @@ def sync_player(store, player_id, api_key, max_matches=100, with_timelines=True,
                 break
         _check_cancel(cancel)
         current_stage, current_match_id = 'mastery', None
-        emit('mastery', 'Aggiornamento dell’esperienza storica…')
+        emit('mastery', 'Updating historical experience…')
         try:
             store.save_mastery(player_id, api.mastery(account['puuid'], platform))
             report['mastery_updated'] = True
@@ -555,17 +555,18 @@ def sync_player(store, player_id, api_key, max_matches=100, with_timelines=True,
         report['status'] = 'partial' if report['scanned'] else 'error'
     report['coverage'] = store.coverage(player_id)
     if report['matchup_archive'].get('archive_error'):
-        report['warnings'].append('Alcune partite personali sono state salvate, ma non il contesto nell’archivio matchup. Consulta matchup_archive.')
+        report['warnings'].append('Some personal matches were saved without their matchup archive context. See matchup_archive.')
     if report['lane15_missing'] or report['lane15_partial']:
         report['warnings'].append(
-            f"Metriche corsia a 15′ assenti in {report['lane15_missing']} e parziali in "
-            f"{report['lane15_partial']} partite idonee con timeline scaricata. "
-            "I dati mancanti non sono stati stimati; controlla la copertura.")
+            f"Minute-15 lane metrics are missing in {report['lane15_missing']} and are partial in "
+            f"{report['lane15_partial']} eligible games with downloaded timelines. "
+            "Missing values were not estimated. Check coverage."
+        )
     if report['more_possible']:
-        report['warnings'].append('Lotto limitato: potrebbero esistere partite più vecchie. La copertura non rappresenta l’intera carriera.')
+        report['warnings'].append('Batch limit reached. Older games may exist, so coverage may be incomplete.')
     elif report['more_possible'] is None:
-        report['warnings'].append('Cronologia non verificata: la disponibilità di partite più vecchie è sconosciuta.')
-    emit('done', 'Sincronizzazione '+report['status']+'.')
+        report['warnings'].append('History unverified. It is unclear whether older games are available.')
+    emit('done', 'Sync '+report['status']+'.')
     return report
 
 
@@ -595,7 +596,7 @@ def backfill_timeline_15(store, player_id, api_key, max_matches=100,
     Success and no-data attempts are tracked per player, and can be resumed.
     """
     if type(max_matches) is not int or not 1 <= max_matches <= 1000:
-        raise ValueError('Il lotto di riparazione deve contenere da 1 a 1000 partite.')
+        raise ValueError('The backfill batch must contain 1 to 1,000 games.')
     player = store.get_player(player_id)
     platform = canonical_platform(player['platform'])
     api = client or RiotClient(api_key, cancel=cancel)
@@ -610,7 +611,7 @@ def backfill_timeline_15(store, player_id, api_key, max_matches=100,
     report = {'status': 'running', 'scanned': 0, 'updated_timeline': 0,
               'still_missing': 0, 'skipped': 0, 'errors': [],
               'candidates': len(outstanding), 'selected': len(selected),
-              'remaining': len(outstanding), 'source': 'Riot Match-V5 · recupero dati corsia'}
+              'remaining': len(outstanding), 'source': 'Riot Match-V5 · lane data backfill'}
     retryable = {'authorization', 'rate_limited', 'network', 'unavailable'}
 
     def emit(message):
@@ -620,7 +621,7 @@ def backfill_timeline_15(store, player_id, api_key, max_matches=100,
 
     def err(stage, exc, mid=None):
         item = {'stage': stage, 'code': getattr(exc, 'code', 'invalid_data'),
-                'message': str(exc) if isinstance(exc, RiotError) else 'Dati non validi nella partita.'}
+                'message': str(exc) if isinstance(exc, RiotError) else 'Invalid match data.'}
         if isinstance(exc, RiotError) and type(exc.status) is int:
             item['http_status'] = exc.status
         # Match IDs are not credentials; keep only for local error diagnostics.
@@ -636,7 +637,7 @@ def backfill_timeline_15(store, player_id, api_key, max_matches=100,
         for row in selected:
             _check_cancel(cancel)
             mid = row['match_id']
-            emit('Recupero delle metriche di corsia…')
+            emit('Backfilling lane metrics…')
             try:
                 match = api.match(mid, platform)
                 timeline = api.timeline(mid, platform)
@@ -670,5 +671,5 @@ def backfill_timeline_15(store, player_id, api_key, max_matches=100,
     report['remaining'] = max(0, len(outstanding) - len(selected)) + sum(
         1 for row in selected if row['match_id'] not in checked)
     report['coverage'] = store.coverage(player_id)
-    emit('Recupero concluso: ' + report['status'] + '.')
+    emit('Backfill complete: ' + report['status'] + '.')
     return report

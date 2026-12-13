@@ -8,44 +8,44 @@
   "validated_patch": null,
   "champion_count": 173,
   "weight_scale": {
-    "5": "Ipotesi di ruolo principale o flex forte",
-    "4": "Alternativa di ruolo esplicita",
-    "3": "Alternativa plausibile meno caratterizzante",
-    "2": "Opzione di nicchia da trattare con cautela",
-    "1": "Caso limite: non assegnare automaticamente alla bot lane",
-    "0": "Ruolo non revisionato per quel campione; nessuna assegnazione bot automatica"
+    "5": "Likely primary role or strong flex pick",
+    "4": "Explicit alternative role",
+    "3": "Plausible secondary alternative",
+    "2": "Niche option requiring caution",
+    "1": "Edge case. Do not assign automatically to bot lane.",
+    "0": "Role unreviewed for this champion. No automatic bot lane assignment."
   },
-  "methodology": "Pesi editoriali ordinali. Non sono frequenze di gioco, win rate o stime delle scelte reali degli avversari. I documenti Riot verificano identità, kit e alcuni ruoli dichiarati; non convalidano questi numeri. Il catalogo è ampio ma non esaustivo dei fuori ruolo e richiede manutenzione.",
+  "methodology": "Ordinal editorial weights. Riot documentation verifies identities, kits and some stated roles. Play rates, win rates and predicted opponent behavior are outside the scope of these weights. The catalog covers many off-role picks and requires maintenance.",
   "sources": [
     {
       "id": "catalogue",
       "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/it_IT/champion.json",
-      "purpose": "Identità e copertura dei 173 campioni; non frequenze per ruolo."
+      "purpose": "Identities and coverage of all 173 champions. Role frequencies are unavailable."
     },
     {
       "id": "champion_kits",
       "url": "https://www.leagueoflegends.com/it-it/champions/",
-      "purpose": "Riferimento ufficiale a identità e kit. I ruoli ordinali sono valutazioni editoriali, non statistiche estratte dalle pagine."
+      "purpose": "Official reference for identities and kits. Ordinal role weights are editorial judgments."
     },
     {
       "id": "locke_mid",
       "url": "https://www.leagueoflegends.com/en-gb/news/art-spotlight-for-locke/",
-      "purpose": "Riot presenta Locke anche come scelta per la corsia centrale; non valida gli altri pesi."
+      "purpose": "Riot presents Locke as a mid lane option. Other role weights are editorial."
     },
     {
       "id": "zaahen_roles",
       "url": "https://www.leagueoflegends.com/en-sg/news/game-updates/patch-26-3-notes/",
-      "purpose": "Riot descrive top e giungla come ruoli di Zaahen; i pesi restano editoriali."
+      "purpose": "Riot describes top and jungle as Zaahen’s roles. The weights are editorial."
     },
     {
       "id": "yunara_kit",
       "url": "https://www.leagueoflegends.com/en-us/champions/yunara/",
-      "purpose": "Kit ufficiale della tiratrice; il peso di corsia è editoriale."
+      "purpose": "Official marksman kit. The lane weight is editorial."
     },
     {
       "id": "senna_kit",
       "url": "https://www.leagueoflegends.com/en-gb/champions/senna/",
-      "purpose": "Riot classifica Senna support/tiratore; non rivela chi farmerà in una selezione."
+      "purpose": "Riot classifies Senna as support and marksman. Who will farm remains unknown during draft."
     }
   ],
   "champions": {
@@ -747,7 +747,7 @@
         "support": 5,
         "adc": 3
       },
-      "note": "La selezione dei campioni non rivela il farming; con Tahm Kench o altri tank può servire una correzione."
+      "note": "Draft picks leave farm allocation unknown. A correction may be needed with Tahm Kench or other tanks."
     },
     "Seraphine": {
       "weights": {

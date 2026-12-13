@@ -20,54 +20,54 @@ def load_knowledge(path: str | Path | None = None) -> dict:
 def validate_knowledge(data: dict) -> None:
     """Reject corrupt editorial inputs before they can influence a ranking."""
     if data.get('schema_version') != 1:
-        raise ValueError('Versione del database non supportata.')
+        raise ValueError('Unsupported database version.')
     ids = set()
     for c in data['champions']:
         if c['id'] in ids:
-            raise ValueError('ID campione duplicato.')
+            raise ValueError('Duplicate champion ID.')
         ids.add(c['id'])
         if set(c['traits']) != set(data['traits']):
-            raise ValueError('Tratti incompleti: ' + c['id'])
+            raise ValueError('Incomplete traits: ' + c['id'])
         for value in c['traits'].values():
             if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not 0 <= value <= 5:
-                raise ValueError('Tratto fuori scala: ' + c['id'])
+                raise ValueError('Trait out of range: ' + c['id'])
         if not c.get('roles') or any(role not in ('adc', 'apc', 'support') for role in c['roles']):
-            raise ValueError('Ruolo strategico non valido: '+c['id'])
+            raise ValueError('Invalid strategic role: '+c['id'])
         if 'difficulty' in c:
             for key in ('mechanical', 'decision'):
                 if type(c['difficulty'].get(key)) is not int or not 1 <= c['difficulty'][key] <= 5:
-                    raise ValueError('Difficoltà fuori scala: '+c['id'])
+                    raise ValueError('Difficulty out of range: '+c['id'])
     rule_ids, semantic_keys = set(), set()
     by_id = {c['id']: c for c in data['champions']}
     for kind in ('synergies', 'counters'):
         for r in data[kind]:
             if r['a'] not in ids or r['b'] not in ids or r['a'] == r['b']:
-                raise ValueError('Regola riferita a campione sconosciuto o a se stesso.')
+                raise ValueError('A rule references an unknown champion or the same champion twice.')
             if r['id'] in rule_ids:
-                raise ValueError('ID regola duplicato.')
+                raise ValueError('Duplicate rule ID.')
             rule_ids.add(r['id'])
             value = r['weight']
             if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not 0 <= value <= 8:
-                raise ValueError('Peso della regola non valido.')
+                raise ValueError('Invalid rule weight.')
             if kind == 'synergies' and (not set(by_id[r['a']]['roles']) & {'adc', 'apc'} or 'support' not in by_id[r['b']]['roles']):
-                raise ValueError('La sinergia deve collegare carry e support.')
+                raise ValueError('Synergy must connect a carry and a support.')
             if data.get('knowledge_version'):
                 families = ('engage', 'poke', 'protect') if kind == 'synergies' else ('catch', 'poke')
                 if r.get('family') not in families:
-                    raise ValueError('Famiglia della regola non valida.')
+                    raise ValueError('Invalid rule family.')
                 key = (kind, r['a'], r['b'], r['family'])
                 if key in semantic_keys:
-                    raise ValueError('Regola duplicata per coppia e famiglia.')
+                    raise ValueError('Duplicate rule for the same pair and family.')
                 semantic_keys.add(key)
                 for field in ('text', 'caution', 'phase', 'reviewed_at', 'status'):
                     if not isinstance(r.get(field), str) or not r[field].strip():
-                        raise ValueError('Regola senza '+field+'.')
+                        raise ValueError('Rule missing '+field+'.')
                 for field in ('conditions', 'abilities', 'sources'):
                     if not isinstance(r.get(field), list) or not r[field] or any(not isinstance(x, str) or not x.strip() for x in r[field]):
-                        raise ValueError('Regola senza '+field+'.')
+                        raise ValueError('Rule missing '+field+'.')
     for value in data['weights'].values():
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
-            raise ValueError('Peso del motore non valido.')
+            raise ValueError('Invalid engine weight.')
 
 
 def rounded(value: float) -> float:
@@ -107,44 +107,44 @@ class Engine:
                 'synergy_pairs_without_specific_review': combinations-len(reviewed),
                 'difficulty_profiles': sum('difficulty' in c for c in self.champs.values()),
                 'metadata': self.data['metadata'],
-                'notice': 'Le regole sono interpretazioni condizionate del kit. Assenza di regola specifica significa confronto non revisionato, non parità. Nessun win rate globale incluso.'}
+                'notice': 'Rules are conditional interpretations of champion kits. Pairings without a specific rule are unreviewed. Global win rates are not included.'}
 
     def normalize(self, draft: dict[str, Any]) -> dict:
         d = {'mode':'duo', 'enemy_adc':None, 'enemy_support':None,
              'ally_adc':None, 'ally_support':None, 'bans':[], 'taken':[],
              'adc_pool':[], 'support_pool':[], 'include_apc':False, 'goal':'balanced'}
         if draft.get('mastery_adc') or draft.get('mastery_support'):
-            raise ValueError('I voti manuali di padronanza non sono supportati. Usa il profilo automatico.')
+            raise ValueError('Manual proficiency ratings are unsupported. Use the automatic profile.')
         d.update({k:v for k,v in draft.items() if k not in ('mastery_adc','mastery_support')})
         if d['mode'] not in ('adc','support','duo'):
-            raise ValueError('Modalità non valida.')
+            raise ValueError('Invalid mode.')
         if type(d['include_apc']) is not bool:
-            raise ValueError('include_apc deve essere booleano.')
+            raise ValueError('include_apc must be a boolean.')
         if d['goal'] not in ('balanced','lane','safe','scale'):
-            raise ValueError('Obiettivo non valido.')
+            raise ValueError('Invalid objective.')
         # The role being recommended cannot also be fixed.
         if d['mode'] == 'adc': d['ally_adc'] = None
         if d['mode'] == 'support': d['ally_support'] = None
         for key in ('enemy_adc','enemy_support','ally_adc','ally_support'):
             d[key] = d[key] or None
             if d[key] and d[key] not in self.official:
-                raise ValueError('Campione non presente nel catalogo: ' + str(d[key]))
+                raise ValueError('Champion missing from catalog: ' + str(d[key]))
         fixed = [d[k] for k in ('enemy_adc','enemy_support','ally_adc','ally_support') if d[k]]
         if len(set(fixed)) != len(fixed):
-            raise ValueError('Lo stesso campione occupa più di uno slot.')
+            raise ValueError('The same champion occupies multiple slots.')
         for key in ('bans','taken','adc_pool','support_pool'):
-            if not isinstance(d[key], list): raise ValueError('Lista non valida: ' + key)
-            if any(x not in (self.official if key in ('bans','taken') else self.champs) for x in d[key]): raise ValueError('Campione sconosciuto in ' + key)
+            if not isinstance(d[key], list): raise ValueError('Invalid list: ' + key)
+            if any(x not in (self.official if key in ('bans','taken') else self.champs) for x in d[key]): raise ValueError('Unknown champion in ' + key)
             d[key] = list(dict.fromkeys(d[key]))
         if set(fixed) & set(d['bans']):
-            raise ValueError('Un campione selezionato è anche bannato.')
+            raise ValueError('A selected champion is also banned.')
         for key in ('ally_adc','ally_support'):
             if d[key] and d[key] not in self.champs:
-                raise ValueError('Scheda strategica alleata non disponibile: '+d[key])
+                raise ValueError('Allied strategic profile unavailable: '+d[key])
         if d['ally_adc'] and not any(r in self.champs[d['ally_adc']]['roles'] for r in ('adc','apc')):
-            raise ValueError('Il carry bloccato non ha un profilo carry nel catalogo.')
+            raise ValueError('The locked carry has no carry profile in the catalog.')
         if d['ally_support'] and 'support' not in self.champs[d['ally_support']]['roles']:
-            raise ValueError('Il support bloccato non ha un profilo support nel catalogo.')
+            raise ValueError('The locked support has no support profile in the catalog.')
         return d
 
     def _duel(self, x: dict, y: dict, weight: float) -> tuple[float, float]:
@@ -169,33 +169,33 @@ class Engine:
             for enemy in enemies:
                 t = enemy['traits']
                 if max(t['engage'],t['cc']) >= 4 and max(A['traits']['mobility'],A['traits']['safety']) <= 2:
-                    factors.append({'kind':'positioning','demand':'alta','against':enemy['id'],
-                                    'detail':'Carry con poche vie di fuga contro i controlli di '+enemy['name']+': serve conservare distanza e protezione.'})
+                    factors.append({'kind':'positioning','demand':'high','against':enemy['id'],
+                                    'detail':'Limited escape options against crowd control from '+enemy['name']+': maintain distance and stay within reach of your peel.'})
             if enemies and max(x['traits']['poke'] for x in enemies) >= 4 and A['traits']['reach'] <= 2:
-                factors.append({'kind':'lane_access','demand':'alta',
-                                'detail':'Portata ridotta contro pressione a distanza: farm e ingresso richiedono gestione di wave e risorse.'})
+                factors.append({'kind':'lane_access','demand':'high',
+                                'detail':'Short range into ranged pressure makes farming and engaging depend on wave and resource management.'})
         for r in rules:
             if r['direction']=='adverse':
-                factors.append({'kind':'counter_timing','demand':'alta' if r.get('execution',3)>=4 else 'media',
+                factors.append({'kind':'counter_timing','demand':'high' if r.get('execution',3)>=4 else 'medium',
                                 'rule_id':r['id'],'detail':r['text']+' '+r['caution'],
                                 'conditions':r.get('conditions',[])})
         complete = all(x is not None for x in (A,S,E,F))
         if not enemies:
-            label = 'non valutabile'
-        elif any(x['demand']=='alta' for x in factors):
-            label = 'richieste elevate'
+            label = 'Unavailable'
+        elif any(x['demand']=='high' for x in factors):
+            label = 'High execution demands'
         elif factors:
-            label = 'richieste specifiche'
+            label = 'Specific execution demands'
         else:
-            label = 'nessuna criticità specifica rilevata'
+            label = 'No specific issues identified'
         synergies = [r for r in rules if r['direction']=='synergy']
         coordination = max((r.get('coordination',3) for r in synergies), default=None)
         return {'champions':champions,
-                'coordination':{'level':coordination,'scale':'1–5 editoriale',
+                'coordination':{'level':coordination,'scale':'Editorial scale of 1–5',
                                 'status':'reviewed_conditionally' if coordination is not None else 'not_reviewed'},
                 'matchup':{'label':label,'draft_complete':complete,'factors':factors,
-                           'notice':'Richieste del matchup inferite dai kit; non misurano probabilità di vittoria o abilità personale. Draft incompleto: possono mancare altre minacce.' if not complete else
-                                    'Richieste del matchup inferite dai kit; nessuna criticità rilevata non significa corsia facile.'},
+                           'notice':'Matchup demands are inferred from champion kits and cannot measure win odds or personal skill. An incomplete draft can hide additional threats.' if not complete else
+                                    'Matchup demands are inferred from champion kits. An unflagged matchup can still be difficult.'},
                 'changes_score':False}
 
     def score(self, adc_id: str | None, support_id: str | None, d: dict) -> dict:
@@ -207,28 +207,28 @@ class Engine:
         mechanic_terms = []
         pair_rules = [r for r in self.data['synergies'] if adc_id == r['a'] and support_id == r['b']]
         for r in pair_rules:
-            mechanic_terms.append((r, r['weight'], 'Sinergia specifica', 'synergy'))
+            mechanic_terms.append((r, r['weight'], 'Specific synergy', 'synergy'))
         ours_ids = {x for x in (adc_id,support_id) if x}
         enemy_ids = {x for x in (d['enemy_adc'],d['enemy_support']) if x}
         counter_rules = []
         for r in self.data['counters']:
             if r['a'] in ours_ids and r['b'] in enemy_ids:
-                mechanic_terms.append((r,r['weight'],'Interazione favorevole','favorable'))
+                mechanic_terms.append((r,r['weight'],'Favorable interaction','favorable'))
                 counter_rules.append(r)
             if r['b'] in ours_ids and r['a'] in enemy_ids:
-                mechanic_terms.append((r,-r['weight'],'Interazione avversaria','adverse'))
+                mechanic_terms.append((r,-r['weight'],'Enemy interaction','adverse'))
                 counter_rules.append(r)
         def generic_synergy(family: str, label: str, points: float, detail: str) -> None:
             replaced = [r['id'] for r in pair_rules if r.get('family') == family]
             add('synergy', label, points,detail,
                 family=family, overlap_with=replaced, replaced_by=[], generic_points=rounded(points))
         if A and S:
-            generic_synergy('engage','Ingaggio e seguito',self.w['synergy_engage']*s['engage']*a['follow']/25-2,
-                'Ipotesi: un ingresso è più sfruttabile se il carry può seguirlo.')
-            generic_synergy('poke','Poke coordinato',self.w['synergy_poke']*a['poke']*s['poke']/25-1,
-                'Ipotesi: pressione a distanza coerente; ignora precisione e risorse reali.')
-            generic_synergy('protect','Protezione del carry',self.w['synergy_protect']*a['scale']*(s['peel']+s['buff']+s['sustain'])/75-1.5,
-                'Ipotesi: protezione e potenziamenti aiutano a realizzare lo scaling.')
+            generic_synergy('engage','Engage and follow-up',self.w['synergy_engage']*s['engage']*a['follow']/25-2,
+                'The carry can make better use of an engage when they can follow up.')
+            generic_synergy('poke','Coordinated poke',self.w['synergy_poke']*a['poke']*s['poke']/25-1,
+                'Assumes compatible ranged pressure. Accuracy and available resources can affect the outcome.')
+            generic_synergy('protect','Carry protection',self.w['synergy_protect']*a['scale']*(s['peel']+s['buff']+s['sustain'])/75-1.5,
+                'Protection and buffs can give the carry time to scale.')
         for our_slot, ours in (('carry',A),('support',S)):
             for their_slot, theirs in (('carry',E),('support',F)):
                 if not ours or not theirs: continue
@@ -236,24 +236,24 @@ class Engine:
                 pressure, catch = self._duel(ours,theirs,weight)
                 tag = ours['name']+' / '+theirs['name']
                 for family, label, points, detail in (
-                    ('poke','Distanza e pressione · '+tag,pressure,'Confronto euristico di poke, portata e sustain; non misura il win rate.'),
-                    ('catch','Accesso e difesa · '+tag,catch,'Confronto euristico di ingaggio, controlli, mobilità e autonomia difensiva.')):
+                    ('poke','Range and pressure · '+tag,pressure,'Heuristic comparison of poke, range and sustain. It does not measure win rate.'),
+                    ('catch','Target access and defense · '+tag,catch,'Heuristic comparison of engage, crowd control, mobility and self-protection.')):
                     replaced = [r['id'] for r in counter_rules
                                 if {r['a'],r['b']} == {ours['id'],theirs['id']} and r.get('family') == family]
                     add('matchup',label,points,detail,
                         family=family, champions=[ours['id'],theirs['id']], overlap_with=replaced, replaced_by=[],
                         generic_points=rounded(points))
         if A and E:
-            add('lane','Gestione wave', self.w['wave']*(a['wave']-e['wave'])/5,
-                'Solo profilo del carry: non include mana, livello, support e stato della wave.')
+            add('lane','Wave management', self.w['wave']*(a['wave']-e['wave'])/5,
+                'Based on the carry alone. Mana, level, support and wave state are outside this comparison.')
         if A and S and E and F:
             own = s['engage']*a['burst']/25*(1-f['peel']/10)
             opp = f['engage']*e['burst']/25*(1-s['peel']/10)
-            add('lane','Finestra di all-in della coppia',self.w['pair_allin']*(own-opp),
-                'Valuta insieme i quattro profili, senza assumere che la combo venga eseguita.')
+            add('lane','Duo all-in window',self.w['pair_allin']*(own-opp),
+                'Compares all four champion profiles without assuming the combo lands.')
             sustain = (s['sustain']*(e['poke']+f['poke'])-f['sustain']*(a['poke']+s['poke']))/50
-            add('lane','Sustain contro il poke',self.w['sustain_vs_poke']*sustain,
-                'Le cure non sono infinite e non risolvono automaticamente il controllo della wave.')
+            add('lane','Sustain against poke',self.w['sustain_vs_poke']*sustain,
+                'Healing is limited and cannot secure wave control by itself.')
         # Limit the total ABSOLUTE budget so large rule coverage cannot dominate.
         absolute = sum(abs(p) for _,p,_,_ in mechanic_terms)
         factor = min(1,self.w['mechanics_cap']/absolute) if absolute else 1
@@ -267,7 +267,7 @@ class Engine:
         rule_evidence = []
         for i,(r,points,label,direction) in enumerate(mechanic_terms):
             applied = (1 if points >= 0 else -1)*cents[i]/100
-            detail = r['text']+' Condizioni: '+'; '.join(r.get('conditions', []))+'. '+r['caution']
+            detail = r['text']+' Conditions: '+'; '.join(r.get('conditions', []))+'. '+r['caution']
             add('mechanics',label,applied,detail,r['sources'],rule_id=r['id'],family=r.get('family'),
                 phase=r.get('phase'),conditions=r.get('conditions',[]),requested_points=points,
                 evidence=r.get('evidence'),validated_patch=r.get('validated_patch'))
@@ -289,38 +289,38 @@ class Engine:
                 term['points'] = rounded(generic - math.copysign(overlap,generic))
                 term['overlap_points'] = rounded(math.copysign(overlap,generic))
                 term['replaced_by'] = overlapping
-                term['detail'] += ' La quota dello stesso segno già rappresentata dalle regole specifiche è conteggiata una sola volta.'
+                term['detail'] += ' A generic contribution with the same sign as a specific rule is counted once.'
         own = [x['traits'] for x in (A,S) if x]
         enemy = [x['traits'] for x in (E,F) if x]
         def mean(items: list, key: str) -> float:
             return sum(x[key] for x in items)/len(items)
         if d['goal']=='lane':
-            add('goal','Priorità: pressione in corsia',2*(mean(own,'poke')+mean(own,'burst')+mean(own,'wave'))/15-1,
-                'Preferenza impostata, non probabilità di vincere la lane.')
+            add('goal','Priority: lane pressure',2*(mean(own,'poke')+mean(own,'burst')+mean(own,'wave'))/15-1,
+                'This is your selected preference and does not indicate lane win odds.')
         elif d['goal']=='safe':
-            add('goal','Priorità: autonomia difensiva',3*mean(own,'safety')/5-1.5,
-                'Preferenza impostata; non equivale a sicurezza contro ogni matchup.')
+            add('goal','Priority: self-protection',3*mean(own,'safety')/5-1.5,
+                'This preference cannot guarantee safety in every matchup.')
         elif d['goal']=='scale':
-            add('goal','Priorità: crescita nel tempo',3*(mean(own,'scale')-2.5)/2.5,
-                'Preferenza impostata; la fase iniziale rimane valutata negli altri termini.')
+            add('goal','Priority: scaling',3*(mean(own,'scale')-2.5)/2.5,
+                'Your selected preference. Other terms still account for the early game.')
         raw = 50 + sum(t['points'] for t in terms)
         score = rounded(max(0,min(100,raw)))
-        if score != rounded(raw): add('limit','Limite della scala',score-raw)
+        if score != rounded(raw): add('limit','Score limit',score-raw)
         warnings = []
-        if not A or not S: warnings.append('Alleato non noto: sinergia e all-in di coppia non valutati.')
-        if not E or not F: warnings.append('Draft avversario incompleto: non è un counter definitivo.')
-        if not d['enemy_adc'] and not d['enemy_support']: warnings.append('Blind pick: nessun matchup avversario è stato valutato.')
+        if not A or not S: warnings.append('Unknown ally. Duo synergy and all-in potential were not evaluated.')
+        if not E or not F: warnings.append('Incomplete enemy draft. The counterpick is provisional.')
+        if not d['enemy_adc'] and not d['enemy_support']: warnings.append('Blind pick. No opposing matchup was evaluated.')
         for key in ('enemy_adc','enemy_support'):
             if d[key] and d[key] not in self.champs:
-                warnings.append('Scheda strategica non disponibile per '+self.official[d[key]]['name']+': quel confronto è omesso.')
+                warnings.append('Strategic profile unavailable for '+self.official[d[key]]['name']+': that comparison is omitted.')
         if any(x and ('apc' in x['roles']) and 'adc' not in x['roles'] for x in (A,)):
-            warnings.append('Carry AP/off-meta: profilo iniziale; frequenza e risultati non verificati.')
+            warnings.append('AP or off-meta carry with a preliminary profile. Play rate and results are unverified.')
         if A and S and a['safety']<=2 and s['peel']<=2:
-            warnings.append('Protezione limitata per un carry vulnerabile: attenzione agli ingressi.')
+            warnings.append('Limited protection for a vulnerable carry. Watch out for enemy engages.')
         if A and enemy and a['reach']<=2 and mean(enemy,'poke')>=3.5:
-            warnings.append('Carry a portata ridotta contro molto poke: raggiungere la distanza utile può essere difficile.')
+            warnings.append('Short-range carry against heavy poke. Getting into effective range can be difficult.')
         if A and S and not pair_rules:
-            warnings.append('Coppia senza regola di sinergia specifica revisionata: sono usati solo i tratti generici.')
+            warnings.append('This duo has no reviewed synergy rule. The score uses general champion traits.')
         comparisons = []
         for ours in (A,S):
             if not ours: continue
@@ -335,16 +335,16 @@ class Engine:
                     'specific_synergy':'reviewed' if pair_rules else ('not_reviewed' if A and S else 'ally_unknown'),
                     'reviewed_counter_pairs':sum(x['specific_review'] for x in comparisons),
                     'total_counter_pairs':len(comparisons),'counter_pairs':comparisons,
-                    'notice':'Nessuna regola specifica non significa matchup neutro; i contributi generici restano ipotesi editoriali.'}
+                    'notice':'Matchups without a specific rule still receive generic editorial contributions.'}
         return {'adc':adc_id,'support':support_id,'score':score,'terms':terms,'warnings':warnings,
                 'known_slots':sum(x is not None for x in (adc_id,support_id,d['enemy_adc'],d['enemy_support'])),
-                'evidence':'euristica non validata','match_samples':0,
+                'evidence':'Unvalidated heuristic','match_samples':0,
                 'difficulty':self._difficulty(A,S,E,F,rule_evidence),
                 'knowledge_coverage':coverage,'rule_evidence':rule_evidence,
                 'knowledge_version':self.data.get('knowledge_version',self.data['app_version'])}
 
     def recommend(self, draft: dict, limit: int = 8) -> dict:
-        if type(limit) is not int or limit < 1: raise ValueError('Il limite deve essere positivo.')
+        if type(limit) is not int or limit < 1: raise ValueError('The limit must be positive.')
         d = self.normalize(draft)
         unavailable = set(d['bans']+d['taken']+[x for x in (d['enemy_adc'],d['enemy_support']) if x])
         def pool(role: str) -> list[str]:
@@ -364,5 +364,5 @@ class Engine:
                 results.append(self.score(ai,si,d))
         results.sort(key=lambda r:(-r['score'],r['adc'] or '',r['support'] or ''))
         return {'evaluated':len(results),'results':results[:limit],
-                'notice':'Indice strategico euristico: non è win rate. I dati personali, se disponibili, sono elaborati separatamente.',
+                'notice':'The strategic score is a heuristic index. Available personal data is analyzed separately.',
                 'draft':d,'version':self.data['app_version']}

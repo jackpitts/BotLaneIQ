@@ -77,10 +77,10 @@ def _json(value: Any) -> str:
 
 def _text(value: Any, name: str, *, maximum: int = 128, empty: bool = False) -> str:
     if not isinstance(value, str):
-        raise ValueError(f"{name}: è richiesto un testo.")
+        raise ValueError(f"{name}: text required.")
     result = value.strip()
     if (not empty and not result) or len(result) > maximum or any(ord(c) < 32 for c in result):
-        raise ValueError(f"{name}: valore vuoto, troppo lungo o non valido.")
+        raise ValueError(f"{name}: empty, too long or invalid.")
     return result
 
 
@@ -89,15 +89,15 @@ def _number(obj: dict, key: str, *, nonnegative: bool = True) -> float | None:
     if value is None:
         return None
     if isinstance(value, bool) or not isinstance(value, (int, float)):
-        raise ValueError(f"Statistica non numerica: {key}.")
+        raise ValueError(f"Nonnumeric statistic: {key}.")
     if not math.isfinite(value) or (nonnegative and value < 0):
-        raise ValueError(f"Statistica fuori scala: {key}.")
+        raise ValueError(f"Statistic out of range: {key}.")
     return float(value)
 
 
 def _int(value: Any, name: str, *, minimum: int = 0) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or value < minimum:
-        raise ValueError(f"{name}: è richiesto un intero valido.")
+        raise ValueError(f"{name}: a valid integer is required.")
     return value
 
 
@@ -115,7 +115,7 @@ def _reject_secrets(value: Any) -> None:
         for key, child in value.items():
             normalized = str(key).lower().replace("-", "_")
             if any(part in normalized for part in ("password", "api_key", "apikey", "token", "authorization", "secret")):
-                raise ValueError("Credenziali e token non possono essere salvati nelle preferenze.")
+                raise ValueError("Credentials and tokens cannot be saved in preferences.")
             _reject_secrets(child)
     elif isinstance(value, list):
         for child in value:
@@ -124,15 +124,15 @@ def _reject_secrets(value: Any) -> None:
 
 def _times(info: dict) -> tuple[int, int, float]:
     start = info.get("gameStartTimestamp", info.get("gameCreation"))
-    start = _int(start, "Timestamp iniziale", minimum=1)
+    start = _int(start, "Start timestamp", minimum=1)
     raw = _number(info, "gameDuration")
     if raw is None or raw <= 0:
-        raise ValueError("Durata della partita assente o non valida.")
+        raise ValueError("Missing or invalid match duration.")
     end = info.get("gameEndTimestamp")
     if end is not None:
-        end = _int(end, "Timestamp finale", minimum=1)
+        end = _int(end, "End timestamp", minimum=1)
         if end <= start:
-            raise ValueError("L'orario finale precede l'inizio della partita.")
+            raise ValueError("The end time precedes the match start.")
     duration = raw
     # Old Match-V5 durations used milliseconds. Normalize only with timestamp
     # evidence, never by guessing solely from a large duration.
@@ -141,9 +141,9 @@ def _times(info: dict) -> tuple[int, int, float]:
         if raw > 86400 and abs(raw - elapsed_ms) <= max(5000, elapsed_ms * 0.05):
             duration = raw / 1000
         elif info.get("gameStartTimestamp") is not None and abs(raw * 1000 - elapsed_ms) > max(120000, elapsed_ms * 0.20):
-            raise ValueError("Durata e timestamp discordanti; unità non determinabile.")
+            raise ValueError("Duration and timestamps disagree. Unable to determine the unit.")
     if not 0 < duration <= 86400:
-        raise ValueError("Durata fuori scala; non è possibile confermare l'unità.")
+        raise ValueError("Duration out of range. Unable to confirm the unit.")
     return start, end if end is not None else start + int(duration * 1000), duration
 
 
@@ -153,21 +153,21 @@ def _timeline_metrics(timeline: dict | None, match_id: str, own: dict,
     if timeline is None:
         return False, result
     if not isinstance(timeline, dict) or not isinstance(timeline.get("metadata"), dict) or timeline["metadata"].get("matchId") != match_id:
-        raise ValueError("Timeline e partita hanno identificativi diversi.")
+        raise ValueError("Timeline and match IDs differ.")
     info = timeline.get("info")
     if not isinstance(info, dict) or not isinstance(info.get("frames"), list):
-        raise ValueError("Timeline priva di una lista di frame valida.")
+        raise ValueError("The timeline lacks a valid frame list.")
     frame = frame_near_15(info["frames"])
     if duration < 900 or opponent is None or frame is None:
         return True, result
     pf = frame.get("participantFrames", {})
     if not isinstance(pf, dict):
-        raise ValueError("Partecipanti della timeline non validi.")
+        raise ValueError("Invalid timeline participants.")
     a, b = pf.get(str(own["participantId"])), pf.get(str(opponent["participantId"]))
     if a is None or b is None:
         return True, result
     if not isinstance(a, dict) or not isinstance(b, dict):
-        raise ValueError("Statistiche del partecipante nella timeline non valide.")
+        raise ValueError("Invalid timeline participant statistics.")
     def difference(key: str) -> float | None:
         x, y = _number(a, key), _number(b, key)
         return x-y if x is not None and y is not None else None
@@ -186,7 +186,7 @@ def _match_context(own: dict, teammates: list[dict], opponents: list[dict],
         if len(selected) != 1:
             return None
         value = selected[0].get("championName")
-        return _text(value, "Campione nel contesto", maximum=64) if value else None
+        return _text(value, "Champion in context", maximum=64) if value else None
     result = {
         "version": 1, "team_id": own["teamId"],
         "participant_id": own["participantId"], "role_source": "teamPosition",
@@ -226,7 +226,7 @@ class PersonalStore:
     def _migrate(self) -> None:
         version = self.db.execute("PRAGMA user_version").fetchone()[0]
         if version > SCHEMA_VERSION:
-            raise ValueError("Il database personale è più recente di questa applicazione.")
+            raise ValueError("The personal database is newer than this application.")
         if version in (1, 2) and self.path != ":memory:":
             self.pre_migration_backup = self._backup_before_schema3(version)
         with self.db:
@@ -234,7 +234,7 @@ class PersonalStore:
             if version == 0:
                 tables = self.db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchall()
                 if tables:
-                    raise ValueError("Questo file non è un database personale BotLane IQ riconosciuto.")
+                    raise ValueError("This file is not a recognized BotLane IQ personal database.")
                 # Execute single statements inside one transaction.
                 for statement in BASE_SCHEMA.split(";"):
                     if statement.strip():
@@ -278,9 +278,9 @@ class PersonalStore:
                 self.db.backup(destination)
                 destination.execute("PRAGMA journal_mode=DELETE")
                 if destination.execute("PRAGMA user_version").fetchone()[0] != version:
-                    raise ValueError("La versione dell'archivio è cambiata durante la copia.")
+                    raise ValueError("The archive version changed during copying.")
                 if destination.execute("PRAGMA quick_check").fetchone()[0] != "ok":
-                    raise ValueError("La copia prima della migrazione non supera il controllo di integrità.")
+                    raise ValueError("The pre-migration copy failed the integrity check.")
             finally:
                 destination.close()
             with temporary.open("r+b") as handle:
@@ -295,14 +295,14 @@ class PersonalStore:
                 reserved = target
                 break
             if reserved is None:
-                raise OSError("Impossibile riservare un nome univoco per la copia.")
+                raise OSError("Unable to reserve a unique name for the backup copy.")
             os.replace(temporary, reserved)
             temporary = None
             result = str(reserved)
             reserved = None
             return result
         except (OSError, sqlite3.Error, ValueError):
-            raise ValueError("Impossibile creare il backup automatico prima dell'aggiornamento. Il database precedente non è stato migrato; verifica spazio e permessi della cartella dati.") from None
+            raise ValueError("Unable to create the automatic pre-upgrade backup. The existing database was not migrated. Check the data folder permissions and available space.") from None
         finally:
             if temporary is not None:
                 temporary.unlink(missing_ok=True)
@@ -322,7 +322,7 @@ class PersonalStore:
     def _require_player(self, player_id: str) -> dict:
         row = self.db.execute("SELECT * FROM players WHERE id=?", (player_id,)).fetchone()
         if row is None:
-            raise ValueError("Profilo giocatore non trovato.")
+            raise ValueError("Player profile not found.")
         return dict(row)
 
     def get_player(self, player_id: str) -> dict:
@@ -335,31 +335,31 @@ class PersonalStore:
 
     def save_player(self, data: dict) -> dict:
         if not isinstance(data, dict):
-            raise ValueError("Profilo non valido.")
+            raise ValueError("Invalid profile.")
         with self._lock:
-            ident = _text(data.get("id") or str(uuid.uuid4()), "ID profilo", maximum=128)
+            ident = _text(data.get("id") or str(uuid.uuid4()), "Profile ID", maximum=128)
             oldrow = self.db.execute("SELECT * FROM players WHERE id=?", (ident,)).fetchone()
             old = dict(oldrow) if oldrow else {}
             merged = {**old, **data}
             game = _text(merged.get("game_name"), "Riot ID", maximum=100)
-            tag = _text(merged.get("tag_line"), "Tag Riot", maximum=50)
-            display = _text(merged.get("display_name") or game+"#"+tag, "Nome profilo", maximum=160)
+            tag = _text(merged.get("tag_line"), "Riot tag", maximum=50)
+            display = _text(merged.get("display_name") or game+"#"+tag, "Profile name", maximum=160)
             platform = _text(merged.get("platform", "EUW1"), "Server", maximum=8).upper()
             if platform not in PLATFORMS:
-                raise ValueError("Server Riot non riconosciuto.")
+                raise ValueError("Unrecognized Riot server.")
             puuid = merged.get("puuid") or None
             if puuid is not None:
                 puuid = _text(puuid, "PUUID", maximum=256)
             if old.get("puuid") and puuid != old["puuid"]:
-                raise ValueError("Questo profilo è già associato a un account. Crea un nuovo profilo per cambiarlo.")
+                raise ValueError("This profile is already linked to an account. Create a new profile to switch accounts.")
             changed_identity = old and (game.casefold(), tag.casefold(), platform) != (
                 old["game_name"].casefold(), old["tag_line"].casefold(), old["platform"])
             if old.get("puuid") and changed_identity and data.get("puuid") != old["puuid"]:
-                raise ValueError("Per aggiornare Riot ID o server occorre confermare lo stesso PUUID.")
+                raise ValueError("Updating the Riot ID or server requires verifying the same PUUID.")
             duplicates = self.db.execute("SELECT id,game_name,tag_line,platform FROM players WHERE id<>?", (ident,)).fetchall()
             if any((row["game_name"].casefold(), row["tag_line"].casefold(), row["platform"]) ==
                    (game.casefold(), tag.casefold(), platform) for row in duplicates):
-                raise ValueError("Questo Riot ID è già presente tra i profili.")
+                raise ValueError("This Riot ID already exists in your profiles.")
             now = _now_ms()
             try:
                 with self.db:
@@ -369,15 +369,15 @@ class PersonalStore:
                         platform=excluded.platform,puuid=excluded.puuid,updated_at=excluded.updated_at""",
                         (ident, display, game, tag, platform, puuid, old.get("created_at", now), now))
             except sqlite3.IntegrityError as exc:
-                raise ValueError("L'account è già associato a un altro profilo.") from exc
+                raise ValueError("The account is already linked to another profile.") from exc
             return self._require_player(ident)
 
     def save_pool(self, player_id: str, role: str, champions: list, enabled: bool = True) -> dict:
         if role not in ("adc", "support") or type(enabled) is not bool or not isinstance(champions, list):
-            raise ValueError("Pool o ruolo non valido.")
+            raise ValueError("Invalid pool or role.")
         if len(champions) > 500:
-            raise ValueError("Il pool contiene troppe voci.")
-        ids = list(dict.fromkeys(_text(c, "Campione", maximum=64) for c in champions))
+            raise ValueError("The pool has too many entries.")
+        ids = list(dict.fromkeys(_text(c, "Champion", maximum=64) for c in champions))
         with self._lock, self.db:
             self._require_player(player_id)
             self.db.execute("""INSERT INTO pools VALUES(?,?,?,?)
@@ -387,19 +387,19 @@ class PersonalStore:
 
     def get_pool(self, player_id: str, role: str) -> dict:
         if role not in ("adc", "support"):
-            raise ValueError("Ruolo del pool non valido.")
+            raise ValueError("Invalid pool role.")
         with self._lock:
             self._require_player(player_id)
             row = self.db.execute("SELECT * FROM pools WHERE player_id=? AND role=?", (player_id, role)).fetchone()
             return {"champions": json.loads(row["champions_json"]), "enabled": bool(row["enabled"])} if row else {"champions": [], "enabled": False}
 
     def set_setting(self, key: str, value: Any) -> None:
-        key = _text(key, "Preferenza", maximum=100)
+        key = _text(key, "Preference", maximum=100)
         _reject_secrets({key: value})
         try:
             serialized = _json(value)
         except (ValueError, TypeError) as exc:
-            raise ValueError("La preferenza non contiene dati JSON validi.") from exc
+            raise ValueError("The preference does not contain valid JSON.") from exc
         with self._lock, self.db:
             self.db.execute("INSERT INTO settings VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json", (key, serialized))
 
@@ -413,46 +413,46 @@ class PersonalStore:
         with self._lock:
             player = self._require_player(player_id)
             if not player["puuid"]:
-                raise ValueError("Associa prima il PUUID dell'account per attribuire la partita al giocatore corretto.")
-            source = _text(source, "Fonte", maximum=200)
+                raise ValueError("Link the account PUUID first to attribute the match to the correct player.")
+            source = _text(source, "Source", maximum=200)
             if not isinstance(payload, dict):
-                raise ValueError("È richiesto un oggetto Match-V5.")
+                raise ValueError("A Match-V5 object is required.")
             metadata, info = payload.get("metadata"), payload.get("info")
             if not isinstance(metadata, dict) or not isinstance(info, dict):
-                raise ValueError("Oggetto Match-V5 incompleto.")
+                raise ValueError("Incomplete Match-V5 object.")
             match_id = metadata.get("matchId")
             if not isinstance(match_id, str) or not re.fullmatch(r"[A-Z0-9]+_[0-9]+", match_id):
-                raise ValueError("Identificativo partita non valido.")
+                raise ValueError("Invalid match identifier.")
             parts = info.get("participants")
             if not isinstance(parts, list) or len(parts) != 10 or any(not isinstance(p, dict) for p in parts):
-                raise ValueError("La partita deve contenere dieci partecipanti validi.")
+                raise ValueError("The match must contain ten valid participants.")
             ours = [p for p in parts if p.get("puuid") == player["puuid"]]
             if len(ours) != 1:
-                raise ValueError("La partita non identifica univocamente l'account di questo profilo.")
+                raise ValueError("The match does not uniquely identify this profile's account.")
             own = ours[0]
             ids = [_int(p.get("participantId"), "Participant ID", minimum=1) for p in parts]
             if len(set(ids)) != 10:
-                raise ValueError("Participant ID duplicati.")
+                raise ValueError("Duplicate participant IDs.")
             side = own.get("teamId")
             if side not in (100, 200) or any(p.get("teamId") not in (100, 200) for p in parts):
-                raise ValueError("Squadre non valide.")
+                raise ValueError("Invalid teams.")
             teammates = [p for p in parts if p["teamId"] == side]
             opponents = [p for p in parts if p["teamId"] != side]
             if len(teammates) != 5 or len(opponents) != 5:
-                raise ValueError("Numero di partecipanti per squadra non valido.")
+                raise ValueError("Invalid participant count per team.")
             if type(own.get("win")) is not bool:
-                raise ValueError("Esito personale assente o non valido.")
+                raise ValueError("Missing or invalid personal outcome.")
             for p in parts:
                 if type(p.get("win")) is not bool or p["win"] != (own["win"] if p["teamId"] == side else not own["win"]):
-                    raise ValueError("Esiti discordanti tra i partecipanti.")
+                    raise ValueError("Participants have conflicting results.")
             start, end, duration = _times(info)
-            queue = _int(info.get("queueId"), "Coda", minimum=0)
+            queue = _int(info.get("queueId"), "Queue", minimum=0)
             version = info.get("gameVersion")
             if not isinstance(version, str) or not re.match(r"^\d+\.\d+(?:\.|$)", version):
-                raise ValueError("Patch della partita assente o non valida.")
+                raise ValueError("Missing or invalid match patch.")
             patch = ".".join(version.split(".")[:2])
-            champion = _text(own.get("championName"), "Campione", maximum=64)
-            champion_id = _int(own.get("championId"), "ID campione", minimum=1)
+            champion = _text(own.get("championName"), "Champion", maximum=64)
+            champion_id = _int(own.get("championId"), "Champion ID", minimum=1)
             position = own.get("teamPosition")
             role = ROLE_MAP.get(position, "unknown")
             if sum(p.get("teamPosition") == position for p in teammates) != 1:
@@ -467,8 +467,8 @@ class PersonalStore:
                 with self.db:
                     self.db.execute("""INSERT INTO import_log VALUES(?,?,?,?,?) ON CONFLICT(player_id,match_id)
                         DO UPDATE SET status=excluded.status,reason=excluded.reason,recorded_at=excluded.recorded_at""",
-                        (player_id, match_id, "skipped_short", "Durata inferiore a 5 minuti: esclusione analitica.", now))
-                return {"status": "skipped_short", "match_id": match_id, "reason": "Durata inferiore a 5 minuti."}
+                        (player_id, match_id, "skipped_short", "Duration under 5 minutes. Excluded from analysis.", now))
+                return {"status": "skipped_short", "match_id": match_id, "reason": "Duration under 5 minutes."}
             minutes = duration / 60
             kills, assists, deaths = (_number(own, k) for k in ("kills", "assists", "deaths"))
             actions = _sum_values([kills, assists])
@@ -493,7 +493,7 @@ class PersonalStore:
                 **lane,
             }
             if metrics["kill_participation"] is not None and metrics["kill_participation"] > 1.00001:
-                raise ValueError("Partecipazione alle uccisioni incoerente con il totale della squadra.")
+                raise ValueError("Kill participation is inconsistent with the team total.")
             previous = self.db.execute("SELECT * FROM observations WHERE player_id=? AND match_id=?", (player_id, match_id)).fetchone()
             status = "imported"
             context_enriched = False
@@ -502,7 +502,7 @@ class PersonalStore:
                              "queue": queue, "patch": patch, "platform": match_id.split("_")[0],
                              "start_ms": start, "end_ms": end, "win": int(own["win"]), "synthetic": int(synthetic)}
                 if any(previous[key] != value for key, value in immutable.items()):
-                    raise ValueError("I dettagli della partita duplicata sono discordanti; nessun dato è stato sovrascritto.")
+                    raise ValueError("The duplicate match contains conflicting details. Existing data was preserved.")
                 old_metrics = json.loads(previous["metrics_json"])
                 merged = {k: old_metrics.get(k) for k in METRIC_KEYS}
                 changed = False
@@ -511,7 +511,7 @@ class PersonalStore:
                         merged[key] = value
                         changed = True
                     elif value is not None and merged.get(key) is not None and not math.isclose(value, merged[key], rel_tol=1e-8, abs_tol=1e-8):
-                        raise ValueError("Le metriche di una partita già importata sono discordanti.")
+                        raise ValueError("The metrics conflict with those of an already imported match.")
                 metrics = merged
                 new_timeline = has_timeline and not previous["has_timeline"]
                 status = ("updated_timeline" if new_timeline or any(old_metrics.get(k) is None and metrics.get(k) is not None for k in lane)
@@ -527,7 +527,7 @@ class PersonalStore:
                         # A later equivalent snapshot may have another offset;
                         # retain the first observed frame, never rewrite evidence.
                         if key not in ("lane15_frame_ms", "lane15_offset_ms"):
-                            raise ValueError("Il contesto di squadra di una partita già importata è discordante.")
+                            raise ValueError("The team context conflicts with that of an already imported match.")
                 context = merged_context
                 if context_enriched and status == "duplicate":
                     status = "updated_details"
@@ -569,10 +569,10 @@ class PersonalStore:
             args: list[Any] = [player_id]
             if queue is not None:
                 query += " AND queue=?"
-                args.append(_int(queue, "Coda"))
+                args.append(_int(queue, "Queue"))
             if before_ms is not None:
                 query += " AND end_ms<=?"
-                args.append(_int(before_ms, "Limite temporale"))
+                args.append(_int(before_ms, "Time cutoff"))
             query += " ORDER BY start_ms,match_id"
             result = []
             for row in self.db.execute(query, args):
@@ -613,30 +613,30 @@ class PersonalStore:
                 "last_import_ms": max((r["updated_at"] for r in rows), default=None),
                 "queues": queues, "roles": roles, "excluded": excluded,
                 "sources": sorted({r["source"] for r in rows}),
-                "notice": "Copertura dei dati importati; non misura la completezza dell'intera carriera.",
+                "notice": "Coverage of imported data. Full career coverage is unknown.",
             }
 
     def save_mastery(self, player_id: str, payload: list | dict) -> None:
         with self._lock:
             player = self._require_player(player_id)
             if not player["puuid"]:
-                raise ValueError("Associa prima il PUUID dell'account per salvare la maestria.")
+                raise ValueError("Link the account PUUID before saving mastery data.")
             entries = payload if isinstance(payload, list) else payload.get("champions") if isinstance(payload, dict) else None
             if not isinstance(entries, list):
-                raise ValueError("La maestria deve contenere una lista di campioni.")
+                raise ValueError("Mastery data must contain a list of champions.")
             if len(entries) > 1000:
-                raise ValueError("Elenco maestria troppo grande.")
+                raise ValueError("Mastery list too large.")
             observed = _now_ms()
             rows = []
             seen = set()
             for item in entries:
                 if not isinstance(item, dict):
-                    raise ValueError("Record di maestria non valido.")
+                    raise ValueError("Invalid mastery record.")
                 if item.get("puuid") is not None and item["puuid"] != player["puuid"]:
-                    raise ValueError("La maestria appartiene a un altro account.")
-                champ = _int(item.get("championId"), "ID campione", minimum=1)
+                    raise ValueError("Mastery data belongs to another account.")
+                champ = _int(item.get("championId"), "Champion ID", minimum=1)
                 if champ in seen:
-                    raise ValueError("Campione duplicato nei dati di maestria.")
+                    raise ValueError("Duplicate champion in mastery data.")
                 seen.add(champ)
                 reduced = {"championId": champ}
                 for key in ("championLevel", "championPoints", "lastPlayTime"):
@@ -656,7 +656,7 @@ class PersonalStore:
     def backup(self, path: str | Path) -> str:
         target = Path(path).expanduser().resolve()
         if self.path != ":memory:" and target == Path(self.path).expanduser().resolve():
-            raise ValueError("La copia di ripristino deve avere un percorso diverso dal database in uso.")
+            raise ValueError("The restore copy must use a different path from the active database.")
         target.parent.mkdir(parents=True, exist_ok=True)
         temporary = target.with_name(target.name + "." + uuid.uuid4().hex + ".tmp")
         try:

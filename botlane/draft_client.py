@@ -11,24 +11,24 @@ from .role_inference import infer_roles
 
 def visible_draft(snapshot, catalogue, *, enemy_adc=None, enemy_support=None, auto_roles=False):
     if not isinstance(snapshot, dict):
-        raise ValueError("Stato del client non valido.")
+        raise ValueError("Invalid client state.")
     if type(auto_roles) is not bool:
-        raise ValueError("La modalità dei ruoli automatici deve essere booleana.")
+        raise ValueError("The automatic role setting must be a boolean.")
     by_key = {c.get("key"): c["id"] for c in catalogue
               if isinstance(c, dict) and type(c.get("key")) is int and c.get("id")}
     base = {"available": False, "phase": snapshot.get("phase"), "queue_id": snapshot.get("queue_id"), "ally_adc": None,
             "ally_support": None, "enemy_adc": None, "enemy_support": None,
-            "enemy_options": [], "bans": [], "taken": [], "warnings": [], "source": "LCU · pick visibili",
+            "enemy_options": [], "bans": [], "taken": [], "warnings": [], "source": "LCU · visible picks",
             "role_inference": None}
     if not snapshot.get("connected") or snapshot.get("phase") != "ChampSelect":
-        base["notice"] = "Champion select non attiva."
+        base["notice"] = "Champion select is inactive."
         return base
     if type(snapshot.get("queue_id")) is not int or snapshot["queue_id"] not in SUPPORTED_DRAFT_QUEUES:
-        base["notice"] = "Lettura del draft disponibile solo per Normal Draft o ranked verificate."
+        base["notice"] = "Draft reading is available only in verified Normal Draft or ranked queues."
         return base
     session = snapshot.get("session")
     if not isinstance(session, dict):
-        base["notice"] = "Sessione champion select non disponibile."
+        base["notice"] = "Champion select session unavailable."
         return base
     base["available"] = True
     for row in session.get("allies", []) + session.get("enemies", []):
@@ -47,7 +47,7 @@ def visible_draft(snapshot, catalogue, *, enemy_adc=None, enemy_support=None, au
             base["enemy_options"].append(champion)
             all_seen.add(champion)
         elif key and not champion:
-            base["warnings"].append("Un pick avversario visibile manca dal catalogo locale.")
+            base["warnings"].append("A visible enemy pick is missing from the local catalog.")
     for role, field in (("bottom", "ally_adc"), ("utility", "ally_support")):
         candidates = [r for r in session.get("allies", []) if isinstance(r, dict)
                       and r.get("role") == role and r.get("locked") is True]
@@ -58,15 +58,15 @@ def visible_draft(snapshot, catalogue, *, enemy_adc=None, enemy_support=None, au
                 base[field] = champion
                 all_seen.add(champion)
             elif key:
-                base["warnings"].append("Pick alleato non riconosciuto o conflitto nel draft.")
+                base["warnings"].append("Unrecognized allied pick or draft conflict.")
         elif len(candidates) > 1:
-            base["warnings"].append("Ruolo alleato ambiguo nel client.")
+            base["warnings"].append("Allied role is ambiguous in the client.")
     for field, selected in (("enemy_adc", enemy_adc), ("enemy_support", enemy_support)):
         if selected is not None and selected not in base["enemy_options"]:
-            raise ValueError("Il campione avversario assegnato non è un pick visibile confermato.")
+            raise ValueError("The assigned enemy champion is not a confirmed visible pick.")
         base[field] = selected
     if enemy_adc and enemy_adc == enemy_support:
-        raise ValueError("ADC e support avversari devono essere campioni diversi.")
+        raise ValueError("Enemy ADC and support must be different champions.")
     if auto_roles:
         inferred = infer_roles(base['enemy_options'], overrides={'adc': enemy_adc, 'support': enemy_support})
         base['role_inference'] = inferred
@@ -76,13 +76,13 @@ def visible_draft(snapshot, catalogue, *, enemy_adc=None, enemy_support=None, au
         champion = by_key.get(key) if type(key) is int else None
         if champion and champion not in base["bans"]:
             if champion in base["taken"]:
-                base["warnings"].append("Un campione risulta sia scelto sia bannato: lo stato del client è incoerente.")
+                base["warnings"].append("A champion is both picked and banned. The client state is inconsistent.")
                 base["available"] = False
             base["bans"].append(champion)
     if auto_roles:
         base['notice'] = base['role_inference']['notice']
         if any(base['role_inference']['assignments'][r]['confidence'] in ('low', 'unknown') for r in ('adc', 'support')):
-            base['notice'] += ' I ruoli ambigui restano aperti; puoi correggerli fra i pick visibili.'
+            base['notice'] += ' Ambiguous roles remain unresolved. You can manually assign any visible pick.'
     else:
-        base["notice"] = "Pick confermati acquisiti. Assegna ADC e support fra gli avversari visibili; i loro ruoli non vengono indovinati."
+        base["notice"] = "Confirmed picks loaded. Assign ADC and support from the visible enemy picks."
     return base

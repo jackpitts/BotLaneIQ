@@ -20,13 +20,13 @@ SCHEMA='''CREATE TABLE IF NOT EXISTS lane_games(
 
 
 def digest_id(match_id):
-    if not isinstance(match_id,str) or not re.fullmatch(r'[A-Z0-9]+_[0-9]+',match_id):raise ValueError('Match ID non valido.')
+    if not isinstance(match_id,str) or not re.fullmatch(r'[A-Z0-9]+_[0-9]+',match_id):raise ValueError('Invalid match ID.')
     return hashlib.sha256(match_id.encode()).hexdigest()
 
 
 class MatchupArchive:
     def __init__(self,path,source):
-        if source not in ('personal_history','reference_import'):raise ValueError('Coorte non valida.')
+        if source not in ('personal_history','reference_import'):raise ValueError('Invalid cohort.')
         self.path=Path(path);self.source=source
 
     @contextmanager
@@ -41,9 +41,9 @@ class MatchupArchive:
         with self.connect() as db:return bool(db.execute('SELECT 1 FROM lane_games WHERE digest=?',(digest_id(match_id),)).fetchone())
 
     def record(self,payload,timeline=None):
-        if not isinstance(payload,dict):raise ValueError('Partita Match-V5 non valida.')
+        if not isinstance(payload,dict):raise ValueError('Invalid Match-V5 game.')
         metadata=payload.get('metadata',{});info=payload.get('info',{})
-        if not isinstance(metadata,dict) or not isinstance(info,dict):raise ValueError('Oggetto Match-V5 incompleto.')
+        if not isinstance(metadata,dict) or not isinstance(info,dict):raise ValueError('Incomplete Match-V5 object.')
         if payload.get('_synthetic') or metadata.get('synthetic'):return 'skipped_synthetic'
         if info.get('queueId')!=420:return 'skipped_queue'
         mid=metadata.get('matchId');digest=digest_id(mid)
@@ -77,7 +77,7 @@ class MatchupArchive:
         with self.connect() as db, db:
             previous=db.execute('SELECT * FROM lane_games WHERE digest=?',(values[0],)).fetchone()
             if previous:
-                if tuple(previous)[:12]!=values[:12]:raise ValueError('Partita duplicata con dati discordanti.')
+                if tuple(previous)[:12]!=values[:12]:raise ValueError('Duplicate match contains conflicting data.')
                 return 'duplicate'
             db.execute('INSERT INTO lane_games VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',values)
         return 'imported'
@@ -85,7 +85,7 @@ class MatchupArchive:
     def record_observation(self,row):
         # Validated context from an older personal import; never use as a
         # supposedly independent reference cohort. Preserve blue orientation.
-        if self.source!='personal_history':raise ValueError('Contesto personale fuori coorte.')
+        if self.source!='personal_history':raise ValueError('Personal context falls outside the cohort.')
         if row.get('synthetic'):return 'skipped_synthetic'
         if row.get('queue')!=420:return 'skipped_queue'
         ctx=row.get('context') or {};side=ctx.get('team_id')
@@ -107,22 +107,22 @@ class MatchupArchive:
                 WHERE source=? GROUP BY platform,patch,queue,source ORDER BY last_ms DESC''',(self.source,))]
         for row in contexts:row['rank_band']='unknown'
         return {'source':self.source,'matches':sum(r['matches'] for r in contexts),'contexts':contexts,
-                'notice':'Una riga per partita. Rango storico sconosciuto. Campione selezionato, non rappresentativo automaticamente del meta.'}
+                'notice':'One row per game. Historical rank is unknown, and the selected sample may not represent the meta.'}
 
     def rows(self,platform,patch,*,limit=200000):
         with self.connect() as db:
             rows=[dict(r) for r in db.execute('''SELECT * FROM lane_games WHERE platform=? AND patch=? AND queue=420 AND source=?
                 ORDER BY start_ms,digest LIMIT ?''',(platform,patch,self.source,limit+1))]
-        if len(rows)>limit:raise ValueError('Campione oltre il limite di questa build: usa un estratto autorizzato più piccolo.')
+        if len(rows)>limit:raise ValueError('The sample exceeds this build’s limit. Use a smaller authorized extract.')
         return rows
 
     def import_files(self,paths):
-        if not 1<=len(paths)<=10000:raise ValueError('Seleziona da 1 a 10000 file Match-V5.')
+        if not 1<=len(paths)<=10000:raise ValueError('Select 1 to 10,000 Match-V5 files.')
         counts=Counter()
         for path in paths:
             try:
                 path=Path(path)
-                if path.stat().st_size>30_000_000:raise ValueError('File troppo grande.')
+                if path.stat().st_size>30_000_000:raise ValueError('File too large.')
                 payload=json.loads(path.read_text(encoding='utf-8-sig'))
                 # One JSON object per match; no guessed CSV schema or aggregated provider numbers.
                 counts[self.record(payload)]+=1
@@ -153,4 +153,4 @@ class DescriptiveIndex:
         for label,key in [('exact',('exact',a,s,e,f)),('pair',('pair',a,s)),('adc_vs_adc',('adc_vs_adc',a,e)),
                           ('support_vs_support',('support_vs_support',s,f)),('adc_vs_support',('adc_vs_support',a,f)),('support_vs_adc',('support_vs_adc',s,e))]:
             if all(key[1:]):data[label]=self.stats(key)
-        return {'context':self.context,'stats':data,'notice':'Risultati osservati, non aggiustati per forza, elo o giocatori; conteggi correlati, non sommabili.'}
+        return {'context':self.context,'stats':data,'notice':'Observed results are unadjusted for strength, rank or player. Related counts cannot be added together.'}

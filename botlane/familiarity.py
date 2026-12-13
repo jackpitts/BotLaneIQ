@@ -23,7 +23,7 @@ def build_familiarity(observations, now_ms=None):
         status='practiced' if n90>=5 or (n180>=10 and days<=90) else 'historical' if n>=10 else 'limited'
         result.setdefault(role,{})[champ]={'champion':games[0]['champion'],'matches':n,'recent90':n90,'recent180':n180,
           'last_days':round(days,1),'status':status,'wins':sum(r['win'] is True for r in games),
-          'outcomes':sum(r['win'] is not None for r in games),'notice':'Familiarità documentata; non misura la bravura.'}
+          'outcomes':sum(r['win'] is not None for r in games),'notice':'Documented familiarity, independent of player skill.'}
     return result
 
 
@@ -47,7 +47,7 @@ def apply_policy(candidates, familiarity, roles, enabled=True, band=1.0):
         missing=sorted(role for role in active_roles if (r['familiarity'].get(role) or {}).get('status')!='practiced')
         r['selection_policy']={'active':bool(active_roles),'practiced_roles':practiced,'priority':priority,'relevant_roles':len(active_roles),
                               'lower_priority_roles':missing,'within_band':in_band,'gap_to_best':gap,'band_points':band,
-                              'label':'Pool praticato' if active_roles and in_band and not missing else 'Fuori fascia strategica' if active_roles and not in_band else 'Alternativa da valutare' if missing else 'Matchup libero',
-                              'notice':'Priorità comfort entro '+str(band)+' punti editoriali dalla migliore opzione. Soglia di scelta esplicita, non un effetto stimato sul win rate; disattivabile nelle impostazioni.'}
+                              'label':'Practiced pool' if active_roles and in_band and not missing else 'Outside strategic range' if active_roles and not in_band else 'Alternative to consider' if missing else 'Open matchup',
+                              'notice':'Comfort priority within '+str(band)+' points of the top strategic option. You can turn this explicit selection preference off in Settings.'}
     candidates.sort(key=lambda r:(-r['selection_policy']['priority'],-r['score'],r['adc'] or '',r['support'] or ''))
     return sorted(active_roles)

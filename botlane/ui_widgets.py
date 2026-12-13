@@ -104,7 +104,7 @@ class Portrait(QWidget):
         if champion==self.champion and resolved==self._name:return
         self.champion=champion;self._name=resolved
         self._pixmap=QPixmap(str(ASSETS/'portraits'/f'{champion}.png')) if champion else QPixmap()
-        self.setToolTip(name or champion or 'Pick non ancora noto');self.setAccessibleName(name or champion or 'Campione da scegliere');self.update()
+        self.setToolTip(name or champion or 'Pick unknown');self.setAccessibleName(name or champion or 'Champion to select');self.update()
     def paintEvent(self,event):
         p=QPainter(self);p.setRenderHint(QPainter.RenderHint.Antialiasing)
         rect=QRectF(self.rect()).adjusted(1,1,-1,-1);path=QPainterPath();path.addRoundedRect(rect,4,4);p.setClipPath(path)
@@ -125,7 +125,7 @@ class ChampionArtwork(QWidget):
         self._pixmap=QPixmap(str(ASSETS/'splashes'/f'{champion}.jpg')) if champion else QPixmap()
         self.setMinimumHeight(182);self.setMaximumHeight(205)
         self.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Expanding)
-        self.setAccessibleName('Illustrazione ufficiale di '+str(champion or 'campione'))
+        self.setAccessibleName('Official artwork for '+str(champion or 'champion'))
     def paintEvent(self,event):
         p=QPainter(self);p.fillRect(self.rect(),QColor('#222923'))
         if self._pixmap.isNull():return
@@ -140,29 +140,29 @@ def advisory_summary(item):
     bad_rules=sorted((r for r in evidence if r.get('applied_points',0)<0),key=lambda r:r.get('applied_points',0))
     positives=sorted((t for t in item.get('terms',[]) if t.get('points',0)>0 and t.get('group') not in ('personal','limit')),key=lambda t:t.get('points',0),reverse=True)
     negatives=sorted((t for t in item.get('terms',[]) if t.get('points',0)<0),key=lambda t:t.get('points',0))
-    strength=(good_rules[0].get('text') if good_rules else None) or (positives[0]['label'] if positives else 'Nessun vantaggio specifico rilevato con questi dati.')
+    strength=(good_rules[0].get('text') if good_rules else None) or (positives[0]['label'] if positives else 'The available data shows no specific advantage.')
     conditions=good_rules[0].get('conditions',[]) if good_rules else []
-    risk=(bad_rules[0].get('text') if bad_rules else None) or (good_rules[0].get('caution') if good_rules else None) or (negatives[0]['label'] if negatives else ('Il draft incompleto può cambiare questa valutazione.' if item.get('known_slots',0)<4 else 'Le condizioni delle abilità vanno verificate prima di cercare lo scambio.'))
+    risk=(bad_rules[0].get('text') if bad_rules else None) or (good_rules[0].get('caution') if good_rules else None) or (negatives[0]['label'] if negatives else ('An incomplete draft can change this assessment.' if item.get('known_slots',0)<4 else 'Check the ability conditions before looking for a trade.'))
     return {'strength':strength,'risk':risk,'conditions':conditions}
 
 
 def profile_text(item,role,compact=False):
-    profile=item.get('personal_profiles',{}).get(role);title='Tuo '+('ADC' if role=='adc' else 'support')
+    profile=item.get('personal_profiles',{}).get(role);title='Your '+('ADC' if role=='adc' else 'support')
     if profile and profile.get('score') is not None:
-        confidence={'LOW':'bassa','MEDIUM':'media','HIGH':'alta'}.get(profile.get('confidence'),'non disponibile')
-        return f"{title}: {profile['score']:.1f} · {profile.get('matches',0)} partite · affidabilità {confidence}"
-    if profile:return f"{title}: {profile.get('matches',0)} partite · indice non disponibile"
-    return f"{title}: storico insufficiente"
+        confidence={'LOW':'low confidence','MEDIUM':'medium confidence','HIGH':'high confidence'}.get(profile.get('confidence'),'confidence unavailable')
+        return f"{title}: {profile['score']:.1f} · {profile.get('matches',0)} games · {confidence}"
+    if profile:return f"{title}: {profile.get('matches',0)} games · index unavailable"
+    return f"{title}: insufficient history"
 
 
 def metric_text(item,key):
     complete=item.get('known_slots',0)>=4 if key=='matchup' else bool(item.get('adc') and item.get('support'))
-    if not complete:return 'Matchup da completare' if key=='matchup' else 'Partner non noto'
+    if not complete:return 'Incomplete matchup' if key=='matchup' else 'Partner unknown'
     if key=='synergy' and item.get('lane_plan',{}):
         route=item['lane_plan'].get('own_route')
-        return {'engage':'Piano: ingaggio','poke':'Piano: poke','extended':'Piano: DPS'}.get(route,'Piano comune')
+        return {'engage':'Plan: engage','poke':'Plan: poke','extended':'Plan: DPS'}.get(route,'Shared plan')
     points=sum(t.get('points',0) for t in item.get('terms',[]) if t.get('group')==key or (t.get('group')=='mechanics' and str(t.get('rule_id','')).startswith('synergy:' if key=='synergy' else 'counter:')))
-    return ('Matchup' if key=='matchup' else 'Sinergia')+' '+format(points,'+.1f')+' pt'
+    return ('Matchup' if key=='matchup' else 'Synergy')+' '+format(points,'+.1f')+' pt'
 
 
 class RecommendationCard(QFrame):
@@ -172,11 +172,11 @@ class RecommendationCard(QFrame):
         self.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Minimum)
         self.roles=['adc','support'] if mode=='duo' else [mode]
         visible=[r for r in self.roles if item.get(r)]
-        title=' + '.join(names.get(item[r],item[r]) for r in visible) or 'Pick da completare'
+        title=' + '.join(names.get(item[r],item[r]) for r in visible) or 'Incomplete pick'
         partner=item.get('support' if mode=='adc' else 'adc')
-        subtitle='ADC + support' if mode=='duo' else 'Con '+names.get(partner,partner) if partner else 'Partner da scegliere'
+        subtitle='ADC + support' if mode=='duo' else 'With '+names.get(partner,partner) if partner else 'Top recommendation: '
         advice=advisory_summary(item)
-        self.setAccessibleName(('Prima proposta: ' if primary else 'Alternativa: ')+title)
+        self.setAccessibleName(('Alternative: ' if primary else 'Alternative: ')+title)
         if primary:
             box=QHBoxLayout(self);box.setContentsMargins(0,0,0,0);box.setSpacing(0)
             identity=QFrame();identity.setObjectName('identityPanel');identity_layout=QVBoxLayout(identity);identity_layout.setContentsMargins(0,0,0,0);identity_layout.setSpacing(0)
@@ -188,19 +188,19 @@ class RecommendationCard(QFrame):
             titles=QVBoxLayout();titles.setSpacing(3);titles.addWidget(label(title,'championName',True));titles.addWidget(label(subtitle,'small'));identity_row.addLayout(titles,1)
             identity_layout.addWidget(identity_bottom);box.addWidget(identity,3)
             content=QWidget();body=QVBoxLayout(content);body.setContentsMargins(22,16,22,15);body.setSpacing(8)
-            heading=QHBoxLayout();heading.addWidget(label('01  ·  CONSIGLIATO','sectionCaption'));heading.addStretch()
-            heading.addWidget(label('Strategia' if item.get('reference_ranking_applied') else 'Indice','small'));score=label(f"{item['score']:.1f}",'score');score.setToolTip('Indice strategico euristico su scala 0–100. Non è win rate o probabilità di vittoria.');heading.addWidget(score);body.addLayout(heading)
+            heading=QHBoxLayout();heading.addWidget(label('01  ·  RECOMMENDED','sectionCaption'));heading.addStretch()
+            heading.addWidget(label('Strategy' if item.get('reference_ranking_applied') else 'Index','small'));score=label(f"{item['score']:.1f}",'score');score.setToolTip('Heuristic strategic index from 0 to 100. It does not represent win rate or win probability.');heading.addWidget(score);body.addLayout(heading)
             body.addWidget(label(advice['strength'],'reason',True))
-            body.addWidget(label('Rischio · '+advice['risk'],'risk',True))
+            body.addWidget(label('Risk · '+advice['risk'],'risk',True))
             body.addStretch(1);body.addWidget(rule())
             metrics=QHBoxLayout();metrics.addWidget(label(metric_text(item,'matchup'),'metric'));metrics.addWidget(label(metric_text(item,'synergy'),'metric'));metrics.addStretch();body.addLayout(metrics)
             for role in self.roles:
                 familiar=item.get('familiarity',{}).get(role)
                 summary=profile_text(item,role)
-                if familiar:summary+=' · '+str(familiar['recent90'])+' / 90g'
-                personal=label(summary,'small',True);personal.setToolTip('Rendimento relativo alla cronologia dello stesso giocatore e ruolo; il numero non rappresenta una percentuale di vittoria.');body.addWidget(personal)
+                if familiar:summary+=' · '+str(familiar['recent90'])+' / 90d'
+                personal=label(summary,'small',True);personal.setToolTip('Performance relative to the same player’s history in the role. The index does not represent a win percentage.');body.addWidget(personal)
             footer=QHBoxLayout();footer.addStretch()
-            button=QPushButton('Analisi');button.setObjectName('primaryAction');button.setToolTip('Interazioni, condizioni, confronto, dati e fonti');button.clicked.connect(lambda:self.clicked.emit(index));footer.addWidget(button);body.addLayout(footer)
+            button=QPushButton('Analysis');button.setObjectName('primaryAction');button.setToolTip('Interactions, conditions, comparisons, data and sources');button.clicked.connect(lambda:self.clicked.emit(index));footer.addWidget(button);body.addLayout(footer)
             box.addWidget(content,7)
         else:
             box=QHBoxLayout(self);box.setContentsMargins(16,12,16,12);box.setSpacing(14)
@@ -210,5 +210,5 @@ class RecommendationCard(QFrame):
             identity=QWidget();identity.setMinimumWidth(180);identity_layout=QVBoxLayout(identity);identity_layout.setContentsMargins(0,0,0,0);identity_layout.setSpacing(3)
             identity_layout.addWidget(label(title,'alternativeName',True));identity_layout.addWidget(label(subtitle,'small',True));box.addWidget(identity,3)
             explanation=label(advice['strength'],'muted',True);explanation.setToolTip(advice['risk']);box.addWidget(explanation,5)
-            score=label(f"{item['score']:.1f}",'score');score.setToolTip('Indice strategico su scala 0–100; non è una probabilità.');box.addWidget(score)
-            button=QPushButton('Analisi');button.setObjectName('quiet');button.clicked.connect(lambda:self.clicked.emit(index));box.addWidget(button)
+            score=label(f"{item['score']:.1f}",'score');score.setToolTip('Strategic index from 0 to 100. It does not represent a probability.');box.addWidget(score)
+            button=QPushButton('Analysis');button.setObjectName('quiet');button.clicked.connect(lambda:self.clicked.emit(index));box.addWidget(button)

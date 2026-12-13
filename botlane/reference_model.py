@@ -71,9 +71,9 @@ def _metrics(rows,weights,interactions):
 
 
 def fit_reference(rows,platform,patch):
-    if any(r.get('platform')!=platform or r.get('patch')!=patch or r.get('queue')!=420 or r.get('source')!='reference_import' for r in rows):raise ValueError('Coorti incompatibili.')
+    if any(r.get('platform')!=platform or r.get('patch')!=patch or r.get('queue')!=420 or r.get('source')!='reference_import' for r in rows):raise ValueError('Incompatible cohorts.')
     ordered=sorted(rows,key=lambda r:(r['start_ms'],r['digest']))
-    if len({r['digest'] for r in ordered})!=len(ordered):raise ValueError('Partite duplicate.')
+    if len({r['digest'] for r in ordered})!=len(ordered):raise ValueError('Duplicate games.')
     split=int(.75*len(ordered))
     # No same-timestamp partition; only time strictly preceding holdout.
     if split and split<len(ordered):
@@ -81,17 +81,17 @@ def fit_reference(rows,platform,patch):
     train,test=ordered[:split],ordered[split:]
     base={'version':VERSION,'context':{'platform':platform,'patch':patch,'queue':420,'rank_band':'unknown','source':'reference_import'},
           'train_n':len(train),'test_n':len(test),'total_n':len(ordered),'approved':False,
-          'notice':'Validazione cronologica nello stesso campione selezionato; non prova un vantaggio causale né la calibrazione del meta.'}
-    if len(train)<MIN_TRAIN or len(test)<MIN_TEST:return {**base,'reason':'Campione insufficiente per attivare il modello. Richiesti almeno 1500 train e 500 test.'}
+          'notice':'Chronological validation within the selected sample. It cannot establish causal advantage or meta-wide calibration.'}
+    if len(train)<MIN_TRAIN or len(test)<MIN_TEST:return {**base,'reason':'Insufficient data to activate the model. At least 1,500 training games and 500 test games are required.'}
     if not (0<sum(r['blue_win'] for r in train)<len(train) and 0<sum(r['blue_win'] for r in test)<len(test)):
-        return {**base,'reason':'Esiti senza variabilità.'}
+        return {**base,'reason':'Outcomes show no variation.'}
     weights,counts=_fit(train,True);base_weights,_=_fit(train,False)
     full=_metrics(test,weights,True);baseline=_metrics(test,base_weights,False);neutral=_metrics(test,{},False)
     # Strictly improve both metrics vs both baselines by a small explicit
     # margin; this is a gate, not a significance test or certification.
     approved=all(full[k]+0.0005<min(baseline[k],neutral[k]) for k in ('brier','logloss'))
     # Never refit on the holdout while labelling it unseen.
-    return {**base,'approved':approved,'reason':'Migliora entrambi i riferimenti nel test temporale.' if approved else 'Non supera entrambi i riferimenti nel test temporale.',
+    return {**base,'approved':approved,'reason':'Beats both baselines on the chronological holdout.' if approved else 'Fails to beat both baselines on the chronological holdout.',
             'metrics':{'full':full,'champion_only':baseline,'neutral':neutral},'weights':weights,'counts':counts,
             'train_last_ms':train[-1]['start_ms'],'test_first_ms':test[0]['start_ms'],'test_last_ms':test[-1]['start_ms']}
 

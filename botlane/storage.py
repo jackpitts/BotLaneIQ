@@ -56,7 +56,7 @@ def _get_frame(timeline: dict | None, match_id: str) -> dict | None:
     if not timeline:
         return None
     if timeline.get('metadata',{}).get('matchId') != match_id:
-        raise ValueError('Timeline e partita hanno ID diversi.')
+        raise ValueError('Timeline and match IDs differ.')
     frames = timeline.get('info',{}).get('frames',[])
     # Riot frame timestamps are not exactly on each minute, and may drift.
     # This is a nearby observed snapshot, not exactly at 15:00.
@@ -64,20 +64,20 @@ def _get_frame(timeline: dict | None, match_id: str) -> dict | None:
 
 
 def import_match(db: sqlite3.Connection, payload: dict[str, Any], timeline: dict | None = None) -> str:
-    if not isinstance(payload,dict): raise ValueError('Il file deve contenere un oggetto Match-V5.')
+    if not isinstance(payload,dict): raise ValueError('The file must contain a Match-V5 object.')
     metadata, info = payload.get('metadata',{}), payload.get('info',{})
     match_id = metadata.get('matchId','')
     if not re.fullmatch(r'[A-Z0-9]+_[0-9]+',match_id):
-        raise ValueError('Match ID assente o non valido.')
+        raise ValueError('Missing or invalid match ID.')
     if info.get('queueId') != 420: return 'skipped_queue'
     duration = info.get('gameDuration',0)
-    if not isinstance(duration,(int,float)) or not math.isfinite(duration): raise ValueError('Durata non valida.')
+    if not isinstance(duration,(int,float)) or not math.isfinite(duration): raise ValueError('Invalid duration.')
     # This is an analytical threshold, not official remake identification.
     if duration < 300: return 'skipped_short'
-    if duration > 86400: raise ValueError('Durata fuori scala; sono attesi secondi.')
+    if duration > 86400: raise ValueError('Duration out of range. Expected seconds.')
     version = info.get('gameVersion','')
     pieces = version.split('.')
-    if len(pieces)<2 or not all(p.isdigit() for p in pieces[:2]): raise ValueError('Patch mancante o non valida.')
+    if len(pieces)<2 or not all(p.isdigit() for p in pieces[:2]): raise ValueError('Missing or invalid patch.')
     patch = '.'.join(pieces[:2])
     participants = info.get('participants',[])
     if len(participants)!=10: return 'skipped_participants'
@@ -89,14 +89,14 @@ def import_match(db: sqlite3.Connection, payload: dict[str, Any], timeline: dict
         s=[p for p in group if p.get('teamPosition')=='UTILITY']
         if len(a)!=1 or len(s)!=1: return 'skipped_roles'
         if not isinstance(a[0].get('win'),bool) or not isinstance(s[0].get('win'),bool):
-            raise ValueError('Esito della partita non valido.')
-        if a[0]['win'] != s[0]['win']: raise ValueError('Esiti discordanti nella stessa squadra.')
+            raise ValueError('Invalid match outcome.')
+        if a[0]['win'] != s[0]['win']: raise ValueError('Conflicting outcomes on the same team.')
         for p in (a[0],s[0]):
             if not isinstance(p.get('championName'),str) or not p['championName']:
-                raise ValueError('Nome del campione mancante.')
-            if not isinstance(p.get('participantId'),int): raise ValueError('Participant ID non valido.')
+                raise ValueError('Missing champion name.')
+            if not isinstance(p.get('participantId'),int): raise ValueError('Invalid participant ID.')
         teams[side]=(a[0],s[0])
-    if teams[100][0]['win']==teams[200][0]['win']: raise ValueError('Esiti delle due squadre incoerenti.')
+    if teams[100][0]['win']==teams[200][0]['win']: raise ValueError('The two teams have inconsistent results.')
     frame=_get_frame(timeline,match_id)
     digest=hashlib.sha256(match_id.encode()).hexdigest()
     exists=db.execute('SELECT 1 FROM games WHERE match_hash=?',(digest,)).fetchone()
@@ -113,7 +113,7 @@ def import_match(db: sqlite3.Connection, payload: dict[str, Any], timeline: dict
         if not us or not them: return (None,None,None)
         def val(obj,key):
             v=obj.get(key)
-            if not isinstance(v,(int,float)) or not math.isfinite(v): raise ValueError('Metrica timeline non valida: '+key)
+            if not isinstance(v,(int,float)) or not math.isfinite(v): raise ValueError('Invalid timeline metric: '+key)
             return v
         gold=val(us,'totalGold')-val(them,'totalGold')
         cs=val(us,'minionsKilled')+val(us,'jungleMinionsKilled')-val(them,'minionsKilled')-val(them,'jungleMinionsKilled')
@@ -146,7 +146,7 @@ def wilson(wins: int, n: int, z: float = 1.96) -> tuple[float,float] | None:
 def exact_stats(db: sqlite3.Connection, adc: str, support: str, enemy_adc: str, enemy_support: str,
                 patch: str, platform: str, queue: int = 420, side: int | None = None) -> dict:
     """One fixed orientation per match. Never treat mirrored lanes as independent games."""
-    if side not in (None,100,200): raise ValueError('Lato non valido.')
+    if side not in (None,100,200): raise ValueError('Invalid side.')
     query='''SELECT COUNT(*) n, COALESCE(SUM(l.win),0) wins,
              COUNT(l.gold_diff_15) timeline_n, AVG(l.gold_diff_15) gold_diff_15,
              AVG(l.cs_diff_15) cs_diff_15, AVG(l.xp_diff_15) xp_diff_15
@@ -163,7 +163,7 @@ def exact_stats(db: sqlite3.Connection, adc: str, support: str, enemy_adc: str, 
                 # Beta(1,1) smoothing is illustrative, not calibrated or adjusted for baseline.
                 'smoothed_win_rate':(w+1)/(n+2) if n else None,
                 'wilson95':wilson(w,n),
-                'interpretation':'Descrittivo e non aggiustato per forza dei campioni, giocatori o altri ruoli. Non entra nel punteggio.'})
+                'interpretation':'Descriptive summary only. The figures are unadjusted for champion strength, players or other roles and do not enter the score.'})
     return row
 
 
@@ -175,4 +175,4 @@ def export_aggregates(db: sqlite3.Connection, patch: str, platform: str) -> dict
     return {'schema_version':1,'kind':'botlane-iq-descriptive-stats','source':'Riot Match-V5 local import',
             'patch':patch,'platform':platform,'queue':420,'rank_band':'unknown',
             'unique_matches':distinct,'rows':rows,
-            'notice':'Le due prospettive della stessa partita non sono osservazioni indipendenti. Nessuna correzione causale o per livello.'}
+            'notice':'The two perspectives of the same game are related observations. The analysis does not adjust for skill or establish causation.'}

@@ -33,17 +33,16 @@ _FLOORS = {
     'vision_per_min': 0.30,
 }
 _GROUPS = {
-    'adc': [('lane', 'Corsia: gold a 15 minuti', 'gold_diff_15'),
-            ('economy', 'Economia: farm', 'cs_per_min'),
-            ('participation', 'Partecipazione e rischio', None),
-            ('outcome', 'Risultati osservati', None)],
-    'support': [('vision', 'Visione', 'vision_per_min'),
-                ('participation', 'Partecipazione e rischio', None),
-                ('outcome', 'Risultati osservati', None)],
+    'adc': [('lane', 'Lane: gold at 15 minutes', 'gold_diff_15'),
+            ('economy', 'Economy: farm', 'cs_per_min'),
+            ('participation', 'Participation and risk', None),
+            ('outcome', 'Observed results', None)],
+    'support': [('vision', 'Vision', 'vision_per_min'),
+                ('participation', 'Participation and risk', None),
+                ('outcome', 'Observed results', None)],
 }
 _GENERAL_WARNING = (
-    'Indice sperimentale relativo alla tua cronologia nello stesso ruolo. '
-    'Non è un percentile, una probabilità di vittoria o un livello di abilità.'
+    'Experimental index relative to your history in the same role. It does not represent a percentile, win probability or skill level.'
 )
 
 
@@ -101,12 +100,12 @@ def _normalize(observations: list[dict], queue: int, now_ms: int) -> tuple[list[
     rejected: Counter = Counter()
     candidates: list[dict] = []
     if not isinstance(observations, list):
-        raise ValueError('La cronologia deve essere una lista di osservazioni.')
+        raise ValueError('Match history must be a list of observations.')
     # Mixing accounts is a caller error, not another statistical grouping.
     player_ids = {row.get('player_id') for row in observations
                   if isinstance(row, dict) and row.get('player_id') is not None}
     if len(player_ids) > 1:
-        raise ValueError('Calcolare un profilo per volta: la cronologia contiene più giocatori.')
+        raise ValueError('Compute one profile at a time. This history contains multiple players.')
     for original in observations:
         if not isinstance(original, dict):
             rejected['invalid_record'] += 1
@@ -264,9 +263,9 @@ def build_profiles(observations: list[dict], mastery: list | dict | None = None,
     if now_ms is None:
         now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     if type(now_ms) is not int or now_ms <= 0:
-        raise ValueError('Il momento del calcolo deve essere un timestamp positivo in millisecondi.')
+        raise ValueError('The calculation time must be a positive timestamp in milliseconds.')
     if type(queue) is not int:
-        raise ValueError('La coda deve essere un identificativo intero.')
+        raise ValueError('The queue ID must be an integer.')
     rows, excluded = _normalize(observations, queue, now_ms)
     roles: dict[str, list] = defaultdict(list)
     patches: dict[tuple[str, str], list] = defaultdict(list)
@@ -317,7 +316,7 @@ def build_profiles(observations: list[dict], mastery: list | dict | None = None,
                 'score': _round(50 + 35 * mean_signal) if mean_signal is not None else None,
                 'coverage': _round(coverage, 4), 'matches': len(values),
                 'effective_matches': _round(_effective([weight for _, weight in values])),
-                'reference': 'cronologia personale, stesso ruolo; stessa patch quando sufficiente',
+                'reference': 'Personal history in the same role, using the same patch when enough data is available',
                 'metric': metric_key,
                 'budget': 1.0 / len(_GROUPS[role]),
                 'raw_contribution_points': _round(35 * group_means[-1] / len(_GROUPS[role]), 4),
@@ -340,31 +339,31 @@ def build_profiles(observations: list[dict], mastery: list | dict | None = None,
         days_since = (now_ms - last_played) / DAY_MS
         reasons = []
         if not enough:
-            reasons.append('Campione o riferimento di ruolo sotto le soglie minime.')
+            reasons.append('Champion or role sample below the minimum threshold.')
         if neff < 30:
-            reasons.append('Campione con poche osservazioni effettive dopo la ponderazione temporale.')
+            reasons.append('Few effective champion observations after recency weighting.')
         if coverage < 0.99:
-            reasons.append('Metriche o riferimenti incompleti riducono la copertura.')
+            reasons.append('Missing metrics or baselines reduce coverage.')
         if recency < 0.70:
-            reasons.append('Una parte rilevante delle partite è lontana nel tempo.')
+            reasons.append('A substantial share of the games are old.')
         if role_evidence < 1:
-            reasons.append('Il riferimento personale di ruolo ha meno di 30 partite.')
-        reasons.append('Affidabilità limitata dal modello sperimentale, privo di benchmark esterno.')
+            reasons.append('The personal role baseline contains fewer than 30 games.')
+        reasons.append('Reliability is limited by the experimental model and the lack of an external benchmark.')
         warnings = [_GENERAL_WARNING,
-                    'Mancano riferimenti esterni per campione, matchup ed elo: le differenze naturali fra campioni non sono completamente corrette.']
+                    'Without external champion, matchup and rank baselines, natural differences between champions are only partly accounted for.']
         if len({r['champion'] for r in roles[role]}) == 1:
-            warnings.append('Nel ruolo è presente un solo campione: il riferimento descrive soprattutto il tuo andamento abituale.')
+            warnings.append('Only one champion is present for this role, so the baseline primarily reflects your usual performance.')
         if not enough:
-            warnings.append('Dati insufficienti: servono almeno 5 partite utilizzabili del campione, 12 nel ruolo e metriche comparabili. Nessun voto manuale richiesto.')
+            warnings.append('Insufficient data. At least 5 usable champion games, 12 role games and comparable metrics are required.')
         if coverage < 0.99:
-            warnings.append('Alcune metriche o riferimenti mancano: non sono convertiti in zero e il peso mancante resta neutro.')
+            warnings.append('Missing metrics or baselines are left neutral rather than counted as zero.')
         if used_patch_reference < n:
-            warnings.append('Parte dello storico usa un riferimento personale che comprende patch diverse.')
+            warnings.append('Part of the history uses a personal baseline drawn from multiple patches.')
         if days_since > 60:
-            warnings.append('Nessuna partita recente con questo campione: l’attualità della stima è limitata.')
+            warnings.append('No recent games on this champion. The estimate may be outdated.')
         synthetic = any(bool(row.get('synthetic')) for row in matches)
         if synthetic:
-            warnings.append('Contiene dati sintetici di collaudo: non è una valutazione reale del giocatore.')
+            warnings.append('Contains synthetic test data and does not describe the real player.')
         per_game = []
         for i in usable_indices:
             s = sum((value[0] * value[1]) if value is not None else 0.0 for value in signals[i].values())
@@ -400,7 +399,7 @@ def build_profiles(observations: list[dict], mastery: list | dict | None = None,
                 'baseline': 50.0, 'unregularized_score': _round(raw_score, 4),
                 'shrinkage_factor': _round(shrinkage, 6),
                 'score': score,
-                'interpretation': '50 indica il riferimento della tua cronologia. I contributi sono ridotti quando il campione ha poche osservazioni effettive.',
+                'interpretation': '50 represents your historical baseline. The model reduces contributions when the champion has few effective observations.',
             },
             'reliability': {
                 'kind': 'heuristic_evidence_support', 'calibrated_probability': False,
@@ -424,9 +423,9 @@ def build_profiles(observations: list[dict], mastery: list | dict | None = None,
             'consistency': {'observed_score_std': _round(math.sqrt(variance)) if variance is not None else None,
                             'matches': len(per_game),
                             'observed_p10': _round(lower), 'observed_p90': _round(upper),
-                            'interpretation': 'Dispersione descrittiva delle partite osservate; non è un intervallo di confidenza del voto né una previsione.'},
+                            'interpretation': 'Descriptive spread of observed games. It does not provide a confidence interval or forecast.'},
             'trend': {'delta_points': _round(trend_delta), 'recent_matches': len(recent), 'previous_matches': len(earlier),
-                      'interpretation': 'Confronto descrittivo 30 giorni / 31–120 giorni; non è una prova di miglioramento.'},
+                      'interpretation': 'Descriptive comparison of the last 30 days against days 31–120. It cannot establish improvement.'},
             'mastery_context': _mastery_for(mastery, champ_id, champion, now_ms),
             'warnings': warnings,
             'suggested_pool': sum(now_ms - r['end_ms'] <= 90 * DAY_MS for r in matches) >= 3,
@@ -437,6 +436,6 @@ def build_profiles(observations: list[dict], mastery: list | dict | None = None,
             'queue': queue, 'notice': _GENERAL_WARNING, 'included_matches': len(rows),
             'excluded': excluded, 'synthetic': any(p['synthetic'] for p in profiles),
             'reference': 'own_player_history_role_patch_where_available',
-            'limitations': ['Nessun benchmark esterno per campione o rango.',
-                            'Pesi e soglie sperimentali, non appresi o calibrati su partite reali.',
-                            'La maestria ufficiale è descrittiva e non modifica il voto.']}
+            'limitations': ['No external champion or rank benchmark.',
+                            'Experimental weights and thresholds have yet to be learned or calibrated on real games.',
+                            'Official mastery is descriptive and leaves the score unchanged.']}

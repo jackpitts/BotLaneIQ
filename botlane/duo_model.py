@@ -21,10 +21,10 @@ def _finite(value: Any) -> float | None:
 
 def _index(rows: list[dict], queue: int, now_ms: int) -> tuple[dict, dict, set]:
     if not isinstance(rows, list):
-        raise ValueError("La cronologia deve essere una lista di osservazioni.")
+        raise ValueError("Match history must be a list of observations.")
     players = {r.get("player_id") for r in rows if isinstance(r, dict) and r.get("player_id")}
     if len(players) > 1:
-        raise ValueError("Ogni cronologia deve appartenere a un solo giocatore.")
+        raise ValueError("Each history must belong to a single player.")
     rejected = Counter()
     grouped = defaultdict(list)
     for row in rows:
@@ -83,7 +83,7 @@ def _summary(matches: list[dict], verified: bool) -> list[dict]:
             "last_end_ms": max(r["end_ms"] for r in games),
             "patches": sorted({r["patch"] for r in games}),
             "team_verified": verified, "premade_verified": False,
-            "evidence": "squadra verificata nei dettagli Riot" if verified else "squadra non verificata nel vecchio archivio",
+            "evidence": "team verified from Riot match details" if verified else "team unverified in the old archive",
             "ranking_bonus": 0,
         })
     return sorted(result, key=lambda r: (-r["matches"], r["adc"], r["support"]))
@@ -99,11 +99,11 @@ def analyze_duo(adc_rows: list[dict], support_rows: list[dict], *, now_ms: int |
     if now_ms is None:
         now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     if type(now_ms) is not int or now_ms <= 0 or type(queue) is not int or queue < 0:
-        raise ValueError("Contesto temporale o coda non validi.")
+        raise ValueError("Invalid time context or queue.")
     a_index, a_rejected, a_players = _index(adc_rows, queue, now_ms)
     s_index, s_rejected, s_players = _index(support_rows, queue, now_ms)
     if a_players & s_players:
-        raise ValueError("Scegli due giocatori distinti per l'analisi delle partite condivise.")
+        raise ValueError("Choose two distinct players to analyze shared games.")
     shared = sorted(set(a_index) & set(s_index))
     excluded = Counter()
     verified, unverified = [], []
@@ -149,11 +149,11 @@ def analyze_duo(adc_rows: list[dict], support_rows: list[dict], *, now_ms: int |
                  "team_verified": team_verified, "premade_verified": False}
         (verified if team_verified else unverified).append(match)
     warnings = [
-        "Le partite condivise non dimostrano che foste premade; nessun bonus automatico di coordinazione è applicato.",
-        "Vittorie e gold di corsia sono descrittivi: patch, avversari e scelte dei campioni possono spiegare le differenze.",
+        "Shared games alone cannot establish that you queued together. The model applies no automatic coordination bonus.",
+        "Wins and lane gold are descriptive. Patch, opponents and champion choices can account for the differences.",
     ]
     if unverified:
-        warnings.append("Il vecchio archivio non conserva la squadra: queste coppie restano separate finché i dettagli non sono riletti nella normale sincronizzazione.")
+        warnings.append("The old archive omits team information. These records stay separate until the regular sync fetches their details again.")
     return {
         "model_version": MODEL_VERSION, "as_of_ms": now_ms, "queue": queue,
         "shared_matches": len(shared), "verified_matches": len(verified),
@@ -164,5 +164,5 @@ def analyze_duo(adc_rows: list[dict], support_rows: list[dict], *, now_ms: int |
                      "unverified_bot_matches": len(unverified)},
         "excluded": dict(excluded), "input_rejections": {"adc": a_rejected, "support": s_rejected},
         "warnings": warnings, "ranking_bonus": 0,
-        "notice": "Storico delle coppie, non una misura causale della sinergia o una previsione di vittoria.",
+        "notice": "Duo history describes observed games and cannot establish causal synergy or predict wins.",
     }

@@ -107,7 +107,7 @@ class Artwork(QWidget):
         ids=tuple(champions)[:2]
         if ids==self.champions:return
         self.champions=ids;self.pixmaps=[_official_pixmap(c,True) for c in ids];self._cache_key=None
-        self.setAccessibleName('Immagini ufficiali · '+' + '.join(ids));self.update()
+        self.setAccessibleName('Official artwork · '+' + '.join(ids));self.update()
     def _render(self):
         w,h=self.width(),self.height();dpr=self.devicePixelRatioF()
         if w<2 or h<2:return
@@ -255,7 +255,7 @@ class AlternativeRow(QPushButton):
         super().resizeEvent(event);self.art.setGeometry(self.rect());self.art.lower()
     def set_candidate(self,item,names,mode):
         ids,name=candidate_title(item,names,mode);self.art.set_champions(ids);self.title.set_names([names.get(c,c) for c in ids]);_text(self.score,f"{item['score']:.1f}")
-        self.setAccessibleName('Analisi di '+name);self.setToolTip('Analisi di '+name)
+        self.setAccessibleName('Analysis for '+name);self.setToolTip('Analysis for '+name)
 
 class MatchupsButton(QPushButton):
     """The reference's outlined, clipped-corner footer."""
@@ -273,7 +273,7 @@ class OverviewWindow(QWidget):
     dismissed=Signal();redock_requested=Signal();open_main=Signal();detail_requested=Signal(int,object);all_requested=Signal();role_changed=Signal(str,object);mode_changed=Signal(str)
     def __init__(self,*,preview=False):
         flags=Qt.WindowType.Tool|Qt.WindowType.FramelessWindowHint|Qt.WindowType.WindowStaysOnTopHint
-        super().__init__(None,flags);self.preview=preview;self.setFont(QFont('Segoe UI',9));self.setObjectName('overview');self.setWindowTitle('BotLane IQ · '+('Anteprima' if preview else 'Panoramica'));self.setStyleSheet(OVERVIEW_STYLE)
+        super().__init__(None,flags);self.preview=preview;self.setFont(QFont('Segoe UI',9));self.setObjectName('overview');self.setWindowTitle('BotLane IQ · '+('Preview' if preview else 'Overview'));self.setStyleSheet(OVERVIEW_STYLE)
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating,True);self.setAttribute(Qt.WidgetAttribute.WA_QuitOnClose,False);self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground,True)
         self.setWindowIcon(QIcon(str(ASSETS/'brand'/'app.ico')));self.setMinimumSize(210,240);self.resize(286,676);self.detached=preview
         self._rows=None;self._mode=None;self._empty=None;self._view_key=None;self._roles_key=None;self._names={};self._menu=None
@@ -282,22 +282,22 @@ class OverviewWindow(QWidget):
         body=QWidget();body.setObjectName('ovBody');body.setAttribute(Qt.WidgetAttribute.WA_StyledBackground,True);self.content=QVBoxLayout(body);self.content.setContentsMargins(10,9,10,9);self.content.setSpacing(8);self.content.setAlignment(Qt.AlignmentFlag.AlignTop);self.scroll.setWidget(body);layout.addWidget(self.scroll)
         # Invisible controls mirror the live parent fields; the card's menu is
         # the only visible place to change mode or correct opponent roles.
-        self.draft_caption=_lbl('Anteprima · dati demo' if preview else 'Draft','ovSmall');self.draft_caption.setParent(self);self.draft_caption.hide()
-        self.mode=QComboBox(self);self.mode.setAccessibleName('Tipo di consiglio')
-        for text,value in [('Coppia','duo'),('ADC','adc'),('Support','support')]:self.mode.addItem(text,value)
+        self.draft_caption=_lbl('Preview · demo data' if preview else 'Draft','ovSmall');self.draft_caption.setParent(self);self.draft_caption.hide()
+        self.mode=QComboBox(self);self.mode.setAccessibleName('Recommendation type')
+        for text,value in [('Duo','duo'),('ADC','adc'),('Support','support')]:self.mode.addItem(text,value)
         self.mode.currentIndexChanged.connect(lambda _:self.mode_changed.emit(self.mode.currentData()));self.mode.setEnabled(not preview);self.mode.hide()
         self.enemy_controls=QWidget(self);self.enemy_controls.hide();self.role_boxes={};self.role_labels={}
-        for role,title in [('adc','ADC avv.'),('support','SUP avv.')]:
+        for role,title in [('adc','Enemy ADC'),('support','Enemy SUP')]:
             cap=_lbl(title,'ovSmall');cap.setParent(self.enemy_controls);self.role_labels[role]=cap
             combo=QComboBox(self.enemy_controls);combo.addItem('—',None);combo.currentIndexChanged.connect(lambda _,r=role:self.role_changed.emit(r,self.role_boxes[r].currentData()));self.role_boxes[role]=combo
         self.ally_text=_lbl('','ovSmall',True);self.ally_text.setParent(self);self.ally_text.hide()
         self.empty_card=ArtFrame();self.empty_card.setFixedHeight(146);e=QVBoxLayout(self.empty_card);e.setContentsMargins(12,10,12,16);e.addWidget(self._header('BOTLANE IQ'));e.addStretch(1)
-        self.empty_label=_lbl('In attesa dei pick','ovNote',True);self.empty_label.setAlignment(Qt.AlignmentFlag.AlignCenter);e.addWidget(self.empty_label);e.addStretch(1);self.content.addWidget(self.empty_card)
+        self.empty_label=_lbl('Waiting for picks','ovNote',True);self.empty_label.setAlignment(Qt.AlignmentFlag.AlignCenter);e.addWidget(self.empty_label);e.addStretch(1);self.content.addWidget(self.empty_card)
         self.hero_card=ArtFrame();self.hero_card.setFixedHeight(460);self.hero_art=self.hero_card.art
         box=QVBoxLayout(self.hero_card);box.setContentsMargins(18,11,18,14);box.setSpacing(3)
         self.header=self._header('I   YOUR PICK' + (' · DEMO' if preview else ''));box.addWidget(self.header);box.addStretch(1)
         self.hero_name=FittedTitle(True);box.addWidget(self.hero_name)
-        identity=QHBoxLayout();identity.setSpacing(5);self.hero_score=_lbl('','ovScore');self.hero_score.setToolTip('Indice del motore 0–100; non è una probabilità di vittoria.');identity.addWidget(self.hero_score)
+        identity=QHBoxLayout();identity.setSpacing(5);self.hero_score=_lbl('','ovScore');self.hero_score.setToolTip('Engine index from 0 to 100. It does not represent win probability.');identity.addWidget(self.hero_score)
         self.score_caption=_lbl('/100','ovScoreCaption');self.score_caption.setMinimumWidth(0);identity.addWidget(self.score_caption,0,Qt.AlignmentFlag.AlignBottom);identity.addStretch(1);box.addLayout(identity)
         self.strength=BriefLabel();box.addWidget(self.strength)
         # Keep the detailed risk accessible in the main analysis, not a second
@@ -309,7 +309,7 @@ class OverviewWindow(QWidget):
             role_label=_lbl(title,'ovProfile');row.addWidget(role_label);result=_lbl('','ovProfile');row.addWidget(result,1);recent=_lbl('','ovProfile');recent.setAlignment(Qt.AlignmentFlag.AlignRight);row.addWidget(recent);pl.addWidget(widget);self.profile_fields[role]=(widget,role_label,result,recent)
         box.addWidget(self.profiles_widget);box.addSpacing(5);divider=QFrame();divider.setObjectName('ovDivider');box.addWidget(divider);box.addSpacing(3)
         self.metrics=[]
-        for label_text in ('Matchup','Rendimento','Rischi','Sinergia'):
+        for label_text in ('Matchup','Performance','Risks','Synergy'):
             line=QHBoxLayout();line.setContentsMargins(0,0,0,0);line.setSpacing(7);name=_lbl(label_text,'ovMetric');name.setFixedWidth(78);line.addWidget(name)
             bar=MetricBar();line.addWidget(bar,1);value=_lbl('—','ovMetricValue');value.setFixedWidth(36);value.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter);line.addWidget(value);box.addLayout(line);self.metrics.append((name,bar,value))
         self.content.addWidget(self.hero_card);self.hero_card.hide()
@@ -317,28 +317,28 @@ class OverviewWindow(QWidget):
         for row in self.alternatives:alt.addWidget(row,1);row.hide()
         self.content.addWidget(self.alternative_panel);self.alternative_panel.hide()
         self.footer=QWidget();footer=QHBoxLayout(self.footer);footer.setContentsMargins(0,0,0,0)
-        self.details=MatchupsButton();self.details.setToolTip('Apri il confronto completo dei matchup');self.details.setAccessibleName('Matchups · confronto completo');self.details.clicked.connect(lambda checked=False:self._matchups());footer.addWidget(self.details,1);self.content.addWidget(self.footer);self.footer.hide()
+        self.details=MatchupsButton();self.details.setToolTip('Open the full matchup comparison');self.details.setAccessibleName('Matchups · full comparison');self.details.clicked.connect(lambda checked=False:self._matchups());footer.addWidget(self.details,1);self.content.addWidget(self.footer);self.footer.hide()
         if preview:self.details.setEnabled(False)
         # Both cards stay visible and interactive (preview just suppresses live signals).
     def _header(self,title):
         header=DragHeader();header.dragged.connect(self._detach);header.redock.connect(self._redock)
         bar=QHBoxLayout(header);bar.setContentsMargins(0,0,0,0);bar.setSpacing(4);tag=_lbl(title,'ovPickTag');tag.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents,True);bar.addWidget(tag);bar.addStretch(1)
-        button=QPushButton('⋯');button.setObjectName('ovControl');button.setFixedSize(26,26);button.setToolTip('Opzioni · ruoli avversari · chiudi');button.setAccessibleName('Opzioni panoramica');button.clicked.connect(lambda checked=False,b=button:self._options(b));bar.addWidget(button)
-        header.setToolTip('Trascina per spostare · doppio clic per riagganciare');return header
+        button=QPushButton('⋯');button.setObjectName('ovControl');button.setFixedSize(26,26);button.setToolTip('Options · enemy roles · close');button.setAccessibleName('Overview options');button.clicked.connect(lambda checked=False,b=button:self._options(b));bar.addWidget(button)
+        header.setToolTip('Drag to move · double-click to reattach');return header
     def _options(self,button):
-        menu=QMenu(self);mode_menu=menu.addMenu('Consiglio')
+        menu=QMenu(self);mode_menu=menu.addMenu('Recommendation')
         for i in range(self.mode.count()):
             role=self.mode.itemData(i);act=mode_menu.addAction(self.mode.itemText(i));act.setCheckable(True);act.setChecked(role==(self._mode or self.mode.currentData()))
             act.triggered.connect(lambda checked=False,r=role:self._change_mode(r))
         if not self.preview:
-            for role,title in [('adc','ADC avversario'),('support','Support avversario')]:
+            for role,title in [('adc','Enemy ADC'),('support','Enemy support')]:
                 combo=self.role_boxes[role];sub=menu.addMenu(title);sub.setEnabled(combo.isEnabled())
                 for i in range(combo.count()):
                     act=sub.addAction(combo.itemText(i));act.setCheckable(True);act.setChecked(i==combo.currentIndex());act.triggered.connect(lambda checked=False,r=role,champion=combo.itemData(i):self._correct_role(r,champion))
             menu.addSeparator()
-            for title,callback in [('Analisi del primo pick',self._first_detail),('Apri BotLane IQ',self.open_main.emit),('Riaggancia al client',self._redock)]:
+            for title,callback in [('Top pick analysis',self._first_detail),('Open BotLane IQ',self.open_main.emit),('Reattach to client',self._redock)]:
                 menu.addAction(title).triggered.connect(lambda checked=False,cb=callback:cb())
-        menu.addSeparator();menu.addAction('Chiudi anteprima' if self.preview else 'Nascondi fino alla prossima draft').triggered.connect(lambda checked=False:self._dismiss())
+        menu.addSeparator();menu.addAction('Close preview' if self.preview else 'Hide until the next draft').triggered.connect(lambda checked=False:self._dismiss())
         self._menu=menu
         try:menu.exec(button.mapToGlobal(button.rect().bottomLeft()))
         finally:self._menu=None;menu.deleteLater()
@@ -365,9 +365,9 @@ class OverviewWindow(QWidget):
         self._roles_key=None
         for role,combo in self.role_boxes.items():
             combo.blockSignals(True);combo.clear();combo.addItem('—',None);combo.setEnabled(False);combo.blockSignals(False)
-            _text(self.role_labels[role],'ADC avv.' if role=='adc' else 'SUP avv.')
+            _text(self.role_labels[role],'Enemy ADC' if role=='adc' else 'Enemy SUP')
         self.enemy_controls.hide();self.ally_text.clear();self.ally_text.hide();_text(self.draft_caption,'Draft')
-        self.update_results([],{},self._mode or 'duo','In attesa dei pick')
+        self.update_results([],{},self._mode or 'duo','Waiting for picks')
 
     def update_roles(self,role_fields,role_labels,mode,ally_text):
         role_key=(mode,ally_text,tuple((role,tuple((field.itemText(i),field.itemData(i)) for i in range(field.count())),field.currentData(),field.isEnabled(),field.toolTip(),role_labels[role].text(),role_labels[role].toolTip()) for role,field in role_fields.items()))
@@ -380,7 +380,7 @@ class OverviewWindow(QWidget):
             target=self.role_boxes[role];entries=[(original.itemText(i),original.itemData(i)) for i in range(original.count())]
             # Keep the automatic value short; tooltip explains its meaning.
             if entries:
-                text,champion=entries[0];entries[0]=(text.removeprefix('Auto · ')+' · Auto' if text.startswith('Auto · ') else 'Automatico',champion)
+                text,champion=entries[0];entries[0]=(text.removeprefix('Auto · ')+' · Auto' if text.startswith('Auto · ') else 'Automatic',champion)
             old=[(target.itemText(i),target.itemData(i)) for i in range(target.count())]
             target.blockSignals(True)
             if [x[1] for x in old]!=[x[1] for x in entries]:
@@ -394,11 +394,11 @@ class OverviewWindow(QWidget):
             target.blockSignals(False);has_enemy=has_enemy or len(entries)>1
             state=role_labels[role].text();tip=state+' · '+role_labels[role].toolTip()
             # Explicit automatic entry remains available for reversing a correction.
-            target.setToolTip('Correzione del ruolo · prima voce = assegnazione automatica\n'+tip)
+            target.setToolTip('Role correction · first option = automatic assignment\n'+tip)
             cap=self.role_labels[role];cap.setToolTip(tip)
-            confirmed=state in ('Corretto','Stima alta','Stima media');known+=int(confirmed)
-            suffix='  ✓' if state=='Corretto' else '  ·' if confirmed else '  ?'
-            _text(cap,('ADC avv.' if role=='adc' else 'SUP avv.')+suffix)
+            confirmed=state in ('Corrected','High confidence','Medium confidence');known+=int(confirmed)
+            suffix='  ✓' if state=='Corrected' else '  ·' if confirmed else '  ?'
+            _text(cap,('Enemy ADC' if role=='adc' else 'Enemy SUP')+suffix)
             style='color: '+('#d8b27f' if not confirmed else '#a6c7bb')+';'
             if cap.styleSheet()!=style:cap.setStyleSheet(style)
         self.enemy_controls.hide()
@@ -414,20 +414,20 @@ class OverviewWindow(QWidget):
         _visible(self.empty_card,not rows);_visible(self.hero_card,bool(rows));_visible(self.footer,bool(rows));_visible(self.alternative_panel,len(rows)>1)
         for i,row in enumerate(self.alternatives,1):_visible(row,len(rows)>i)
         if not rows:
-            _text(self.empty_label,empty_message or 'In attesa dei pick');self.empty_label.setToolTip(empty_message);self.hero_art.set_champions(());return
+            _text(self.empty_label,empty_message or 'Waiting for picks');self.empty_label.setToolTip(empty_message);self.hero_art.set_champions(());return
         first=rows[0];ids,name=candidate_title(first,names,mode);advice=advisory_summary(first)
         self.hero_art.set_champions(ids);self.hero_name.set_names([names.get(c,c) for c in ids]);_text(self.hero_score,f"{first['score']:.1f}")
-        _text(self.score_caption,'/100');self.score_caption.setToolTip('Indice strategico 0–100; non è un win rate.')
+        _text(self.score_caption,'/100');self.score_caption.setToolTip('Strategic index from 0 to 100. It does not represent win rate.')
         profiles=profile_rows(first,mode)
         for role,(widget,role_label,result,recent) in self.profile_fields.items():
             row=profiles.get(role);_visible(widget,row is not None)
             if row:
                 _text(result,row[0]);_text(recent,row[1]);widget.setToolTip(row[2]);_visible(role_label,mode=='duo')
         _visible(self.profiles_widget,bool(profiles));self.strength.set_full_text(advice['strength']);self.risk.set_full_text(advice['risk'])
-        self.strength.setToolTip(advice['strength']+'\nRischio: '+advice['risk']);self.hero_card.setToolTip('Indice 0–100 · non win rate. Rischio: '+advice['risk'])
+        self.strength.setToolTip(advice['strength']+'\nRisk: '+advice['risk']);self.hero_card.setToolTip('Index 0–100 · Risk: '+advice['risk'])
         for (label_text,points,tip),(caption,bar,value) in zip(overview_breakdown(first),self.metrics):
             _text(caption,label_text);bar.set_value(points);_text(value,'—' if points is None else f'{points:+.1f}')
             value.setStyleSheet('color:'+('#56ca9a' if points is not None and points>0 else '#e77b89' if points is not None and points<0 else '#d3d5de')+';')
-            for widget in (caption,bar,value):widget.setToolTip(tip+' Punti di indice; scala grafica fissa ±8. Altri termini in Analisi.')
+            for widget in (caption,bar,value):widget.setToolTip(tip+' Index points on a fixed ±8 scale. See Analysis for more factors.')
         for i,row in enumerate(self.alternatives,1):
             if len(rows)>i:row.set_candidate(rows[i],names,mode)

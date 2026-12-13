@@ -21,7 +21,7 @@ def dock_panel(client, work, preferred=(270, 670), minimum_width=222, gap=8, *, 
     cl, ct, cr, cb = map(int, client)
     wl, wt, wr, wb = map(int, work)
     if wr <= wl or wb <= wt or cr <= cl or cb <= ct:
-        raise ValueError('Rettangolo della finestra non valido.')
+        raise ValueError('Invalid window rectangle.')
     gap = max(0, min(int(gap), (wr-wl)//8, (wb-wt)//8))
     w = max(1, min(int(preferred[0]), wr-wl-2*gap))
     h = max(1, min(int(preferred[1]), wb-wt-2*gap))
@@ -76,18 +76,18 @@ def compact_profile(item, mode):
         prefix = ('ADC ' if role=='adc' else 'SUP ') if mode=='duo' else ''
         if f:
             wins,outcomes=f.get('wins'),f.get('outcomes')
-            result=(f'{wins}V–{outcomes-wins}S · ' if type(wins) is int and type(outcomes) is int and 0<=wins<=outcomes and outcomes>0 else '')
-            parts.append(prefix+result+str(f.get('recent90',0))+' /90g')
+            result=(f'{wins}W–{outcomes-wins}L · ' if type(wins) is int and type(outcomes) is int and 0<=wins<=outcomes and outcomes>0 else '')
+            parts.append(prefix+result+str(f.get('recent90',0))+' /90d')
         elif p:
-            parts.append(prefix+str(p.get('matches',0))+' partite')
+            parts.append(prefix+str(p.get('matches',0))+' games')
         else:
-            parts.append(prefix+'Storico non disponibile')
+            parts.append(prefix+'History unavailable')
     return '  ·  '.join(parts)
 
 
 def overview_caption(has_enemy, known_roles):
     if not has_enemy:return 'Blind pick'
-    return 'Bot lane avversaria' if known_roles>=2 else 'Draft parziale'
+    return 'Enemy bot lane' if known_roles>=2 else 'Partial draft'
 
 
 def profile_rows(item, mode):
@@ -101,14 +101,14 @@ def profile_rows(item, mode):
         if f:
             wins,total=f.get('wins'),f.get('outcomes')
             valid=type(wins) is int and type(total) is int and 0<=wins<=total and total>0
-            result=f'{wins}V · {total-wins}S' if valid else 'Esiti n.d.'
+            result=f'{wins}W · {total-wins}L' if valid else 'Results unavailable'
             count=f.get('recent90',0)
-            recent=f'{count} / 90g' if type(count) is int and count>=0 else 'Recenza n.d.'
-            rows[role]=(result,recent,'Vittorie e sconfitte osservate nello storico importato. '+recent+' = partite negli ultimi 90 giorni; non probabilità di vittoria.')
+            recent=f'{count} / 90d' if type(count) is int and count>=0 else 'Recency unavailable'
+            rows[role]=(result,recent,'Wins and losses observed in your imported history. '+recent+' = games in the past 90 days. These results do not predict future wins.')
         elif p:
-            rows[role]=(str(p.get('matches',0))+' partite','', 'Partite utilizzabili nello storico personale; rendimento non necessariamente stimabile.')
+            rows[role]=(str(p.get('matches',0))+' games','', 'Usable games from personal history. A performance estimate may still be unavailable.')
         else:
-            rows[role]=('Storico n.d.','','Nessun dato personale utilizzabile per questo campione e ruolo.')
+            rows[role]=('History unavailable','','No usable personal data for this champion and role.')
     return rows
 
 
@@ -132,10 +132,10 @@ def overview_breakdown(item):
         else:continue
         groups[key].append(value)
     return tuple((label,round(sum(groups[k]),2) if groups[k] or k!='personal' else None,tip) for k,label,tip in (
-        ('matchup','Matchup','Contributi favorevoli di matchup, wave e controinterazioni.'),
-        ('personal','Rendimento','Contributo del rendimento personale al punteggio, solo se applicato.'),
-        ('risk','Rischi','Contributi sfavorevoli di matchup, wave e controinterazioni.'),
-        ('synergy','Sinergia','Contributi di sinergia alleata effettivamente conteggiati. Il piano 2v2 può già includere la sinergia.'),
+        ('matchup','Matchup','Positive contributions from matchups, wave control and counter-interactions.'),
+        ('personal','Performance','Personal performance contribution to the score when enabled.'),
+        ('risk','Risks','Negative contributions from matchups, wave control and counter-interactions.'),
+        ('synergy','Synergy','Scored allied synergy contributions. Synergy may already be included in the 2v2 plan.'),
     ))
 
 
@@ -156,7 +156,7 @@ def demo_overview_rows():
     return [
         {'adc':'Draven','support':'Leona','score':63.4,'known_slots':4,
          'familiarity':{'adc':{'wins':9,'outcomes':16,'recent90':11},'support':{'wins':18,'outcomes':31,'recent90':24}},
-         'rule_evidence':[{'applied_points':1.0,'text':'Ingaggio e danno immediato per punire gli avversari.','caution':'Evita di ingaggiare nella wave nemica senza spazio per seguire.'}], 'terms':[{'group':'matchup','points':8.0,'label':'Finestra di ingaggio'},{'group':'lane','points':3.5,'label':'Pressione corsia'},{'group':'mechanics','points':-1.2,'rule_id':'counter:demo','label':'Poke avversario'},{'group':'synergy','points':3.1,'label':'Sinergia in all-in'}]},
+         'rule_evidence':[{'applied_points':1.0,'text':'Engage and burst to punish the opposing lane.','caution':'Avoid engaging into the enemy wave when your partner cannot follow up.'}], 'terms':[{'group':'matchup','points':8.0,'label':'Engage window'},{'group':'lane','points':3.5,'label':'Lane pressure'},{'group':'mechanics','points':-1.2,'rule_id':'counter:demo','label':'Enemy poke'},{'group':'synergy','points':3.1,'label':'All-in synergy'}]},
         {'adc':'Jhin','support':'Nautilus','score':61.2,'known_slots':4,'terms':[]},
         {'adc':'MissFortune','support':'Renata','score':59.8,'known_slots':4,'terms':[]},
         {'adc':'Jinx','support':'Thresh','score':58.1,'known_slots':4,'terms':[]},

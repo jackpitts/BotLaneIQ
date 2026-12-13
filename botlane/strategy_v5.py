@@ -6,7 +6,7 @@ from __future__ import annotations
 from .engine import Engine, rounded
 
 ROUTES = ('poke', 'engage', 'extended')
-ROUTE_LABEL = {'poke': 'Pressione a distanza', 'engage': 'Ingaggio e burst', 'extended': 'Scambi prolungati'}
+ROUTE_LABEL = {'poke': 'Ranged pressure', 'engage': 'Engage and burst', 'extended': 'Extended trades'}
 
 
 def _mean(*values):
@@ -72,13 +72,12 @@ class StrategicEngine(Engine):
             own,opp=_opportunities(ally,enemy),_opportunities(enemy,ally)
             primary,threat=_best(own),_best(opp)
             base=10*(own[primary]-opp[threat])
-            add('matchup','Piano di corsia · '+ROUTE_LABEL[primary],base,
-                'Confronto fra il miglior tipo di scambio disponibile per ciascuna coppia. '
-                'Il vantaggio di ingaggio, poke o scambio prolungato è ridotto dalle difese avversarie. '
-                'Non si sommano i tre piani come tre bonus indipendenti.',
+            add('matchup','Lane plan · '+ROUTE_LABEL[primary],base,
+                'Compares each duo’s strongest trading pattern. Enemy defenses reduce the advantage of '
+                'engage, poke or extended trades. The model awards a single lane-plan contribution.',
                 family='poke' if primary=='poke' else 'catch' if primary=='engage' else 'extended')
-            add('lane','Controllo della wave',2*(ally['wave']-enemy['wave']),
-                'Pressione della coppia sulla wave: dipende anche da livelli, mana e gestione reale.')
+            add('lane','Wave control',2*(ally['wave']-enemy['wave']),
+                'The duo’s wave pressure depends on levels, mana and wave management during play.')
             plan={'own_route':primary,'enemy_route':threat,'own':{k:rounded(v) for k,v in own.items()},
                   'enemy':{k:rounded(v) for k,v in opp.items()},'complete':True}
         else:
@@ -91,11 +90,11 @@ class StrategicEngine(Engine):
                         comparisons.append((own[_best(own)]-opp[_best(opp)],_best(own)))
             if comparisons:
                 base=6*sum(x[0] for x in comparisons)/len(comparisons)
-                add('matchup','Confronti parziali',base,'Solo i campioni noti sono confrontati, con budget medio. Nessun vantaggio attribuito a un alleato ipotetico.')
+                add('matchup','Partial comparisons',base,'Uses an average point budget to compare known champions only. Hypothetical allies contribute zero points.')
             if ally:
                 primary=_best(ally)
-                add('synergy','Piano comune · '+ROUTE_LABEL[primary],4*(ally[primary]-.5),
-                    'Si considera il piano più coerente della coppia, non la somma di poke, ingaggio e protezione.',
+                add('synergy','Shared lane plan · '+ROUTE_LABEL[primary],4*(ally[primary]-.5),
+                    'Uses the duo’s strongest shared plan as the contribution.',
                     family='engage' if primary=='engage' else 'poke' if primary=='poke' else 'protect')
                 plan={'own_route':primary,'own':{k:rounded(ally[k]) for k in ROUTES},'complete':False}
         # Narrow interactions retain their original conditions, but one budget
@@ -130,18 +129,18 @@ class StrategicEngine(Engine):
                     applicable.append(q)
             if applicable:
                 term['points']=rounded(val-(1 if val>0 else -1)*min(abs(val),sum(abs(q) for q in applicable)))
-                term['detail']+=' Parte sovrapposta alle interazioni specifiche non conteggiata due volte.'
+                term['detail']+=' Overlap with specific interactions is counted once.'
         for r in chosen:
             p=active[r['id']]
             original=next(t for t in old['terms'] if t.get('rule_id')==r['id'])
-            terms.append({**original,'points':p,'detail':original['detail']+' Budget per famiglia limitato nel modello 0.5.'})
+            terms.append({**original,'points':p,'detail':original['detail']+' Model 0.5 caps the contribution per family.'})
         # Goal preference remains small and explicit; it is not lane evidence.
         terms.extend(t for t in old['terms'] if t['group']=='goal')
         raw=rounded(50+sum(t['points'] for t in terms))
         old.update(score=raw,terms=terms,model_version='balanced-0.5',
-                   lane_plan=plan,legacy_score=old['score'],evidence='euristica contestuale non validata')
+                   lane_plan=plan,legacy_score=old['score'],evidence='Unvalidated contextual heuristic')
         return old
 
     def knowledge_report(self):
         return {**super().knowledge_report(),'scoring_model':'balanced-0.5',
-                'scoring_notice':'Budget per piano di corsia e interazioni, confronto simmetrico; non calibrato su dati di popolazione.'}
+                'scoring_notice':'Symmetric comparison with capped contributions for lane plans and interactions. Population data has yet to calibrate the score.'}

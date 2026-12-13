@@ -37,26 +37,26 @@ def read_lockfile(path):
     try:
         p = Path(path).expanduser()
         if not p.is_file() or p.stat().st_size > 8192:
-            raise LCUError('Lockfile del client assente o non valido.', code='lockfile')
+            raise LCUError('Client lockfile missing or invalid.', code='lockfile')
         text = p.read_text(encoding='utf-8').strip()
     except (OSError, UnicodeError, TypeError):
-        raise LCUError('Impossibile leggere il lockfile selezionato.', code='lockfile') from None
+        raise LCUError('Unable to read the selected lockfile.', code='lockfile') from None
     parts = text.split(':')
     if len(parts) != 5:
-        raise LCUError('Formato del lockfile non riconosciuto.', code='lockfile')
+        raise LCUError('Unrecognized lockfile format.', code='lockfile')
     name, pid, port, password, protocol = parts
     if not re.fullmatch(r'LeagueClient(?:Ux)?', name) or not pid.isdigit() or not port.isdigit():
-        raise LCUError('Lockfile non riconosciuto come client League.', code='lockfile')
+        raise LCUError('The lockfile is not recognized as a League client lockfile.', code='lockfile')
     if not 1 <= int(pid) <= 2**31-1 or not 1 <= int(port) <= 65535:
-        raise LCUError('Porta o processo del lockfile non valido.', code='lockfile')
+        raise LCUError('Invalid lockfile port or process.', code='lockfile')
     if protocol != 'https' or not password or len(password) > 1024 or any(ord(c) < 33 or ord(c) > 126 for c in password):
-        raise LCUError('Parametri di connessione LCU non validi.', code='lockfile')
+        raise LCUError('Invalid LCU connection parameters.', code='lockfile')
     return Connection(name, int(pid), int(port), password, protocol)
 
 
 class _NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        raise LCUError('Redirect LCU rifiutato.', code='redirect')
+        raise LCUError('LCU redirect rejected.', code='redirect')
 
 
 def _positive_id(value):
@@ -71,12 +71,12 @@ def sanitize_session(session, *, ranked_verified=False):
     leave this function. Roles of the enemy team remain unknown by design.
     """
     if not ranked_verified:
-        raise LCUError('Coda Draft/ranked non verificata: lettura dei pick disabilitata.', code='queue_unverified')
+        raise LCUError('Unverified Draft or ranked queue. Pick reading is disabled.', code='queue_unverified')
     if not isinstance(session, dict):
-        raise LCUError('Sessione champion select non valida.', code='invalid_response')
+        raise LCUError('Invalid champion select session.', code='invalid_response')
     actions = session.get('actions', [])
     if not isinstance(actions, list):
-        raise LCUError('Azioni della champion select non valide.', code='invalid_response')
+        raise LCUError('Invalid champion select actions.', code='invalid_response')
     flat = [a for turn in actions if isinstance(turn, list) for a in turn if isinstance(a, dict)]
     completed_picks = {}
     bans = set()
@@ -92,19 +92,19 @@ def sanitize_session(session, *, ranked_verified=False):
     for key in ('myTeam', 'theirTeam'):
         rows = session.get(key, [])
         if not isinstance(rows, list):
-            raise LCUError('Squadra della champion select non valida.', code='invalid_response')
+            raise LCUError('Invalid champion select team.', code='invalid_response')
         cells = [r['cellId'] for r in rows if isinstance(r, dict) and type(r.get('cellId')) is int]
         if len(set(cells)) != len(cells):
-            raise LCUError('Celle duplicate nella champion select.', code='invalid_response')
+            raise LCUError('Duplicate champion select cells.', code='invalid_response')
         team_cells[key] = set(cells)
     if team_cells['myTeam'] & team_cells['theirTeam']:
-        raise LCUError('Le squadre della champion select hanno celle sovrapposte.', code='invalid_response')
+        raise LCUError('Champion select teams have overlapping cells.', code='invalid_response')
     teams = {}
     for key, output_key in (('myTeam', 'allies'), ('theirTeam', 'enemies')):
         visible_picks = {champion for cell, champion in completed_picks.items() if cell in team_cells[key]}
         rows = session.get(key, [])
         if not isinstance(rows, list):
-            raise LCUError('Squadra della champion select non valida.', code='invalid_response')
+            raise LCUError('Invalid champion select team.', code='invalid_response')
         result = []
         for row in rows:
             if not isinstance(row, dict) or type(row.get('cellId')) is not int:
@@ -125,7 +125,7 @@ def sanitize_session(session, *, ranked_verified=False):
                            'hover_champion_id': hover, 'locked': bool(picked), 'role': role})
         teams[output_key] = result
     return {**teams, 'bans': sorted(bans), 'enemy_roles_confirmed': False,
-            'notice': 'Lettura sperimentale: conferma manualmente i ruoli avversari. Nessuna selezione automatica.'}
+            'notice': 'Experimental read-only draft detection. Confirm enemy roles manually.'}
 
 
 SUPPORTED_DRAFT_QUEUES = frozenset((400, 420, 440))  # Normal Draft, Solo/Duo, Flex
@@ -151,7 +151,7 @@ class LCUClient:
     def __init__(self, lockfile, ca_file=None, *, timeout=4, opener=None):
         self._connection = read_lockfile(lockfile)
         if not isinstance(timeout, (int, float)) or not 1 <= timeout <= 20:
-            raise ValueError('Timeout LCU non valido.')
+            raise ValueError('Invalid LCU timeout.')
         self.timeout = timeout
         try:
             context = ssl.create_default_context(cafile=str(ca_file) if ca_file else None)
@@ -163,7 +163,7 @@ class LCUClient:
                 # hostname verification and CERT_REQUIRED all remain enabled.
                 context.verify_flags &= ~ssl.VERIFY_X509_STRICT
         except (OSError, ssl.SSLError):
-            raise LCUError('Certificato CA non valido. Usa una fonte Riot ufficiale.', code='certificate') from None
+            raise LCUError('Invalid CA certificate. Use an official Riot source.', code='certificate') from None
         self.opener = opener or build_opener(ProxyHandler({}), _NoRedirect(), HTTPSHandler(context=context))
 
     def __repr__(self):
@@ -171,7 +171,7 @@ class LCUClient:
 
     def _get(self, path):
         if path not in self._PATHS:
-            raise ValueError('Operazione LCU non consentita.')
+            raise ValueError('LCU operation not allowed.')
         conn = self._connection
         url = 'https://127.0.0.1:'+str(conn.port)+path
         auth = base64.b64encode(('riot:'+conn.password).encode()).decode('ascii')
@@ -179,23 +179,23 @@ class LCUClient:
         try:
             with self.opener.open(req, timeout=self.timeout) as response:
                 if hasattr(response, 'geturl') and response.geturl() != url:
-                    raise LCUError('Redirect LCU rifiutato.', code='redirect')
+                    raise LCUError('LCU redirect rejected.', code='redirect')
                 body = response.read(2_000_001)
                 if len(body) > 2_000_000:
-                    raise LCUError('Risposta LCU troppo grande.', code='invalid_response')
+                    raise LCUError('LCU response too large.', code='invalid_response')
             return json.loads(body)
         except HTTPError as exc:
             if exc.code == 404:
-                raise LCUError('La champion select non è disponibile in questo momento.', code='not_ready') from None
+                raise LCUError('Champion select is currently unavailable.', code='not_ready') from None
             if exc.code in (401, 403):
-                raise LCUError('Sessione LCU scaduta: rileggi il lockfile del client avviato.', code='authorization') from None
-            raise LCUError('Il client League ha rifiutato la lettura.', code='http_error') from None
+                raise LCUError('LCU session expired. Read the running client’s lockfile again.', code='authorization') from None
+            raise LCUError('The League client rejected the read request.', code='http_error') from None
         except (ssl.SSLError, URLError, TimeoutError, OSError) as exc:
             if isinstance(exc, ssl.SSLCertVerificationError) or isinstance(getattr(exc, 'reason', None), ssl.SSLCertVerificationError):
-                raise LCUError('Certificato del client non verificabile. Controlla la CA Riot; la verifica TLS resta attiva.', code='certificate') from None
-            raise LCUError('Connessione LCU non riuscita. Verifica client avviato e certificato CA Riot; la verifica TLS resta attiva.', code='connection') from None
+                raise LCUError('Unable to verify the client certificate. Check the Riot CA. TLS verification remains enabled.', code='certificate') from None
+            raise LCUError('Unable to connect to the LCU. Check that the client is running and verify the Riot CA certificate. TLS verification remains enabled.', code='connection') from None
         except (ValueError, UnicodeError):
-            raise LCUError('Risposta LCU non valida.', code='invalid_response') from None
+            raise LCUError('Invalid LCU response.', code='invalid_response') from None
 
     def snapshot(self):
         phase = self._get('/lol-gameflow/v1/gameflow-phase')
@@ -215,7 +215,7 @@ class LCUClient:
                 queue_id = None
             result['queue_id'] = queue_id if type(queue_id) is int else None
             if type(queue_id) is not int or queue_id not in SUPPORTED_DRAFT_QUEUES:
-                result['notice'] = 'Lettura dei pick disponibile per Normal Draft (400), ranked Solo/Duo (420) e Flex (440).'
+                result['notice'] = 'Pick reading is available in Normal Draft (400), Ranked Solo/Duo (420) and Ranked Flex (440).'
                 return result
             result['session'] = sanitize_session(self._get('/lol-champ-select/v1/session'), ranked_verified=True)
         return result
