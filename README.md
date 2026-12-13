@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Python-3.13-202b38" alt="Python 3.13" />
   <img src="https://img.shields.io/badge/status-development-d9b77d" alt="Development preview" />
 </p>
-<p align="center"><a href="README.it.md">Italiano</a> · <a href="docs/architecture.md">Architecture</a> · <a href="docs/development.md">Development</a></p>
+<p align="center"><a href="docs/quick-start.md">Quick Start</a> · <a href="docs/architecture.md">Architecture</a> · <a href="docs/development.md">Development</a></p>
 
 ## Overview
 
@@ -18,7 +18,7 @@ BotLane IQ is a local desktop application that helps ADC and support players com
 
 The recommendation engine combines champion interactions, lane plans, champion pools and automatically measured player familiarity. Historical performance and reference match statistics are separate sources of evidence. A recommendation score is **an internal index, not a predicted win rate**.
 
-The interface is currently in Italian. The software is a development preview for local testing, not an officially approved public Riot product. The repository contains source code and game-specific static assets; it does not contain real player histories, API keys, trained reference models or Windows runtime binaries.
+The software is a development preview for local testing, not an officially approved public Riot product. The repository contains source code and game-specific static assets; it does not contain real player histories, API keys, trained reference models or Windows runtime binaries.
 
 ## Features
 
@@ -50,13 +50,13 @@ Using the environment's Python directly avoids changing PowerShell execution pol
 
 ### First run
 
-1. Open **Impostazioni → Profili e storico**. Select **Nuovo profilo…**, enter your Riot ID (`Name#TAG`), choose the actual server and save. Repeat for your duo partner if needed.
-2. In **Pool ADC / Pool support**, choose champions and enable **Limita i suggerimenti ai campioni selezionati** if you want to restrict picks. Save, then select the profiles and mode on the Pick page.
+1. Open **Settings → Profiles & History**. Select **New profile…**, enter your Riot ID (`Name#TAG`), choose the actual server and save. Repeat for your duo partner if needed.
+2. In **ADC pool / Support pool**, choose champions and enable **Limit recommendations to selected champions** if you want to restrict picks. Save, then select the profiles and mode on the Pick page.
 3. For personal history, enter your own permitted API key in the local app and start a small synchronization batch with timelines enabled. The key is not saved by the app. A new profile can obtain lane metrics during its initial import.
-4. Open League. The app attempts to locate and follow the client automatically. If discovery fails, select the League `lockfile` once under **Impostazioni → App e dati**. Its path is remembered; its credentials are not.
+4. Open League. The app attempts to locate and follow the client automatically. If discovery fails, select the League `lockfile` once under **Settings → App & Data**. Its path is remembered; its credentials are not.
 5. Enter a supported champion select. The companion updates with visible picks. Use the `⋯` menu to correct an enemy role, change recommendation mode or re-dock the panel.
 
-To inspect the panel without joining a queue, use **Impostazioni → App e dati → Preferenze del consiglio → Anteprima panoramica**. The preview uses demonstration data, not a live draft.
+To inspect the panel without joining a queue, use **Settings → App & Data → Recommendation Preferences → Overview Preview**. The preview uses demonstration data, not a live draft.
 
 ## How recommendations work
 

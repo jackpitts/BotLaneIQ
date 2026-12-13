@@ -29,26 +29,26 @@ Enter your authorized Riot key only in the local application. The GUI clears the
 
 ## History import
 
-In **Impostazioni → Profili e storico**, save a profile with Riot ID and the correct platform. Synchronization requests queue 420 (Ranked Solo/Duo), imports the player-specific observations and optionally reads the timeline. The importer deduplicates games and can enrich incomplete old records. The approximate 15-minute frame is selected within a bounded tolerance when present. Short or malformed games, missing roles and missing metrics are treated separately.
+In **Settings → Profiles & History**, save a profile with Riot ID and the correct platform. Synchronization requests queue 420 (Ranked Solo/Duo), imports the player-specific observations and optionally reads the timeline. The importer deduplicates games and can enrich incomplete old records. The approximate 15-minute frame is selected within a bounded tolerance when present. Short or malformed games, missing roles and missing metrics are treated separately.
 
-Start with a small batch and inspect the report. Continue from the saved cursor for older games; use **Riparti dalle recenti (0)** to check for newer games. A completed page sequence means the requested history has ended, not that every career game was accessible. Do not share real match JSON or timeline files publicly.
+Start with a small batch and inspect the report. Continue from the saved cursor for older games; use **Restart from latest (0)** to check for newer games. A completed page sequence means the requested history has ended, not that every career game was accessible. Do not share real match JSON or timeline files publicly.
 
 ## Reference collection and model
 
-The reference archive is cumulative and separate from profile synchronization. It starts empty. Authorized Match-V5 JSON can be imported, or **Raccogli riferimento Riot (sperimentale)** can collect a limited sample from League-V4 ladder entries and their histories. Use it only within the permissions of your registered product/key. The rank selected in collection is the rank at selection time, not necessarily the rank of historical matches. Repeated matches are deduplicated and the sample is not automatically representative.
+The reference archive is cumulative and separate from profile synchronization. It starts empty. Authorized Match-V5 JSON can be imported, or **Collect Riot Reference Data (Experimental)** can collect a limited sample from League-V4 ladder entries and their histories. Use it only within the permissions of your registered product/key. The rank selected in collection is the rank at selection time, not necessarily the rank of historical matches. Repeated matches are deduplicated and the sample is not automatically representative.
 
-Use the controls under **Impostazioni → App e dati → Dati matchup**:
+Use the controls under **Settings → App & Data → Matchup Data**:
 
-1. Check **Copertura dati** and choose the intended platform/patch. The patch field is not detected from the client.
+1. Check **Data Coverage** and choose the intended platform/patch. The patch field is not detected from the client.
 2. Collect or import a small permitted batch to verify the response and inspect the coverage. The app handles rate limits; do not circumvent them or run repeated uncontrolled collectors.
 3. Accumulate a coherent sample. The current implementation can index and fit up to 50,000 rows per platform/patch; greater coverage requires reviewing the implementation rather than assuming it supports arbitrary volume.
-4. Use **Valida modello** for that context. A minimum of 2,000 compatible games is needed for the initial 1,500/500 split; ties at the time boundary can require more. The model must pass its holdout gate. Enable the experimental reference ranking only if you intend to use an applicable validated model. See [Architecture](architecture.md).
+4. Use **Validate Model** for that context. A minimum of 2,000 compatible games is needed for the initial 1,500/500 split; ties at the time boundary can require more. The model must pass its holdout gate. Enable the experimental reference ranking only if you intend to use an applicable validated model. See [Architecture](architecture.md).
 
 No supplied API key, external data source or public reference corpus is included. This is not a hosted analytics service and not a mechanism for redistributing match data to third parties.
 
 ## Backup, restore and deletion
 
-The GUI's **Esporta backup SQLite** exports `profiles.sqlite` only. To back up reference data, models and settings together, close the application (including background collection) and copy the entire data directory to a private location. Do not copy active SQLite files without a consistent backup procedure. Older profile schema migrations create a verified pre-migration backup.
+The GUI's **Export SQLite backup** exports `profiles.sqlite` only. To back up reference data, models and settings together, close the application (including background collection) and copy the entire data directory to a private location. Do not copy active SQLite files without a consistent backup procedure. Older profile schema migrations create a verified pre-migration backup.
 
 For restoring a profile backup before launch:
 
